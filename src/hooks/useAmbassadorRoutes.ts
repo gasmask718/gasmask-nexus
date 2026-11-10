@@ -97,6 +97,7 @@ export function useAmbassadorRoutes(options?: { dateFrom?: string; dateTo?: stri
         .eq('assigned_to', user?.id)
         .neq('status', 'cancelled')
         .neq('status', 'canceled')
+        .not('name', 'like', '% - ALL MY STORES%')
         .order('date', { ascending: true });
 
       if (dateFrom) {
