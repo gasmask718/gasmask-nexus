@@ -15,6 +15,9 @@ import { ContactVerificationFlow } from '@/components/store/ContactVerificationF
 import { BringOrderBar } from '@/components/orders/BringOrderBar';
 import { VoiceUpdateButton } from '@/components/voice/VoiceUpdateButton';
 import { tubeBrandName } from '@/lib/inventory/tubeSkuKeys';
+import { StopActions } from '@/components/routes/StopActions';
+import { flushActions, flushGps, bufferGps, pendingActions } from '@/lib/routes/offlineQueue';
+import { googleRouteChunks, wazeNav, appleNav, googleNav } from '@/lib/routes/navLinks';
 export function AssignedRouteRun({ routeId }: { routeId: string }) {
  const { routes } = useAmbassadorRoutes(); const route=routes.find(r=>r.id===routeId);
  return route ? <div className="p-3"><h1 className="text-xl font-semibold mb-4 break-words">{route.title}</h1><RouteRunPanel route={route}/></div> : <p className="p-4">Route unavailable</p>;
@@ -27,6 +30,8 @@ export function RouteRunPanel({ route }: { route: AmbassadorRoute }) {
  setLocating(true);navigator.geolocation.getCurrentPosition(p=>{const point={lat:p.coords.latitude,lng:p.coords.longitude};setLocation(point);setAccuracy(p.coords.accuracy);setLocatedAt(new Date());setLocating(false);resolve(point);},e=>{setLocating(false);toast.error(`Location unavailable: ${e.message}`);resolve(null);},{enableHighAccuracy:true,timeout:15000,maximumAge:15000});
  }),[]);
  useEffect(()=>{if(!location)return;const timer=window.setInterval(()=>{if(document.visibilityState==='visible')void locate();},120000);const refresh=()=>{if(document.visibilityState==='visible')void locate();};document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);};},[!!location,locate]);
+ useEffect(()=>{const sync=()=>{void flushActions().then(r=>{if(r.sent)toast.success(`Sent ${r.sent} saved stop result(s)`);r.failed.forEach(f=>toast.error(`A saved result was refused: ${f}`));});void flushGps();};sync();window.addEventListener('online',sync);return()=>window.removeEventListener('online',sync);},[]);
+ useEffect(()=>{if(location)bufferGps(location.lat,location.lng,accuracy);},[location,accuracy]);
  const stops=route.stops||[];const visible=useMemo(()=>nearbyStops(stops,location,radius==='all'?null:Number(radius)),[stops,location,radius]);const next=visible.find(s=>s.store_lat!=null&&s.store_lng!=null)||visible[0];
  const ids=[...new Set(stops.map(s=>s.store_id).filter((s):s is string=>!!s))];
  const facts=useQuery({queryKey:['route-stop-facts',route.id],queryFn:async()=>{const inventories:any[]=[];const orders:any[]=[];for(let i=0;i<ids.length;i+=80){const batch=ids.slice(i,i+80);const [inv,ord]=await Promise.all([supabase.from('store_tube_inventory_status').select('store_id,brand_id,current_tubes_left,tubes_updated_at').in('store_id',batch).eq('is_simulation',false),supabase.from('invoices').select('store_id,created_at').in('store_id',batch).is('deleted_at',null).eq('revenue_role','sale').order('created_at',{ascending:false})]);if(inv.error)throw inv.error;if(ord.error)throw ord.error;inventories.push(...inv.data||[]);orders.push(...ord.data||[]);}return{inventories,orders};}});
@@ -38,6 +43,10 @@ export function RouteRunPanel({ route }: { route: AmbassadorRoute }) {
  {location&&<p className="text-xs text-muted-foreground">Near Me · GPS {locatedAt?.toLocaleTimeString()} · accuracy ±{Math.round(accuracy||0)} m</p>}
  <Button asChild variant="secondary"><a href="/ambassador/order-requests">Today's order requests</a></Button>
  <div className="grid gap-2"><Button onClick={()=>maps(false)} disabled={!next}><Navigation className="h-4 w-4"/>Start route</Button><Button variant="outline" onClick={()=>maps(true)} disabled={!location||!visible.some(s=>s.store_lat!=null&&s.store_lng!=null)}><Navigation className="h-4 w-4"/>Open next 9 in Google Maps</Button></div>
+ {next&&<div className="grid grid-cols-3 gap-2"><Button asChild variant="outline"><a href={googleNav({lat:next.store_lat??null,lng:next.store_lng??null,address:next.store_address})} target="_blank" rel="noopener noreferrer">Google</a></Button><Button asChild variant="outline"><a href={wazeNav({lat:next.store_lat??null,lng:next.store_lng??null,address:next.store_address})} target="_blank" rel="noopener noreferrer">Waze</a></Button><Button asChild variant="outline"><a href={appleNav({lat:next.store_lat??null,lng:next.store_lng??null,address:next.store_address})} target="_blank" rel="noopener noreferrer">Apple Maps</a></Button></div>}
+ {visible.length>1&&<div className="flex flex-wrap gap-2">{googleRouteChunks(visible.map(s=>({lat:s.store_lat??null,lng:s.store_lng??null,address:s.store_address})),location).map((u,i)=><Button key={u} asChild size="sm" variant="secondary"><a href={u} target="_blank" rel="noopener noreferrer">Whole route part {i+1}</a></Button>)}</div>}
+ {pendingActions().length>0&&<p className="text-sm text-warning">{pendingActions().length} result(s) saved on this phone, waiting for signal</p>}
+ <div className="h-2 bg-muted rounded-full overflow-hidden"><div className="h-full bg-primary" style={{width:route.stops_count?`${(route.completed_stops/route.stops_count)*100}%`:'0%'}}/></div>
  <p className="text-sm text-muted-foreground">{visible.length} remaining{radius!=='all'?` within ${radius} mi`:''} · {route.completed_stops}/{route.stops_count} done</p>
  <RouteMiniMap stops={visible} location={location}/>
  {facts.error&&<p className="text-destructive text-sm">Inventory/order details: {facts.error.message}</p>}
@@ -52,6 +61,7 @@ export function RouteRunPanel({ route }: { route: AmbassadorRoute }) {
  {stop.store_id&&<VoiceUpdateButton storeId={stop.store_id} storeName={stop.store_name||''} storeAddress={stop.store_address||''}/>}
  {stop.store_id&&<BringOrderBar storeId={stop.store_id} storeName={stop.store_name||undefined}/>}
  {stop.store_id&&<ContactVerificationFlow storeId={stop.store_id} storeName={stop.store_name||'Store'}/>}
+ <StopActions stop={stop} routeName={route.title} getLocation={async()=>location??await locate()}/>
  <div className="grid grid-cols-3 gap-1"><Button className="px-1 gap-1 text-xs" size="sm" disabled={isCompletingStop} onClick={()=>void finish(stop,'complete')}><Check className="h-3 w-3 shrink-0"/><span>Mark done</span></Button><Button className="px-1 gap-1 text-xs" size="sm" variant="secondary" disabled={isCompletingStop} onClick={()=>void finish(stop,'skipped')}><SkipForward className="h-3 w-3 shrink-0"/>Skip</Button><Button className="px-1 gap-1 text-xs" size="sm" variant="secondary" disabled={isCompletingStop} onClick={()=>void finish(stop,'closed')}><DoorClosed className="h-3 w-3 shrink-0"/>Closed</Button></div>
  </article>;})}
  {finished.length>0&&<><Button variant="ghost" onClick={()=>setShowFinished(!showFinished)}>{showFinished?'Hide':'Show'} done / skipped / closed ({finished.length})</Button>{showFinished&&finished.map(s=><p key={s.id} className="text-sm text-muted-foreground">{s.store_name} · {s.status}</p>)}</>}

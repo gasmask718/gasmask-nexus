@@ -150,6 +150,7 @@ export default function AmbassadorRoutes() {
       backPath="/ambassador/dashboard"
     >
       <div className="p-3 sm:p-6 space-y-6 min-w-0">
+        <Button className="w-full h-12" onClick={() => navigate('/ambassador/master')}><Store className="h-4 w-4 mr-2" />All my stores — build today's route</Button>
         <Label>Choose route</Label>
         <Select value={todaysRoute?.id || ''} onValueChange={id=>{setActiveRouteId(id);const r=routes.find(r=>r.id===id);if(r)setSelectedDate(new Date(r.route_date+'T12:00:00'));}}>
           <SelectTrigger className="h-auto min-h-11 text-left whitespace-normal [&>span]:whitespace-normal"><SelectValue placeholder="Choose route"/></SelectTrigger>

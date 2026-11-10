@@ -1,4 +1,19 @@
-# Roadmap — Oct 28
+# Roadmap — Nov 10
+
+## Route planner upgrade — Nov 10 (finish first)
+- [x] Server side: master lists, day-route builder, stop actions (offline-safe), GPS trail, owner day/coverage, invite links for 8 ambassadors
+- [ ] Screens: ALL MY STORES list (fast scroll, filters, near me), build today's route (optimize, drag, pin, time windows), stop result buttons + offline queue, re-optimize, nav hand-off, owner field view
+- [ ] Geocoding progress check + optimizer tests
+- BLOCKED: database paused (workspace out of Cloud credits) — no live test until credits are added
+
+## Reminders + My Accounts — Nov 10 (after route planner)
+- [ ] Stop the new-store task flood (trigger stays, generic task insert removed; parked 15,552 untouched)
+- [ ] Remind me (quick picks + type) on stop results, store profile, BRING ORDER; suggested reminders from note text (confirm, never silent)
+- [ ] Tasks screen Overdue/Today/Week/Later with Call/Text/Navigate/Done/Snooze; done writes store note; collect-money shows open balance
+- [ ] 8am NY digest queued only to YES-confirmed ambassador numbers; owner overdue-promises view
+- [ ] My Accounts list + store timeline + filters + calendar; activity log going forward + backfill
+- BLOCKED: needs the database (paused, out of Cloud credits)
+
 
 ## Contact status badges — Nov 6
 - [x] Visit photo upload verified (object saved, thumbnail, GPS); upload failure now blocks submit with a clear message

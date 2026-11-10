@@ -152,6 +152,7 @@ const AmbassadorStoresList = lazy(() => import('@/pages/ambassador').then(m => (
 const AmbassadorWholesalersList = lazy(() => import('@/pages/ambassador').then(m => ({ default: m.AmbassadorWholesalersList })));
 const AmbassadorCommissions = lazy(() => import('@/pages/ambassador').then(m => ({ default: m.AmbassadorCommissions })));
 const TodaysOrderRequests = lazy(() => import('@/pages/ambassador/TodaysOrderRequests'));
+const MasterList = lazy(() => import('@/pages/ambassador/MasterList'));
 const MyWork = lazy(() => import('@/pages/ambassador/MyWork'));
 const AmbassadorRoutes = lazy(() => import('@/pages/ambassador').then(m => ({ default: m.AmbassadorRoutes })));
 const AmbassadorOrders = lazy(() => import('@/pages/ambassador').then(m => ({ default: m.AmbassadorOrders })));
@@ -3595,6 +3596,13 @@ export default function AppRoutes() {
         <ProtectedRoute>
           <RequireRole allowedRoles={['admin', 'owner', 'ambassador']}>
             <TodaysOrderRequests />
+          </RequireRole>
+        </ProtectedRoute>
+      } />
+      <Route path="/ambassador/master/:routeId?" element={
+        <ProtectedRoute>
+          <RequireRole allowedRoles={['admin', 'owner', 'ambassador']}>
+            <MasterList />
           </RequireRole>
         </ProtectedRoute>
       } />
