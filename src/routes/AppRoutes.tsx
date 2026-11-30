@@ -453,6 +453,7 @@ const OwnerVARouting = lazy(() => import('@/pages/owner').then(m => ({ default: 
 const OwnerAlertCenter = lazy(() => import('@/pages/owner').then(m => ({ default: m.OwnerAlertCenter })));
 // T6 cleanup: OwnerExecutiveReports deleted — /os/owner/executive-reports redirects to /os/owner/reports
 const OwnerBroadcastCenter = lazy(() => import('@/pages/owner').then(m => ({ default: m.OwnerBroadcastCenter })));
+const BusinessAccountRegistry = lazy(() => import('@/pages/owner/BusinessAccountRegistry'));
 const OwnerAccountingOS = lazy(() => import('@/pages/owner').then(m => ({ default: m.OwnerAccountingOS })));
 const OwnerMissionControl = lazy(() => import('@/pages/owner/OwnerMissionControl'));
 
@@ -2745,6 +2746,13 @@ export default function AppRoutes() {
         <Route path="/penthouse/accounting" element={
           <RequireRole allowedRoles={['admin']} showLocked>
             <OwnerAccountingOS />
+          </RequireRole>
+        } />
+
+        {/* ═══ PENTHOUSE — Account Registry (owner role only, strict: no admin bypass) ═══ */}
+        <Route path="/penthouse/account-registry" element={
+          <RequireRole allowedRoles={['owner']} strict showLocked>
+            <BusinessAccountRegistry />
           </RequireRole>
         } />
 

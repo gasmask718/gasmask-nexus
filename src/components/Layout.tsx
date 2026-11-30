@@ -162,6 +162,7 @@ const DYNASTY_NAVIGATION = {
       { path: '/os/owner', label: 'Dynasty Owner Dashboard', icon: Crown },
       { path: '/penthouse/missions', label: 'Mission Control', icon: Target },
       { path: '/penthouse/accounting', label: 'Accounting OS', icon: Calculator },
+      { path: '/penthouse/account-registry', label: '🔐 Account Registry', icon: ShieldCheck },
       { path: '/penthouse/audit-engine', label: '🧾 Audit Engine', icon: ShieldCheck },
       { path: '/directory', label: '🗺️ OS Directory', icon: Map },
       { path: '/os/owner/ai-advisor', label: 'AI Advisor', icon: Brain },

@@ -35040,6 +35040,188 @@ export type Database = {
           },
         ]
       }
+      business_account_evidence: {
+        Row: {
+          account_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          observed_at: string | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source: string
+          source_ref: string | null
+          status: string
+          summary: string
+        }
+        Insert: {
+          account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          observed_at?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source: string
+          source_ref?: string | null
+          status?: string
+          summary: string
+        }
+        Update: {
+          account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          observed_at?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source?: string
+          source_ref?: string | null
+          status?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_account_evidence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "business_account_registry"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_account_registry: {
+        Row: {
+          archived: boolean
+          balance_basis: string
+          billing_status: string
+          business: string | null
+          connection_source: string
+          connection_state: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          evidence_ref: string | null
+          id: string
+          last_verified_at: string | null
+          login_email: string | null
+          login_url: string | null
+          monthly_cost: number | null
+          monthly_cost_basis: string
+          needs_recovery: boolean
+          next_action: string | null
+          notes: string | null
+          outstanding_balance: number | null
+          purpose: string | null
+          recovery_url: string | null
+          renewal_date: string | null
+          responsible_role: string | null
+          seed_key: string | null
+          service_name: string
+          temp_access_expires_at: string | null
+          temp_access_note: string | null
+          updated_at: string
+          vault_ref_label: string | null
+          workspace_label: string | null
+        }
+        Insert: {
+          archived?: boolean
+          balance_basis?: string
+          billing_status?: string
+          business?: string | null
+          connection_source?: string
+          connection_state?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          evidence_ref?: string | null
+          id?: string
+          last_verified_at?: string | null
+          login_email?: string | null
+          login_url?: string | null
+          monthly_cost?: number | null
+          monthly_cost_basis?: string
+          needs_recovery?: boolean
+          next_action?: string | null
+          notes?: string | null
+          outstanding_balance?: number | null
+          purpose?: string | null
+          recovery_url?: string | null
+          renewal_date?: string | null
+          responsible_role?: string | null
+          seed_key?: string | null
+          service_name: string
+          temp_access_expires_at?: string | null
+          temp_access_note?: string | null
+          updated_at?: string
+          vault_ref_label?: string | null
+          workspace_label?: string | null
+        }
+        Update: {
+          archived?: boolean
+          balance_basis?: string
+          billing_status?: string
+          business?: string | null
+          connection_source?: string
+          connection_state?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          evidence_ref?: string | null
+          id?: string
+          last_verified_at?: string | null
+          login_email?: string | null
+          login_url?: string | null
+          monthly_cost?: number | null
+          monthly_cost_basis?: string
+          needs_recovery?: boolean
+          next_action?: string | null
+          notes?: string | null
+          outstanding_balance?: number | null
+          purpose?: string | null
+          recovery_url?: string | null
+          renewal_date?: string | null
+          responsible_role?: string | null
+          seed_key?: string | null
+          service_name?: string
+          temp_access_expires_at?: string | null
+          temp_access_note?: string | null
+          updated_at?: string
+          vault_ref_label?: string | null
+          workspace_label?: string | null
+        }
+        Relationships: []
+      }
+      business_account_registry_history: {
+        Row: {
+          account_id: string
+          action: string
+          changed_at: string
+          changed_by: string | null
+          changed_fields: Json | null
+          id: string
+        }
+        Insert: {
+          account_id: string
+          action: string
+          changed_at?: string
+          changed_by?: string | null
+          changed_fields?: Json | null
+          id?: string
+        }
+        Update: {
+          account_id?: string
+          action?: string
+          changed_at?: string
+          changed_by?: string | null
+          changed_fields?: Json | null
+          id?: string
+        }
+        Relationships: []
+      }
       business_call_readiness: {
         Row: {
           after_hours_configured: boolean | null
@@ -169813,6 +169995,10 @@ export type Database = {
         Args: { _store_id: string; _ts: string }
         Returns: undefined
       }
+      business_account_registry_import: {
+        Args: { p_rows: Json }
+        Returns: Json
+      }
       calculate_and_persist_drift_alerts: { Args: never; Returns: number }
       calculate_creator_score: {
         Args: { p_creator_id: string }
@@ -172230,6 +172416,7 @@ export type Database = {
       refresh_stop_reasons: { Args: { p_route_id?: string }; Returns: number }
       refresh_store_intelligence: { Args: never; Returns: undefined }
       refresh_store_invoice_activity: { Args: never; Returns: undefined }
+      registry_reject_secrets: { Args: { _t: string }; Returns: boolean }
       reinstate_user_access: { Args: { _invite_id: string }; Returns: boolean }
       reject_enrichment_candidate: {
         Args: { p_candidate_id: string }

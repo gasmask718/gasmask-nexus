@@ -351,6 +351,13 @@
       "when": 1796050653102,
       "tag": "0049_retire_unsafe_brandaro_distribution",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796064813895,
+      "tag": "0050_owner_business_account_registry",
+      "breakpoints": true
     }
   ]
 }
