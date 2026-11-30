@@ -1,5 +1,14 @@
 # Roadmap — Nov 10
 
+## P0 Brandaro Hub reconciliation — Nov 30
+- [x] Audit qualified/master schemas, failures, constraints, RLS, suppression, references and active workers before writes
+- [x] Secure backend backup; prove inserted/updated master rows cannot trigger outreach
+- [x] Implement authenticated, idempotent paginated reconciliation with normalized phones, lineage, held quarantine and explicit errors
+- [x] Preserve statuses/history/assignments; evidence-based language/region; deterministic dedupe; no guessed IDs or invented data
+- [x] Verify idempotence, dashboard language/region filters, mutually exclusive assignments and existing exports
+- [x] Report counts, exclusions and failures; check separately whether the referenced 122 prospects exist
+- RESULT: 532/532 master rows, 521 normalized phones, 11 missing-phone quarantines, 166 probable Spanish, 366 unknown language, 200 valid preserved assignments, 3 unresolved source assignees left unassigned, zero callable rows and zero duplicates. Backup matches all 532 originals; repeat reconciliation changed 0 rows; 9 tests passed; live War Room/CRM/CSV/Excel all show 532; no outreach ran; no uploaded 122-prospect source exists.
+
 ## Route planner upgrade — Nov 10 (finish first)
 - [x] Server side: master lists, day-route builder, stop actions (offline-safe), GPS trail, owner day/coverage, invite links for 8 ambassadors
 - [ ] Screens: ALL MY STORES list (fast scroll, filters, near me), build today's route (optimize, drag, pin, time windows), stop result buttons + offline queue, re-optimize, nav hand-off, owner field view

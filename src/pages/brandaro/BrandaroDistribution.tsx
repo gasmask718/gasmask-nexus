@@ -15,9 +15,10 @@ export default function BrandaroDistribution() {
   const { data: stats, isLoading } = useQuery({
     queryKey: ["brandaro-dist-page"],
     queryFn: async () => {
-      const { data } = await (supabase as any)
+      const { data, error } = await (supabase as any)
         .from("brandaro_leads_master")
-        .select("assigned_va_id, status, language, intent_score, priority_tier");
+        .select("assigned_va_id, status, language, intent_score, priority_tier, callable, suppression_status");
+      if (error) throw error;
       const leads = data || [];
       const unassigned = leads.filter((l: any) => !l.assigned_va_id);
       const assigned = leads.filter((l: any) => l.assigned_va_id);
@@ -27,7 +28,8 @@ export default function BrandaroDistribution() {
         byVA[l.assigned_va_id] = (byVA[l.assigned_va_id] || 0) + 1;
       });
 
-      const tierCount = (tier: string) => unassigned.filter((l: any) => l.priority_tier === tier).length;
+      const reviewedUnassigned = unassigned.filter((l: any) => l.callable === true && l.suppression_status === "checked_clear");
+      const tierCount = (tier: string) => reviewedUnassigned.filter((l: any) => l.priority_tier === tier).length;
 
       return {
         total: leads.length,
@@ -37,8 +39,10 @@ export default function BrandaroDistribution() {
         hotUnassigned: tierCount("hot"),
         warmUnassigned: tierCount("warm"),
         coldUnassigned: tierCount("cold"),
-        spanishUnassigned: unassigned.filter((l: any) => l.language === "spanish").length,
-        englishUnassigned: unassigned.filter((l: any) => l.language !== "spanish").length,
+        spanishUnassigned: unassigned.filter((l: any) => ["spanish", "spanish_probable"].includes(l.language)).length,
+        englishUnassigned: unassigned.filter((l: any) => l.language === "english").length,
+        unknownUnassigned: unassigned.filter((l: any) => !["spanish", "spanish_probable", "english"].includes(l.language)).length,
+        needsReview: unassigned.filter((l: any) => l.callable !== true).length,
       };
     },
   });
@@ -49,7 +53,7 @@ export default function BrandaroDistribution() {
       const { data } = await supabase
         .from("brandaro_lead_distributions")
         .select("*")
-        .order("distributed_at", { ascending: false })
+        .order("created_at", { ascending: false })
         .limit(20);
       return data || [];
     },
@@ -98,7 +102,7 @@ export default function BrandaroDistribution() {
             <Flame className="h-5 w-5 text-amber-500 mx-auto mb-1" />
             <p className="text-2xl font-bold text-amber-500">{stats?.hotUnassigned || 0}</p>
             <p className="text-xs text-muted-foreground">🔥 HOT Unassigned</p>
-            <p className="text-[10px] text-amber-500/70 mt-1">Assign FIRST → Call immediately</p>
+            <p className="text-[10px] text-amber-500/70 mt-1">Reviewed + callable only</p>
           </CardContent>
         </Card>
         <Card className="border-blue-500/40 bg-blue-500/5">
@@ -106,7 +110,7 @@ export default function BrandaroDistribution() {
             <Clock className="h-5 w-5 text-blue-500 mx-auto mb-1" />
             <p className="text-2xl font-bold text-blue-500">{stats?.warmUnassigned || 0}</p>
             <p className="text-xs text-muted-foreground">⚡ WARM Unassigned</p>
-            <p className="text-[10px] text-blue-500/70 mt-1">After HOT exhausted</p>
+            <p className="text-[10px] text-blue-500/70 mt-1">Reviewed + callable only</p>
           </CardContent>
         </Card>
         <Card className="border-muted bg-muted/20">
@@ -114,7 +118,7 @@ export default function BrandaroDistribution() {
             <Snowflake className="h-5 w-5 text-muted-foreground mx-auto mb-1" />
             <p className="text-2xl font-bold text-muted-foreground">{stats?.coldUnassigned || 0}</p>
             <p className="text-xs text-muted-foreground">❄️ COLD Unassigned</p>
-            <p className="text-[10px] text-muted-foreground/70 mt-1">Low priority queue</p>
+            <p className="text-[10px] text-muted-foreground/70 mt-1">Reviewed + callable only</p>
           </CardContent>
         </Card>
       </div>
@@ -176,7 +180,9 @@ export default function BrandaroDistribution() {
           </CardHeader>
           <CardContent className="flex gap-4">
             <Badge variant="outline">🇺🇸 English: {stats?.englishUnassigned || 0}</Badge>
-            <Badge variant="outline">🇪🇸 Spanish: {stats?.spanishUnassigned || 0}</Badge>
+            <Badge variant="outline">🇪🇸 Spanish confirmed + probable: {stats?.spanishUnassigned || 0}</Badge>
+            <Badge variant="outline">Language unknown: {stats?.unknownUnassigned || 0}</Badge>
+            <Badge variant="outline">Needs review: {stats?.needsReview || 0}</Badge>
           </CardContent>
         </Card>
       )}
@@ -221,7 +227,7 @@ export default function BrandaroDistribution() {
             <div className="space-y-1.5 max-h-64 overflow-y-auto">
               {distributions.map((d: any) => (
                 <div key={d.id} className="flex items-center justify-between text-xs bg-muted/30 rounded p-2 border border-border">
-                  <span className="text-muted-foreground">{new Date(d.distributed_at).toLocaleString()}</span>
+                  <span className="text-muted-foreground">{new Date(d.created_at).toLocaleString()}</span>
                   <span className="text-foreground truncate max-w-[200px]">{d.distribution_reason}</span>
                 </div>
               ))}

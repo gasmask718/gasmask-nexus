@@ -60,11 +60,13 @@ export function VAReassignControl({
     const target = next === "__unassign__" ? null : next;
     setSaving(true);
     try {
-      const { error } = await supabase
-        .from("brandaro_qualified_leads")
-        .update({ assigned_va: target, updated_at: new Date().toISOString() } as any)
-        .eq("id", leadId);
+      const { data, error } = await supabase.rpc("brandaro_assign_master_lead", {
+        p_lead_id: leadId,
+        p_va_id: target,
+        p_require_unassigned: false,
+      });
       if (error) throw error;
+      if (!(data as any)?.success) throw new Error((data as any)?.reason || "Assignment was not saved");
       toast.success(
         target
           ? `Reassigned ${leadName} to ${vas?.find((v) => v.user_id === target)?.name || "VA"}`
@@ -72,6 +74,9 @@ export function VAReassignControl({
       );
       queryClient.invalidateQueries({ queryKey: ["brandaro-leads-table"] });
       queryClient.invalidateQueries({ queryKey: ["brandaro-pm-dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["manager-spanish-leads"] });
+      queryClient.invalidateQueries({ queryKey: ["va-assigned-leads"] });
+      queryClient.invalidateQueries({ queryKey: ["va-en-assigned-leads"] });
       onChanged?.();
     } catch (err: any) {
       toast.error(`Reassign failed: ${err.message}`);

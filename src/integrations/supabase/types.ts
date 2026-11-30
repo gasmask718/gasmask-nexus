@@ -410,6 +410,264 @@ export type Database = {
         }
         Relationships: []
       }
+      _bk_brandaro_qualified_leads_20261130: {
+        Row: {
+          address: string | null
+          ai_paused: boolean | null
+          assigned_va: string | null
+          backed_up_at: string | null
+          best_call_source: string | null
+          business_name: string | null
+          business_status: string | null
+          call_attempts: number | null
+          call_notes: string | null
+          call_source: string | null
+          callback_scheduled_at: string | null
+          campaign_id: string | null
+          category: string | null
+          city: string | null
+          claude_analysis_summary: Json | null
+          clean_lead_id: string | null
+          contact_title: string | null
+          conversion_date: string | null
+          converted: boolean | null
+          created_at: string | null
+          dc_call_id: string | null
+          dc_lead_quality: string | null
+          dc_overall_score: number | null
+          dc_queue_id: string | null
+          demo_created_at: string | null
+          demo_link: string | null
+          demo_sent_at: string | null
+          demo_status: string | null
+          demo_url: string | null
+          derived_state: string | null
+          derived_timezone: string | null
+          discovery_job_id: string | null
+          email: string | null
+          engagement_score: number | null
+          excitement_level: string | null
+          first_name: string | null
+          full_name: string | null
+          google_maps_url: string | null
+          google_place_id: string | null
+          has_website: boolean | null
+          id: string | null
+          industry: string | null
+          jurisdiction_confidence: string | null
+          jurisdiction_resolved_at: string | null
+          jurisdiction_source: string | null
+          last_call_at: string | null
+          last_called_at: string | null
+          last_dc_call_at: string | null
+          last_dc_call_date: string | null
+          last_name: string | null
+          last_reply_at: string | null
+          last_reply_text: string | null
+          lead_status: string | null
+          name_for_emails: string | null
+          next_callback_at: string | null
+          phone_last10: string | null
+          phone_number: string | null
+          photos: Json | null
+          pipeline_stage: string | null
+          place_id: string | null
+          postal_code: string | null
+          priority_score: number | null
+          priority_tier: string | null
+          proposal_amount: number | null
+          proposal_package: string | null
+          proposal_status: string | null
+          query_source: string | null
+          rating: number | null
+          revenue_amount: number | null
+          review_count: number | null
+          reviews: Json | null
+          service_interest: string | null
+          sms_count: number | null
+          source_file: string | null
+          state: string | null
+          street: string | null
+          stripe_payment_link: string | null
+          subtypes: string | null
+          total_dc_calls: number | null
+          total_va_calls: number | null
+          updated_at: string | null
+          va_notes: string | null
+          website_status: string | null
+        }
+        Insert: {
+          address?: string | null
+          ai_paused?: boolean | null
+          assigned_va?: string | null
+          backed_up_at?: string | null
+          best_call_source?: string | null
+          business_name?: string | null
+          business_status?: string | null
+          call_attempts?: number | null
+          call_notes?: string | null
+          call_source?: string | null
+          callback_scheduled_at?: string | null
+          campaign_id?: string | null
+          category?: string | null
+          city?: string | null
+          claude_analysis_summary?: Json | null
+          clean_lead_id?: string | null
+          contact_title?: string | null
+          conversion_date?: string | null
+          converted?: boolean | null
+          created_at?: string | null
+          dc_call_id?: string | null
+          dc_lead_quality?: string | null
+          dc_overall_score?: number | null
+          dc_queue_id?: string | null
+          demo_created_at?: string | null
+          demo_link?: string | null
+          demo_sent_at?: string | null
+          demo_status?: string | null
+          demo_url?: string | null
+          derived_state?: string | null
+          derived_timezone?: string | null
+          discovery_job_id?: string | null
+          email?: string | null
+          engagement_score?: number | null
+          excitement_level?: string | null
+          first_name?: string | null
+          full_name?: string | null
+          google_maps_url?: string | null
+          google_place_id?: string | null
+          has_website?: boolean | null
+          id?: string | null
+          industry?: string | null
+          jurisdiction_confidence?: string | null
+          jurisdiction_resolved_at?: string | null
+          jurisdiction_source?: string | null
+          last_call_at?: string | null
+          last_called_at?: string | null
+          last_dc_call_at?: string | null
+          last_dc_call_date?: string | null
+          last_name?: string | null
+          last_reply_at?: string | null
+          last_reply_text?: string | null
+          lead_status?: string | null
+          name_for_emails?: string | null
+          next_callback_at?: string | null
+          phone_last10?: string | null
+          phone_number?: string | null
+          photos?: Json | null
+          pipeline_stage?: string | null
+          place_id?: string | null
+          postal_code?: string | null
+          priority_score?: number | null
+          priority_tier?: string | null
+          proposal_amount?: number | null
+          proposal_package?: string | null
+          proposal_status?: string | null
+          query_source?: string | null
+          rating?: number | null
+          revenue_amount?: number | null
+          review_count?: number | null
+          reviews?: Json | null
+          service_interest?: string | null
+          sms_count?: number | null
+          source_file?: string | null
+          state?: string | null
+          street?: string | null
+          stripe_payment_link?: string | null
+          subtypes?: string | null
+          total_dc_calls?: number | null
+          total_va_calls?: number | null
+          updated_at?: string | null
+          va_notes?: string | null
+          website_status?: string | null
+        }
+        Update: {
+          address?: string | null
+          ai_paused?: boolean | null
+          assigned_va?: string | null
+          backed_up_at?: string | null
+          best_call_source?: string | null
+          business_name?: string | null
+          business_status?: string | null
+          call_attempts?: number | null
+          call_notes?: string | null
+          call_source?: string | null
+          callback_scheduled_at?: string | null
+          campaign_id?: string | null
+          category?: string | null
+          city?: string | null
+          claude_analysis_summary?: Json | null
+          clean_lead_id?: string | null
+          contact_title?: string | null
+          conversion_date?: string | null
+          converted?: boolean | null
+          created_at?: string | null
+          dc_call_id?: string | null
+          dc_lead_quality?: string | null
+          dc_overall_score?: number | null
+          dc_queue_id?: string | null
+          demo_created_at?: string | null
+          demo_link?: string | null
+          demo_sent_at?: string | null
+          demo_status?: string | null
+          demo_url?: string | null
+          derived_state?: string | null
+          derived_timezone?: string | null
+          discovery_job_id?: string | null
+          email?: string | null
+          engagement_score?: number | null
+          excitement_level?: string | null
+          first_name?: string | null
+          full_name?: string | null
+          google_maps_url?: string | null
+          google_place_id?: string | null
+          has_website?: boolean | null
+          id?: string | null
+          industry?: string | null
+          jurisdiction_confidence?: string | null
+          jurisdiction_resolved_at?: string | null
+          jurisdiction_source?: string | null
+          last_call_at?: string | null
+          last_called_at?: string | null
+          last_dc_call_at?: string | null
+          last_dc_call_date?: string | null
+          last_name?: string | null
+          last_reply_at?: string | null
+          last_reply_text?: string | null
+          lead_status?: string | null
+          name_for_emails?: string | null
+          next_callback_at?: string | null
+          phone_last10?: string | null
+          phone_number?: string | null
+          photos?: Json | null
+          pipeline_stage?: string | null
+          place_id?: string | null
+          postal_code?: string | null
+          priority_score?: number | null
+          priority_tier?: string | null
+          proposal_amount?: number | null
+          proposal_package?: string | null
+          proposal_status?: string | null
+          query_source?: string | null
+          rating?: number | null
+          revenue_amount?: number | null
+          review_count?: number | null
+          reviews?: Json | null
+          service_interest?: string | null
+          sms_count?: number | null
+          source_file?: string | null
+          state?: string | null
+          street?: string | null
+          stripe_payment_link?: string | null
+          subtypes?: string | null
+          total_dc_calls?: number | null
+          total_va_calls?: number | null
+          updated_at?: string | null
+          va_notes?: string | null
+          website_status?: string | null
+        }
+        Relationships: []
+      }
       _bk_invites_20261106: {
         Row: {
           accepted_at: string | null
@@ -28316,24 +28574,51 @@ export type Database = {
           assigned_va_id: string | null
           business_id: string | null
           business_name: string
+          call_attempts: number | null
+          call_notes: string | null
+          callable: boolean
           created_at: string | null
+          demo_created_at: string | null
+          demo_link: string | null
+          demo_sent_at: string | null
+          demo_status: string | null
+          demo_url: string | null
           email: string | null
           english_description: string | null
           has_website: boolean | null
+          historical_has_website: boolean | null
+          historical_website_status: string | null
           id: string
           industry: string | null
           intent_score: number | null
           language: string | null
+          language_evidence: string | null
+          last_call_at: string | null
           location: string | null
           lock_assigned_by: string | null
+          next_callback_at: string | null
           phone: string | null
+          phone_e164: string | null
+          phone_last10: string | null
           pipeline: string
           priority_tier: string | null
+          qualified_lead_id: string | null
+          reconciliation_error: string | null
           region: string | null
+          region_evidence: string | null
           source: string | null
+          source_assigned_va_id: string | null
+          source_hash: string | null
+          source_priority_tier: string | null
+          source_status: string | null
+          source_updated_at: string | null
           spanish_description: string | null
           status: string | null
+          suppression_reason: string | null
+          suppression_status: string
+          synced_at: string | null
           updated_at: string | null
+          va_notes: string | null
           website: string | null
         }
         Insert: {
@@ -28342,24 +28627,51 @@ export type Database = {
           assigned_va_id?: string | null
           business_id?: string | null
           business_name: string
+          call_attempts?: number | null
+          call_notes?: string | null
+          callable?: boolean
           created_at?: string | null
+          demo_created_at?: string | null
+          demo_link?: string | null
+          demo_sent_at?: string | null
+          demo_status?: string | null
+          demo_url?: string | null
           email?: string | null
           english_description?: string | null
           has_website?: boolean | null
+          historical_has_website?: boolean | null
+          historical_website_status?: string | null
           id?: string
           industry?: string | null
           intent_score?: number | null
           language?: string | null
+          language_evidence?: string | null
+          last_call_at?: string | null
           location?: string | null
           lock_assigned_by?: string | null
+          next_callback_at?: string | null
           phone?: string | null
+          phone_e164?: string | null
+          phone_last10?: string | null
           pipeline?: string
           priority_tier?: string | null
+          qualified_lead_id?: string | null
+          reconciliation_error?: string | null
           region?: string | null
+          region_evidence?: string | null
           source?: string | null
+          source_assigned_va_id?: string | null
+          source_hash?: string | null
+          source_priority_tier?: string | null
+          source_status?: string | null
+          source_updated_at?: string | null
           spanish_description?: string | null
           status?: string | null
+          suppression_reason?: string | null
+          suppression_status?: string
+          synced_at?: string | null
           updated_at?: string | null
+          va_notes?: string | null
           website?: string | null
         }
         Update: {
@@ -28368,24 +28680,51 @@ export type Database = {
           assigned_va_id?: string | null
           business_id?: string | null
           business_name?: string
+          call_attempts?: number | null
+          call_notes?: string | null
+          callable?: boolean
           created_at?: string | null
+          demo_created_at?: string | null
+          demo_link?: string | null
+          demo_sent_at?: string | null
+          demo_status?: string | null
+          demo_url?: string | null
           email?: string | null
           english_description?: string | null
           has_website?: boolean | null
+          historical_has_website?: boolean | null
+          historical_website_status?: string | null
           id?: string
           industry?: string | null
           intent_score?: number | null
           language?: string | null
+          language_evidence?: string | null
+          last_call_at?: string | null
           location?: string | null
           lock_assigned_by?: string | null
+          next_callback_at?: string | null
           phone?: string | null
+          phone_e164?: string | null
+          phone_last10?: string | null
           pipeline?: string
           priority_tier?: string | null
+          qualified_lead_id?: string | null
+          reconciliation_error?: string | null
           region?: string | null
+          region_evidence?: string | null
           source?: string | null
+          source_assigned_va_id?: string | null
+          source_hash?: string | null
+          source_priority_tier?: string | null
+          source_status?: string | null
+          source_updated_at?: string | null
           spanish_description?: string | null
           status?: string | null
+          suppression_reason?: string | null
+          suppression_status?: string
+          synced_at?: string | null
           updated_at?: string | null
+          va_notes?: string | null
           website?: string | null
         }
         Relationships: [
@@ -28408,6 +28747,13 @@ export type Database = {
             columns: ["business_id"]
             isOneToOne: false
             referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brandaro_leads_master_qualified_lead_id_fkey"
+            columns: ["qualified_lead_id"]
+            isOneToOne: false
+            referencedRelation: "brandaro_qualified_leads"
             referencedColumns: ["id"]
           },
         ]
@@ -169440,6 +169786,14 @@ export type Database = {
       bl_norm_name: { Args: { _t: string }; Returns: string }
       boost_queue_priority_for_hour: {
         Args: { p_business_id: string; p_now_ts?: string }
+        Returns: Json
+      }
+      brandaro_assign_master_lead: {
+        Args: {
+          p_lead_id: string
+          p_require_unassigned?: boolean
+          p_va_id: string
+        }
         Returns: Json
       }
       bridge_ambassador_role_to_ut: {

@@ -13,6 +13,19 @@ import {
 } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
+const ASSIGNMENT_BLOCKED_STATUSES = new Set([
+  "quarantine_missing_phone", "quarantine_invalid_phone", "not_interested",
+  "disqualified", "wrong_number", "do_not_call", "dnc", "sold", "closed",
+]);
+
+function eligibleForAssignment(lead: any): boolean {
+  return Boolean(
+    lead.phone_e164 &&
+    lead.suppression_status === "checked_clear" &&
+    !ASSIGNMENT_BLOCKED_STATUSES.has(lead.status)
+  );
+}
+
 export default function SpanishManagerDashboard() {
   const queryClient = useQueryClient();
   const [selectedVA, setSelectedVA] = useState<string>("all");
@@ -34,33 +47,39 @@ export default function SpanishManagerDashboard() {
       if (!currentUser?.id) return [];
       const { data } = await (supabase as any)
         .from("brandaro_team_hierarchy")
-        .select("va_id, status, profiles!brandaro_team_hierarchy_va_id_fkey(id, full_name, email)")
+        .select("va_id, status, profiles!brandaro_team_hierarchy_va_id_fkey(id, name, email)")
         .eq("manager_id", currentUser.id)
         .eq("status", "active");
       return (data || []).map((d: any) => ({
         id: d.va_id,
-        name: d.profiles?.full_name || d.profiles?.email || "VA",
+        name: d.profiles?.name || d.profiles?.email || "VA",
         email: d.profiles?.email,
       }));
     },
     enabled: !!currentUser?.id,
   });
 
-  // Get all Spanish leads (manager sees all assigned to their team + unassigned)
+  const teamIds = teamVAs.map((va: any) => va.id).sort().join(",");
+
+  // Confirmed and probable Spanish leads: unassigned or assigned to this manager's team.
   const { data: leads = [], isLoading } = useQuery({
-    queryKey: ["manager-spanish-leads", currentUser?.id, selectedVA],
+    queryKey: ["manager-spanish-leads", currentUser?.id, selectedVA, teamIds],
     queryFn: async () => {
       if (!currentUser?.id) return [];
       let query = (supabase as any)
         .from("brandaro_leads_master")
         .select("*")
-        .eq("language", "spanish")
+        .in("language", ["spanish", "spanish_probable"])
         .order("created_at", { ascending: false })
         .limit(200);
 
       if (selectedVA && selectedVA !== "all" && selectedVA !== "unassigned") {
         query = query.eq("assigned_va_id", selectedVA);
       } else if (selectedVA === "unassigned") {
+        query = query.is("assigned_va_id", null);
+      } else if (teamVAs.length) {
+        query = query.or(`assigned_va_id.is.null,assigned_va_id.in.(${teamVAs.map((va: any) => va.id).join(",")})`);
+      } else {
         query = query.is("assigned_va_id", null);
       }
 
@@ -74,6 +93,7 @@ export default function SpanishManagerDashboard() {
   // Stats
   const totalLeads = leads.length;
   const unassigned = leads.filter((l: any) => !l.assigned_va_id).length;
+  const assignableUnassigned = leads.filter((l: any) => !l.assigned_va_id && eligibleForAssignment(l));
   const interested = leads.filter((l: any) => l.status === "interested").length;
   const closed = leads.filter((l: any) => l.status === "closed").length;
 
@@ -92,44 +112,50 @@ export default function SpanishManagerDashboard() {
     };
   });
 
-  // Assign lead to VA
+  // Assign through the atomic master + qualified action.
   const assignLead = useMutation({
     mutationFn: async ({ leadId, vaId }: { leadId: string; vaId: string }) => {
-      const { error } = await (supabase as any)
-        .from("brandaro_leads_master")
-        .update({ assigned_va_id: vaId, assigned_manager_id: currentUser?.id })
-        .eq("id", leadId);
-      if (error) throw error;
-
-      // Log assignment
-      await (supabase as any).from("brandaro_lead_assignments").insert({
-        lead_id: leadId,
-        assigned_by: currentUser?.id,
-        assigned_to: vaId,
+      const { data, error } = await supabase.rpc("brandaro_assign_master_lead", {
+        p_lead_id: leadId,
+        p_va_id: vaId,
+        p_require_unassigned: false,
       });
+      if (error) throw error;
+      if (!(data as any)?.success) throw new Error((data as any)?.reason || "Assignment was not saved");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["manager-spanish-leads"] });
+      queryClient.invalidateQueries({ queryKey: ["brandaro-leads-table"] });
+      queryClient.invalidateQueries({ queryKey: ["va-assigned-leads"] });
       toast.success("Lead asignado ✅");
     },
-    onError: () => toast.error("Error al asignar lead"),
+    onError: (error: any) => toast.error(`Error al asignar: ${error.message}`),
   });
 
-  // Bulk assign unassigned leads
+  // Bulk assignment checks every result and never overwrites a simultaneous assignment.
   const bulkAssign = useMutation({
     mutationFn: async (vaId: string) => {
-      const unassignedLeads = leads.filter((l: any) => !l.assigned_va_id);
-      for (const lead of unassignedLeads) {
-        await (supabase as any)
-          .from("brandaro_leads_master")
-          .update({ assigned_va_id: vaId, assigned_manager_id: currentUser?.id })
-          .eq("id", lead.id);
+      let assigned = 0;
+      const failures: string[] = [];
+      for (const lead of assignableUnassigned) {
+        const { data, error } = await supabase.rpc("brandaro_assign_master_lead", {
+          p_lead_id: lead.id,
+          p_va_id: vaId,
+          p_require_unassigned: true,
+        });
+        if (error) failures.push(error.message);
+        else if ((data as any)?.success) assigned++;
       }
+      if (failures.length) throw new Error(`${assigned} asignados; ${failures.length} fallaron: ${failures[0]}`);
+      return assigned;
     },
-    onSuccess: () => {
+    onSuccess: (assigned) => {
       queryClient.invalidateQueries({ queryKey: ["manager-spanish-leads"] });
-      toast.success(`${unassigned} leads asignados`);
+      queryClient.invalidateQueries({ queryKey: ["brandaro-leads-table"] });
+      queryClient.invalidateQueries({ queryKey: ["va-assigned-leads"] });
+      toast.success(`${assigned} leads asignados`);
     },
+    onError: (error: any) => toast.error(error.message),
   });
 
   const getVAName = (vaId: string) => {
@@ -207,10 +233,10 @@ export default function SpanishManagerDashboard() {
               </SelectContent>
             </Select>
 
-            {unassigned > 0 && teamVAs.length > 0 && (
+            {assignableUnassigned.length > 0 && teamVAs.length > 0 && (
               <Select onValueChange={(vaId) => bulkAssign.mutate(vaId)}>
                 <SelectTrigger className="w-56">
-                  <SelectValue placeholder={`Asignar ${unassigned} leads a...`} />
+                  <SelectValue placeholder={`Asignar ${assignableUnassigned.length} elegibles a...`} />
                 </SelectTrigger>
                 <SelectContent>
                   {teamVAs.map((va: any) => (
@@ -264,9 +290,12 @@ export default function SpanishManagerDashboard() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Select onValueChange={(vaId) => assignLead.mutate({ leadId: lead.id, vaId })}>
+                        <Select
+                          onValueChange={(vaId) => assignLead.mutate({ leadId: lead.id, vaId })}
+                          disabled={!eligibleForAssignment(lead)}
+                        >
                           <SelectTrigger className="w-32 h-8 text-xs">
-                            <SelectValue placeholder="Asignar" />
+                            <SelectValue placeholder={eligibleForAssignment(lead) ? "Asignar" : "No elegible"} />
                           </SelectTrigger>
                           <SelectContent>
                             {teamVAs.map((va: any) => (

@@ -4,37 +4,55 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Brain, Zap, RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+type DistributionResult = {
+  distributed: number;
+  total_unassigned?: number;
+  by_tier?: { hot: number; warm: number; cold: number };
+  va_loads?: Record<string, number>;
+  message?: string;
+  errors?: { lead_id?: string; stage: string; error: string }[];
+};
+
 export default function AIDistributionPage() {
   const { toast } = useToast();
-  const [autoEnabled, setAutoEnabled] = useState(false);
+  const [language, setLanguage] = useState<'spanish' | 'english'>('spanish');
   const [distributing, setDistributing] = useState(false);
-  const [result, setResult] = useState<{ assigned: number; va_count: number; error?: string } | null>(null);
+  const [result, setResult] = useState<DistributionResult | null>(null);
 
   const runDistribution = async () => {
     setDistributing(true);
     setResult(null);
-
-    const { data, error } = await supabase.rpc('distribute_leads_to_vas');
-
-    if (error) {
-      toast({ title: 'Distribution failed', description: error.message, variant: 'destructive' });
-    } else {
-      const res = data as any;
+    try {
+      const { data, error } = await supabase.functions.invoke('brandaro-auto-distribute', {
+        body: { language, max_per_va: 20 },
+      });
+      if (error) throw error;
+      const res = data as DistributionResult;
       setResult(res);
-      if (res.error) {
-        toast({ title: 'No VAs available', description: res.error, variant: 'destructive' });
+      if (res.errors?.length) {
+        toast({
+          title: 'Distribution completed with errors',
+          description: `${res.distributed} assigned; ${res.errors.length} errors: ${res.errors[0].error}`,
+          variant: 'destructive',
+        });
       } else {
         toast({
           title: 'Distribution complete',
-          description: `${res.assigned} leads distributed across ${res.va_count} VAs`,
+          description: `${res.distributed} reviewed leads distributed. ${res.message || ''}`,
         });
       }
+    } catch (error: any) {
+      toast({ title: 'Distribution failed', description: error.message, variant: 'destructive' });
+    } finally {
+      setDistributing(false);
     }
-    setDistributing(false);
   };
+
+  const vaCount = Object.keys(result?.va_loads || {}).filter((id) => (result?.va_loads?.[id] || 0) > 0).length;
 
   return (
     <div className="space-y-6">
@@ -43,26 +61,24 @@ export default function AIDistributionPage() {
           <Brain className="h-6 w-6 text-primary" /> Automated AI Distribution
         </h1>
         <p className="text-sm text-muted-foreground">
-          Smart load-balanced lead assignment across all active VAs
+          Load-balanced assignment of reviewed, callable master leads
         </p>
       </div>
 
-      {/* Toggle Card */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <CardTitle className="text-base">Auto-Distribution Mode</CardTitle>
               <CardDescription>
-                When enabled, new unassigned leads will be auto-distributed on trigger
+                Automatic mode stays OFF. Reconciliation never releases leads for calling or distribution.
               </CardDescription>
             </div>
-            <Switch checked={autoEnabled} onCheckedChange={setAutoEnabled} />
+            <Switch checked={false} disabled aria-label="Auto-distribution disabled" />
           </div>
         </CardHeader>
       </Card>
 
-      {/* How It Works */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
@@ -72,56 +88,60 @@ export default function AIDistributionPage() {
         <CardContent className="space-y-3 text-sm">
           <div className="flex items-start gap-3">
             <Badge className="bg-primary/20 text-primary text-xs shrink-0 mt-0.5">1</Badge>
-            <p>System identifies all unassigned leads, sorted by priority score (HOT first)</p>
+            <p>Only reviewed, callable, unsuppressed leads with valid phones are eligible.</p>
           </div>
           <div className="flex items-start gap-3">
             <Badge className="bg-primary/20 text-primary text-xs shrink-0 mt-0.5">2</Badge>
-            <p>Active VAs are ranked by current lead count (lowest load first)</p>
+            <p>Spanish includes confirmed and probable Spanish; English never includes unknown-language leads.</p>
           </div>
           <div className="flex items-start gap-3">
             <Badge className="bg-primary/20 text-primary text-xs shrink-0 mt-0.5">3</Badge>
-            <p>Leads are round-robin distributed starting with the least-loaded VA</p>
+            <p>One representative wins each assignment; simultaneous runs cannot overwrite one another.</p>
           </div>
           <div className="flex items-start gap-3">
             <Badge className="bg-primary/20 text-primary text-xs shrink-0 mt-0.5">4</Badge>
-            <p>Each VA sees only their assigned leads — no access to the master list</p>
+            <p>Rejected, closed, missing-phone, and quarantined leads stay out of distribution.</p>
           </div>
         </CardContent>
       </Card>
 
-      {/* Manual Trigger */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Run Distribution Now</CardTitle>
           <CardDescription>
-            Manually trigger the distribution engine to assign all unassigned leads
+            Manually assign up to 20 eligible leads per active VA. No call or message is sent.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Button
-            onClick={runDistribution}
-            disabled={distributing}
-            className="gap-2"
-            size="lg"
-          >
-            {distributing ? (
-              <><RefreshCw className="h-4 w-4 animate-spin" /> Distributing...</>
-            ) : (
-              <><Zap className="h-4 w-4" /> Distribute Leads Now</>
-            )}
-          </Button>
+          <div className="flex flex-wrap gap-3 items-center">
+            <Select value={language} onValueChange={(value: 'spanish' | 'english') => setLanguage(value)}>
+              <SelectTrigger className="w-56" aria-label="Distribution language">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="spanish">Spanish confirmed + probable</SelectItem>
+                <SelectItem value="english">English confirmed only</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button onClick={runDistribution} disabled={distributing} className="gap-2" size="lg">
+              {distributing ? (
+                <><RefreshCw className="h-4 w-4 animate-spin" /> Distributing...</>
+              ) : (
+                <><Zap className="h-4 w-4" /> Distribute Reviewed Leads</>
+              )}
+            </Button>
+          </div>
 
-          {result && !result.error && (
+          {result && !result.errors?.length && (
             <div className="flex items-center gap-2 text-sm text-emerald-500">
               <CheckCircle2 className="h-4 w-4" />
-              {result.assigned} leads distributed across {result.va_count} VAs
+              {result.distributed} leads distributed across {vaCount} VAs. {result.message || ''}
             </div>
           )}
-
-          {result?.error && (
-            <div className="flex items-center gap-2 text-sm text-destructive">
-              <AlertCircle className="h-4 w-4" />
-              {(result as any).error}
+          {!!result?.errors?.length && (
+            <div className="flex items-start gap-2 text-sm text-destructive">
+              <AlertCircle className="h-4 w-4 mt-0.5" />
+              <span>{result.distributed} assigned; {result.errors.length} errors. First: {result.errors[0].error}</span>
             </div>
           )}
         </CardContent>

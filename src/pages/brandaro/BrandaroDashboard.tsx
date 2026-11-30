@@ -104,8 +104,9 @@ export default function BrandaroDashboard() {
   // Derived metrics
   const totalMaster = masterLeads?.length || 0;
   const unassigned = masterLeads?.filter((l: any) => !l.assigned_va_id).length || 0;
-  const spanishLeads = masterLeads?.filter((l: any) => l.language === "spanish").length || 0;
-  const englishLeads = masterLeads?.filter((l: any) => l.language === "english" || !l.language).length || 0;
+  const spanishLeads = masterLeads?.filter((l: any) => ["spanish", "spanish_probable"].includes(l.language)).length || 0;
+  const englishLeads = masterLeads?.filter((l: any) => l.language === "english").length || 0;
+  const unknownLanguageLeads = masterLeads?.filter((l: any) => !["spanish", "spanish_probable", "english"].includes(l.language)).length || 0;
   const interestedMaster = masterLeads?.filter((l: any) => l.status === "interested").length || 0;
   const closedMaster = masterLeads?.filter((l: any) => l.status === "closed").length || 0;
 
@@ -162,7 +163,7 @@ export default function BrandaroDashboard() {
           <StatCard title="AI Calls Made" value={aiCallStats?.total || 0} icon={Bot} accent="text-violet-400" onClick={() => navigate("/os/brandaro/ai-calling")} />
           <StatCard title="AI Interested" value={aiCallStats?.interested || 0} icon={PhoneCall} accent="text-emerald-400" />
           <StatCard title="SMS Sent" value={messagesSent} icon={Send} accent="text-blue-400" onClick={() => navigate("/os/brandaro/conversations")} />
-          <StatCard title="English / Spanish" value={`${englishLeads} / ${spanishLeads}`} icon={Globe} accent="text-cyan-400" />
+          <StatCard title="English / Spanish / Unknown" value={`${englishLeads} / ${spanishLeads} / ${unknownLanguageLeads}`} icon={Globe} accent="text-cyan-400" />
         </div>
       </div>
 

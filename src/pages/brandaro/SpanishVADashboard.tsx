@@ -18,11 +18,14 @@ import { useCall } from "@/components/communication/CallProvider";
 interface Lead {
   id: string;
   business_name: string;
-  phone: string;
+  phone: string | null;
   email?: string;
   status: string;
   intent_score?: number;
   region?: string;
+  language?: string;
+  callable?: boolean;
+  suppression_status?: string;
   created_at: string;
 }
 
@@ -43,6 +46,9 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
   form_sent: { label: "Formulario Enviado", color: "bg-cyan-500/20 text-cyan-400" },
   form_completed: { label: "Formulario Completo", color: "bg-purple-500/20 text-purple-400" },
   closed: { label: "Cerrado", color: "bg-green-500/20 text-green-400" },
+  hot_lead: { label: "Lead Caliente", color: "bg-amber-500/20 text-amber-400" },
+  quarantine_missing_phone: { label: "Sin Teléfono — Revisión", color: "bg-muted text-muted-foreground" },
+  quarantine_invalid_phone: { label: "Teléfono Incierto — Revisión", color: "bg-muted text-muted-foreground" },
 };
 
 export default function SpanishVADashboard() {
@@ -73,6 +79,7 @@ export default function SpanishVADashboard() {
         .from("brandaro_leads_master")
         .select("*")
         .eq("assigned_va_id", currentUser.id)
+        .in("language", ["spanish", "spanish_probable"])
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data || []) as Lead[];
@@ -95,21 +102,13 @@ export default function SpanishVADashboard() {
     enabled: !!selectedLead?.id,
   });
 
-  // Performance stats
-  const { data: stats } = useQuery({
-    queryKey: ["va-stats", currentUser?.id],
-    queryFn: async () => {
-      if (!currentUser?.id) return { total: 0, interested: 0, forms: 0, closed: 0 };
-      const all = leads;
-      return {
-        total: all.length,
-        interested: all.filter((l: Lead) => l.status === "interested").length,
-        forms: all.filter((l: Lead) => ["form_sent", "form_completed"].includes(l.status)).length,
-        closed: all.filter((l: Lead) => l.status === "closed").length,
-      };
-    },
-    enabled: leads.length >= 0,
-  });
+  // Performance stats derive from the same filtered rows shown below.
+  const stats = {
+    total: leads.length,
+    interested: leads.filter((l: Lead) => l.status === "interested").length,
+    forms: leads.filter((l: Lead) => ["form_sent", "form_completed"].includes(l.status)).length,
+    closed: leads.filter((l: Lead) => l.status === "closed").length,
+  };
 
   // Update lead status
   const updateStatus = useMutation({
@@ -117,7 +116,8 @@ export default function SpanishVADashboard() {
       const { error } = await (supabase as any)
         .from("brandaro_leads_master")
         .update({ status })
-        .eq("id", leadId);
+        .eq("id", leadId)
+        .eq("assigned_va_id", currentUser?.id);
       if (error) throw error;
     },
     onSuccess: (_, { status }) => {
@@ -242,10 +242,12 @@ export default function SpanishVADashboard() {
                   <div className="flex items-start justify-between mb-2">
                     <div>
                       <h3 className="font-semibold text-foreground">{lead.business_name || "Sin Nombre"}</h3>
-                      <p className="text-sm text-muted-foreground">{lead.phone}</p>
-                      {lead.region && (
-                        <span className="text-xs text-muted-foreground">📍 {lead.region}</span>
-                      )}
+                      <p className="text-sm text-muted-foreground">{lead.phone || "Sin teléfono"}</p>
+                      <div className="flex flex-wrap gap-2 mt-1">
+                        {lead.region && <span className="text-xs text-muted-foreground">📍 {lead.region}</span>}
+                        {lead.language === "spanish_probable" && <Badge variant="outline" className="text-[10px]">Español probable</Badge>}
+                        {!lead.callable && <Badge variant="outline" className="text-[10px]">Revisión requerida antes de llamar</Badge>}
+                      </div>
                     </div>
                     <Badge className={STATUS_MAP[lead.status]?.color || "bg-muted text-muted-foreground"}>
                       {STATUS_MAP[lead.status]?.label || lead.status}
@@ -260,8 +262,11 @@ export default function SpanishVADashboard() {
                           size="sm"
                           variant="outline"
                           className="text-xs"
+                          disabled={!lead.callable || !lead.phone}
+                          title={!lead.callable ? "Revisión requerida antes de llamar" : undefined}
                           onClick={(e) => {
                             e.stopPropagation();
+                            if (!lead.callable || !lead.phone) return;
                             initiateCall({ destinationPhone: lead.phone, entityType: 'store', entityId: lead.id, entityName: lead.business_name });
                             updateStatus.mutate({ leadId: lead.id, status: "contacted" });
                           }}

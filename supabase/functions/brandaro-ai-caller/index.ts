@@ -171,10 +171,13 @@ serve(async (req) => {
       .from("brandaro_leads_master")
       .select("id, business_name, phone, language, region, intent_score")
       .not("phone", "is", null)
+      .eq("callable", true)
       .order("intent_score", { ascending: false })
       .limit(batch_size);
 
-    if (language_filter) {
+    if (language_filter === "spanish") {
+      query = query.in("language", ["spanish", "spanish_probable"]);
+    } else if (language_filter) {
       query = query.eq("language", language_filter);
     }
 
@@ -197,7 +200,7 @@ serve(async (req) => {
       .in("lead_id", leadIds)
       .gte("created_at", oneDayAgo);
     if (recentErr) {
-      console.error("[brandaro-ai-caller] recent-calls lookup failed:", recentErr);
+      throw new Error(`Recent-call safety lookup failed: ${recentErr.message}`);
     }
 
     const recentlyCalledIds = new Set((recentCalls || []).map((c: any) => c.lead_id));

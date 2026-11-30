@@ -37,24 +37,27 @@ export default function BrandaroGlobalControl() {
   const { data: distStats } = useQuery({
     queryKey: ["brandaro-distribution-stats"],
     queryFn: async () => {
-      const { data: unassigned } = await supabase
+      const { count: unassigned, error: unassignedError } = await supabase
         .from("brandaro_leads_master")
-        .select("id", { count: "exact" })
+        .select("id", { count: "exact", head: true })
         .is("assigned_va_id", null);
+      if (unassignedError) throw unassignedError;
 
-      const { data: assigned } = await supabase
+      const { count: assigned, error: assignedError } = await supabase
         .from("brandaro_leads_master")
-        .select("id", { count: "exact" })
+        .select("id", { count: "exact", head: true })
         .not("assigned_va_id", "is", null);
+      if (assignedError) throw assignedError;
 
-      const { data: distributions } = await supabase
+      const { count: distributions, error: distributionsError } = await supabase
         .from("brandaro_lead_distributions")
-        .select("id", { count: "exact" });
+        .select("id", { count: "exact", head: true });
+      if (distributionsError) throw distributionsError;
 
       return {
-        unassigned: unassigned?.length || 0,
-        assigned: assigned?.length || 0,
-        totalDistributions: distributions?.length || 0,
+        unassigned: unassigned || 0,
+        assigned: assigned || 0,
+        totalDistributions: distributions || 0,
       };
     },
   });

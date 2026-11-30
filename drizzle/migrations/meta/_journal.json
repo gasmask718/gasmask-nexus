@@ -323,6 +323,34 @@
       "when": 1793969045016,
       "tag": "0045_census_geocode_nightly_cron",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796050135146,
+      "tag": "0046_brandaro_lead_reconciliation_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796050329263,
+      "tag": "0047_brandaro_atomic_lead_assignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796050493844,
+      "tag": "0048_fix_brandaro_phone_normalization_trigger",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796050653102,
+      "tag": "0049_retire_unsafe_brandaro_distribution",
+      "breakpoints": true
     }
   ]
 }

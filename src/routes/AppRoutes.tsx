@@ -195,6 +195,9 @@ const VADashboardPage = lazy(() => import('@/pages/brandaro/VADashboardPage'));
 const VAManagerPage = lazy(() => import('@/pages/brandaro/VAManagerPage'));
 const VARosterPage = lazy(() => import('@/pages/brandaro/VARosterPage'));
 const AIDistributionPage = lazy(() => import('@/pages/brandaro/AIDistributionPage'));
+const EnglishVADashboard = lazy(() => import('@/pages/brandaro/EnglishVADashboard'));
+const SpanishVADashboard = lazy(() => import('@/pages/brandaro/SpanishVADashboard'));
+const SpanishManagerDashboard = lazy(() => import('@/pages/brandaro/SpanishManagerDashboard'));
 const BrandaroHubLayout = lazy(() => import('@/pages/brandaro/BrandaroHubLayout'));
 const BrandaroWarRoom = lazy(() => import('@/pages/brandaro/BrandaroWarRoom'));
 const FollowUpEnginePage = lazy(() => import('@/pages/brandaro/FollowUpEnginePage'));
@@ -4062,6 +4065,9 @@ export default function AppRoutes() {
           <Route path="va-performance" element={<VAPerformancePage />} />
           <Route path="va-roster" element={<VARosterPage />} />
           <Route path="ai-distribution" element={<AIDistributionPage />} />
+          <Route path="va-english" element={<EnglishVADashboard />} />
+          <Route path="va-espanol" element={<SpanishVADashboard />} />
+          <Route path="manager-espanol" element={<SpanishManagerDashboard />} />
           <Route path="closer-ai" element={<CloserAIPage />} />
 
           {/* ── Pipeline ── */}
