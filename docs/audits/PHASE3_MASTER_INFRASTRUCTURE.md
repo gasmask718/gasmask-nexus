@@ -43,3 +43,10 @@ These are listed in the approved plan (1–9). Tests 2, 4, 5, 6, 7 (logic) and 8
 - A staging project with its own Cloud. A draft is not isolated because it shares functions and keys.
 - The UT venue team must confirm the Media contract fields.
 - Owner decisions: finance_manager, school/PR schema, the 29 stale "active" campaigns, the DNC list restore.
+
+## Execution run 2026-12-01 (owner approved all six)
+- Staging isolation: **not available**. No tool creates a separate backend project. A draft gets its own test database, but backend functions, secrets and outbound network are shared with the live app, and the draft falls back to the live database if its setup fails. Nothing was deployed and no draft was created.
+- Finance: reuse `accountant` as the finance manager. has_finance_access() already = owner/admin/accountant. Payout execution stays owner/admin (clipper-payout already enforces this).
+- The offline patches are in docs/patches/phase3, logic in src/lib/integrations/phase3.ts, and 17/17 tests pass.
+- DNC: no verified source exists in the database or the Drive backups (dnc_list is 0 in both the Nov 9 and Dec 1 backups). The only route left is the platform pre-wipe backup, which needs the owner's written OK.
+- Stale campaigns: all 29 are QA/smoke/upload test campaigns (Jun 30–Jul 15). The pause SQL is prepared but has not been run.

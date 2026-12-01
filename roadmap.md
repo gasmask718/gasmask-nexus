@@ -117,5 +117,8 @@
 
 ## Phase 3 infrastructure (2026-12-01)
 - [x] Read-only audit + local contract module/tests (docs/audits/PHASE3_MASTER_INFRASTRUCTURE.md)
-- [ ] P1–P7 patch assignments — waiting on owner approvals + staging project
+- [x] Phase 3 offline patches + tests (docs/patches/phase3)
+- [ ] Apply patches — waiting on an isolated staging backend
+- [ ] Pause 29 stale campaigns — waiting on owner go (SQL ready)
+- [ ] DNC restore — no verified source; needs owner OK to check the pre-wipe platform backup
 - [ ] Clipper Connect / Earn Hub / TopTier contract check — waiting on workspace access
