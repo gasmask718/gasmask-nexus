@@ -99,3 +99,15 @@
 
 - [x] A) Photo verification audit + fix: field-visit-photos private bucket + storage policies; store_visits.photo_paths; StoreVisitEngine photo capture + GPS; StoreDetail field-visits section; fixed change_list_items entity_type 'store_questionnaire'→'questionnaire' (blocked EVERY visit submit); fixed VisitHistoryTab broken columns. E2E tested as owner on TEST store (photo uploaded, GPS 40.6782/-73.9442, row saved, photo+location render on store profile). Test photo files deleted; 3 test store_visits rows marked 'TEST ROW' (delete_guard blocks removal).
 - [x] B) Owner route portal: all 10 Ching Day routes (170 stops, all join to stores) verified visible in /ambassador/routes (screenshot) and RCC Live tab (66 mentions). routes.assigned_to = owner user id matches both portals' filters; RLS allows assignee read/update. Route-name display fix (useAmbassadorRoutes title = route.name) applied but NOT re-verified in preview.
+
+## Queued: UT launch implementation (owner approved Dec 1 2026)
+- [ ] Audit UT hub via docs/audits/UNFORGETTABLE_TIMES_OS_HUB_AUDIT.md, DYNASTY_CLIPPER_NATION_OS_FLOOR_AUDIT.md, DYNASTY_CREATORS_AMBASSADORS_ALL_BUSINESSES_MASTER.md
+- [ ] Fix UT unauthorized access, mock metrics (real queries or "unavailable"), broken UT navigation
+- [ ] UT-scoped campaign config/drafts in existing calling army/Clipper/recruitment/affiliate/media factory only where missing
+- [ ] Verify UT marketplace (dea77d23) integration read-only; no invented endpoints
+- [ ] School/commercial inquiry routing + PR drafts via existing CRM (if safe)
+- [ ] Build + targeted tests, report files/migrations/commit
+## Account Registry (owner-only) — in progress
+- [x] Tables, owner-only RLS, secret guard, history, import RPC, seed
+- [x] Page /penthouse/account-registry + nav, unit tests
+- [ ] Role access test (rolled back), build check, commit
