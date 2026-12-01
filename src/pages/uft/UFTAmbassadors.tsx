@@ -18,23 +18,17 @@ const TIER_CONFIG: Record<string, { color: string; sales: string; rate: string }
   platinum: { color: 'bg-purple-500/20 text-purple-400', sales: '31+', rate: '15%' },
 };
 
-const DEMO_AMBASSADORS: UFTAmbassador[] = [
-  { rank: 1, name: 'Maria Santos', tier: 'platinum', total_sales: 47, total_earned: 8420, commission_rate: 15, status: 'active', ref_code: 'MARIA47' },
-  { rank: 2, name: 'James Wright', tier: 'gold', total_sales: 28, total_earned: 4200, commission_rate: 12, status: 'active', ref_code: 'JAMES28' },
-  { rank: 3, name: 'Aisha Johnson', tier: 'gold', total_sales: 22, total_earned: 3300, commission_rate: 12, status: 'active', ref_code: 'AISHA22' },
-  { rank: 4, name: 'Carlos Rivera', tier: 'silver', total_sales: 14, total_earned: 1680, commission_rate: 10, status: 'active', ref_code: 'CARLOS14' },
-  { rank: 5, name: 'Destiny Parks', tier: 'bronze', total_sales: 3, total_earned: 288, commission_rate: 8, status: 'active', ref_code: 'DESTINY3' },
-];
 
 export default function UFTAmbassadors() {
   const [ambassadors, setAmbassadors] = useState<UFTAmbassador[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [smsMessage, setSmsMessage] = useState('');
 
   useEffect(() => {
     getUFTAmbassadorLeaderboard()
-      .then((data) => setAmbassadors(data.length ? data : DEMO_AMBASSADORS))
-      .catch(() => setAmbassadors(DEMO_AMBASSADORS))
+      .then((data) => setAmbassadors(data))
+      .catch((e: Error) => { setAmbassadors([]); setLoadError(e.message); })
       .finally(() => setLoading(false));
   }, []);
 
@@ -58,6 +52,11 @@ export default function UFTAmbassadors() {
 
   return (
     <div className="space-y-6 p-6">
+      {loadError && (
+        <div role="status" className="rounded-md border border-destructive/40 bg-destructive/15 px-3 py-2 text-sm">
+          Live marketplace ambassador data unavailable: {loadError}
+        </div>
+      )}
       <div className="flex items-center gap-3">
         <Award className="h-7 w-7 text-purple-400" />
         <div>

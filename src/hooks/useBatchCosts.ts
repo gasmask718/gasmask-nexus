@@ -120,9 +120,11 @@ export function useUpsertBatchCost() {
   return useMutation({
     mutationFn: async ({
       batch_id,
-      ...costs
+      ...rawCosts
     }: Partial<BatchCost> & { batch_id: string }) => {
       const { data: userData } = await supabase.auth.getUser();
+      // labor_cost and total_material_cost are computed by the database; never write them.
+      const { labor_cost: _computed, total_material_cost: _computedTotal, id: _id, ...costs } = rawCosts as typeof rawCosts & { labor_cost?: number; total_material_cost?: number };
 
       // Check if record exists
       const { data: existing } = await supabase

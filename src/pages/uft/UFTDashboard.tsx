@@ -9,19 +9,11 @@ import {
   ExternalLink, CheckCircle, AlertTriangle, XCircle, PartyPopper,
 } from 'lucide-react';
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer,
+  Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell,
 } from 'recharts';
 import { Link } from 'react-router-dom';
 
-const REVENUE_MOCK = [
-  { month: 'Nov', bookings: 12400, fees: 1860 },
-  { month: 'Dec', bookings: 18200, fees: 2730 },
-  { month: 'Jan', bookings: 15800, fees: 2370 },
-  { month: 'Feb', bookings: 22100, fees: 3315 },
-  { month: 'Mar', bookings: 28500, fees: 4275 },
-  { month: 'Apr', bookings: 31200, fees: 4680 },
-];
 
 const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'];
 
@@ -144,16 +136,10 @@ export default function UFTDashboard() {
         <Card className="lg:col-span-2">
           <CardHeader><CardTitle className="text-base">Platform Revenue</CardTitle></CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={REVENUE_MOCK}>
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
-                <Tooltip formatter={(v: number) => formatCurrency(v)} />
-                <Legend />
-                <Bar dataKey="bookings" name="Booking Revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="fees" name="Platform Fee" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <div className="h-[280px] flex flex-col items-center justify-center text-center text-sm text-muted-foreground gap-1">
+              <p className="font-medium">Monthly revenue history unavailable</p>
+              <p>The marketplace does not provide month-by-month revenue yet. Totals above are live.</p>
+            </div>
           </CardContent>
         </Card>
 
@@ -193,7 +179,7 @@ export default function UFTDashboard() {
         </Card>
 
         <Card>
-          <CardHeader><CardTitle className="text-base">Platform Health</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">Launch checklist (manual notes — not live-checked)</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-1.5 max-h-96 overflow-y-auto">
               {HEALTH_ITEMS.map((item) => (

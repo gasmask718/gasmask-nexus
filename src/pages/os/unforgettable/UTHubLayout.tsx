@@ -12,6 +12,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { useUTApiBudget } from '@/hooks/useUTApiBudget';
 import { AlertTriangle } from 'lucide-react';
 
+// Screens that still generate their numbers in-page (no saved records behind them).
+// Shown with a clear banner so sample data is never mistaken for real data.
+const SAMPLE_DATA_PATHS = /^\/os\/unforgettable\/(scheduling|payroll|documents|availability|performance|communications|customer-service|ai-calling|staff\/[^/]+\/performance)(\/|$)/;
+
 const PINK = '#E91E8C';
 
 const normalizeAmbassadorStatus = (status?: string | null) => {
@@ -253,6 +257,12 @@ export default function UTHubLayout() {
               ? `Places API PAUSED — $${Number(budget.month_remaining ?? 0).toFixed(2)} left of $${Number(budget.monthly_limit ?? 0).toFixed(2)}. No Google calls will be made.`
               : `Places API budget ${budget.status} — $${Number(budget.month_remaining ?? 0).toFixed(2)} left of $${Number(budget.monthly_limit ?? 0).toFixed(2)}.`}
           </Link>
+        )}
+        {SAMPLE_DATA_PATHS.test(location.pathname) && (
+          <div role="status" className="mb-4 flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/15 px-3 py-2 text-sm">
+            <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+            <span><strong>Sample data — not real records.</strong> This screen is not connected to saved data yet. Buttons here do not save anything.</span>
+          </div>
         )}
         <Outlet />
       </main>

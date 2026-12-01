@@ -85,7 +85,9 @@ export function useTopTierDrivers() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, ...updates }: Partial<TopTierDriver> & { id: string }) => {
+    mutationFn: async ({ id, ...rest }: Partial<TopTierDriver> & { id: string }) => {
+      // full_name is computed by the database; never write it.
+      const { full_name: _computed, ...updates } = rest;
       const { data, error } = await supabase
         .from('tt_drivers')
         .update(updates)

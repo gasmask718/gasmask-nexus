@@ -101,13 +101,16 @@
 - [x] B) Owner route portal: all 10 Ching Day routes (170 stops, all join to stores) verified visible in /ambassador/routes (screenshot) and RCC Live tab (66 mentions). routes.assigned_to = owner user id matches both portals' filters; RLS allows assignee read/update. Route-name display fix (useAmbassadorRoutes title = route.name) applied but NOT re-verified in preview.
 
 ## Queued: UT launch implementation (owner approved Dec 1 2026)
-- [ ] Audit UT hub via docs/audits/UNFORGETTABLE_TIMES_OS_HUB_AUDIT.md, DYNASTY_CLIPPER_NATION_OS_FLOOR_AUDIT.md, DYNASTY_CREATORS_AMBASSADORS_ALL_BUSINESSES_MASTER.md
-- [ ] Fix UT unauthorized access, mock metrics (real queries or "unavailable"), broken UT navigation
-- [ ] UT-scoped campaign config/drafts in existing calling army/Clipper/recruitment/affiliate/media factory only where missing
-- [ ] Verify UT marketplace (dea77d23) integration read-only; no invented endpoints
+- [x] Audit UT hub via docs/audits/UNFORGETTABLE_TIMES_OS_HUB_AUDIT.md, DYNASTY_CLIPPER_NATION_OS_FLOOR_AUDIT.md, DYNASTY_CREATORS_AMBASSADORS_ALL_BUSINESSES_MASTER.md
+- [x] Fix UT unauthorized access, mock metrics (real queries or "unavailable"), broken UT navigation
+- [ ] (waiting on owner: rotate marketplace key + decide shared business_leads access) UT-scoped campaign config/drafts in existing calling army/Clipper/recruitment/affiliate/media factory only where missing
+- [x] Verify UT marketplace (dea77d23) integration read-only; no invented endpoints
 - [ ] School/commercial inquiry routing + PR drafts via existing CRM (if safe)
-- [ ] Build + targeted tests, report files/migrations/commit
+- [x] Build + targeted tests, report files/migrations/commit
 ## Account Registry (owner-only) — in progress
 - [x] Tables, owner-only RLS, secret guard, history, import RPC, seed
 - [x] Page /penthouse/account-registry + nav, unit tests
 - [x] Role access test (rolled back), build check, commit
+
+- [ ] Owner: rotate the UT marketplace key (it was public in old app code), then add it as UFT_MARKETPLACE_API_KEY in Project Settings → Secrets
+- [ ] Owner decision: shared business_leads table lets any signed-in user manage all businesses' leads

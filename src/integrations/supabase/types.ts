@@ -24,6 +24,7 @@ export type Database = {
           store_id: string
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           formatted?: string | null
@@ -53,6 +54,7 @@ export type Database = {
           snapped_at: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           alt_phone?: string | null
           name?: string | null
@@ -74,17 +76,18 @@ export type Database = {
       _auto_book_backup: {
         Row: {
           backup_date: string
-          row_data: Json
+          row_data: NonNullable<Json>
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           backup_date?: string
-          row_data: Json
+          row_data: NonNullable<Json>
           table_name: string
         }
         Update: {
           backup_date?: string
-          row_data?: Json
+          row_data?: NonNullable<Json>
           table_name?: string
         }
         Relationships: []
@@ -109,6 +112,7 @@ export type Database = {
           wr_owner: number | null
           wr_phone: number | null
         }
+        ComputedFields: never
         Insert: {
           batch_num: number
           id?: number
@@ -163,6 +167,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           coverage_radius_miles?: number | null
@@ -205,6 +210,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           coverage_radius_miles?: number | null
@@ -252,6 +258,7 @@ export type Database = {
           task_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           ambassador_name?: string | null
@@ -330,6 +337,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_daily_cost_cap?: number | null
           ai_call_daily_limit?: number | null
@@ -496,6 +504,7 @@ export type Database = {
           va_notes: string | null
           website_status: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_paused?: boolean | null
@@ -689,6 +698,7 @@ export type Database = {
           token: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_user_id?: string | null
@@ -761,6 +771,7 @@ export type Database = {
           was_on_time: boolean | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_arrival?: string | null
           actual_departure?: string | null
@@ -858,6 +869,7 @@ export type Database = {
           type: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_distance_km?: number | null
           actual_duration_minutes?: number | null
@@ -969,6 +981,7 @@ export type Database = {
           type: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_distance_km?: number | null
           actual_duration_minutes?: number | null
@@ -1124,6 +1137,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           cadence_status?: string | null
           cadence_updated_at?: string | null
@@ -1427,6 +1441,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -1850,6 +1865,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -2273,6 +2289,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -2696,6 +2713,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -3003,6 +3021,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -3093,6 +3112,7 @@ export type Database = {
           west_indian_pct: number | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ambassador_action_note?: string | null
@@ -3184,6 +3204,7 @@ export type Database = {
           prospect_status: string | null
           recheck_note: string | null
         }
+        ComputedFields: never
         Insert: {
           borough_or_county?: string | null
           city?: string | null
@@ -3212,6 +3233,7 @@ export type Database = {
           delete_name: string | null
           loaded_at: string
         }
+        ComputedFields: never
         Insert: {
           delete_id: string
           delete_name?: string | null
@@ -3232,6 +3254,7 @@ export type Database = {
           survivor_id: string
           survivor_name: string | null
         }
+        ComputedFields: never
         Insert: {
           delete_id: string
           delete_name?: string | null
@@ -3264,6 +3287,7 @@ export type Database = {
           survivors_live: number | null
           swaps: number | null
         }
+        ComputedFields: never
         Insert: {
           cleanup_skipped_due_to_invoices?: number | null
           deleted_cleanup?: number | null
@@ -3394,6 +3418,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -3645,6 +3670,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           brand?: string | null
@@ -3853,6 +3879,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -4059,6 +4086,7 @@ export type Database = {
           run_id: string | null
           target_id: string | null
         }
+        ComputedFields: never
         Insert: {
           at?: string | null
           id?: number
@@ -4097,6 +4125,7 @@ export type Database = {
           req4: number | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           addr_fix?: string | null
           boro2?: string | null
@@ -4139,6 +4168,7 @@ export type Database = {
           kind: string | null
           pfx: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string | null
           kind?: string | null
@@ -4171,6 +4201,7 @@ export type Database = {
           verdict: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           dup_of?: string | null
@@ -4220,6 +4251,7 @@ export type Database = {
           p: string | null
           rid: string | null
         }
+        ComputedFields: never
         Insert: {
           a?: string | null
           live_id?: string | null
@@ -4249,6 +4281,7 @@ export type Database = {
           store_id: string | null
           tubes: number | null
         }
+        ComputedFields: never
         Insert: {
           amt?: number | null
           boxes?: number | null
@@ -4282,6 +4315,7 @@ export type Database = {
           survivor_name: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           delete_id: string
@@ -4312,6 +4346,7 @@ export type Database = {
           survivor_name: string | null
           survivor_store_id: string
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           extra_phones?: string | null
@@ -4338,6 +4373,7 @@ export type Database = {
           survivor_name: string | null
           survivor_store_id: string
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           applied_at?: string
@@ -4367,6 +4403,7 @@ export type Database = {
           survivor_store_id: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           delete_store_id: string
@@ -4484,6 +4521,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -4737,6 +4775,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           brand?: string | null
@@ -4866,6 +4905,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -4958,6 +4998,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           brand?: string | null
@@ -5084,6 +5125,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -5217,6 +5259,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -5423,6 +5466,7 @@ export type Database = {
           reconstructed: boolean
           snapped_at: string
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_street?: string | null
@@ -5455,6 +5499,7 @@ export type Database = {
           store_id: string | null
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current?: string | null
           field?: string | null
@@ -5480,6 +5525,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           description?: string | null
@@ -5505,6 +5551,7 @@ export type Database = {
           store_name: string | null
           v7_key: string | null
         }
+        ComputedFields: never
         Insert: {
           google_address?: string | null
           prod_store_id: string
@@ -5527,6 +5574,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           note?: string | null
@@ -5551,6 +5599,7 @@ export type Database = {
           store_id: string | null
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current?: string | null
           field?: string | null
@@ -5570,19 +5619,20 @@ export type Database = {
       _joba_snap_stores: {
         Row: {
           run_id: string
-          snap: Json
+          snap: NonNullable<Json>
           snapped_at: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           run_id: string
-          snap: Json
+          snap: NonNullable<Json>
           snapped_at?: string
           store_id: string
         }
         Update: {
           run_id?: string
-          snap?: Json
+          snap?: NonNullable<Json>
           snapped_at?: string
           store_id?: string
         }
@@ -5598,6 +5648,7 @@ export type Database = {
           status: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           key?: string | null
@@ -5625,6 +5676,7 @@ export type Database = {
           paid_amt: number | null
           paid_flag: string | null
         }
+        ComputedFields: never
         Insert: {
           key?: string | null
           owed_amt?: number | null
@@ -5644,6 +5696,7 @@ export type Database = {
           key: string | null
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           key?: string | null
           note?: string | null
@@ -5661,6 +5714,7 @@ export type Database = {
           req_id: number | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           addr?: string | null
           created_at?: string | null
@@ -5681,6 +5735,7 @@ export type Database = {
           req_id: number | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           addr?: string | null
           req_id?: number | null
@@ -5701,6 +5756,7 @@ export type Database = {
           run_at: string | null
           test_name: string | null
         }
+        ComputedFields: never
         Insert: {
           actual?: string | null
           expected?: string | null
@@ -5727,6 +5783,7 @@ export type Database = {
           phone: string | null
           snapshotted_at: string
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_street?: string | null
@@ -5756,6 +5813,7 @@ export type Database = {
           store_id: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address_street?: string | null
           city?: string | null
@@ -5783,6 +5841,7 @@ export type Database = {
           loaded_at: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           address?: string | null
@@ -5809,6 +5868,7 @@ export type Database = {
           lead_store_id: string | null
           loaded_at: string
         }
+        ComputedFields: never
         Insert: {
           cust_name?: string | null
           existing_customer_id?: string | null
@@ -5845,6 +5905,7 @@ export type Database = {
           wr_owner: number | null
           wr_phone: number | null
         }
+        ComputedFields: never
         Insert: {
           batch_num: number
           id?: number
@@ -5893,6 +5954,7 @@ export type Database = {
           tier: string | null
           v7_key: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           prod_store_id: string
@@ -5917,6 +5979,7 @@ export type Database = {
           store_id: string
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -5942,6 +6005,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           description?: string | null
@@ -5968,6 +6032,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           note: string
@@ -5992,6 +6057,7 @@ export type Database = {
           store_id: string
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -6016,6 +6082,7 @@ export type Database = {
           tier: string | null
           v7_key: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           prod_store_id: string
@@ -6040,6 +6107,7 @@ export type Database = {
           store_id: string
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -6065,6 +6133,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           description?: string | null
@@ -6091,6 +6160,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           note: string
@@ -6115,6 +6185,7 @@ export type Database = {
           store_id: string
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -6147,6 +6218,7 @@ export type Database = {
           store_name: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -6186,6 +6258,7 @@ export type Database = {
           store_name: string | null
           v7_key: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           prod_store_id: string
@@ -6209,6 +6282,7 @@ export type Database = {
           store_name: string | null
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -6236,6 +6310,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           description?: string | null
@@ -6263,6 +6338,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           date_status?: string | null
           id?: number
@@ -6290,6 +6366,7 @@ export type Database = {
           store_name: string | null
           v7_value: string | null
         }
+        ComputedFields: never
         Insert: {
           current_value?: string | null
           field: string
@@ -6393,6 +6470,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -6568,6 +6646,7 @@ export type Database = {
           k: string | null
           v: number | null
         }
+        ComputedFields: never
         Insert: {
           k?: string | null
           v?: number | null
@@ -6618,6 +6697,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_daily_cost_cap?: number | null
           ai_call_daily_limit?: number | null
@@ -6742,6 +6822,7 @@ export type Database = {
           unit_type: string | null
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -6884,6 +6965,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           brand?: string | null
@@ -7061,6 +7143,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           amount_source?: string | null
@@ -7225,6 +7308,7 @@ export type Database = {
           was_on_time: boolean | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_arrival?: string | null
           actual_departure?: string | null
@@ -7314,6 +7398,7 @@ export type Database = {
           type: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_distance_km?: number | null
           actual_duration_minutes?: number | null
@@ -7457,6 +7542,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           cadence_status?: string | null
           cadence_updated_at?: string | null
@@ -7683,6 +7769,7 @@ export type Database = {
           updated_at: string | null
           zip: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           assigned_ambassador_id?: string | null
@@ -7995,6 +8082,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_ambassador_id?: string | null
@@ -8285,6 +8373,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -8346,6 +8435,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -8494,6 +8584,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -8723,6 +8814,7 @@ export type Database = {
           switch_quantity: number | null
           tubes_updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           brand_name?: string | null
@@ -8882,6 +8974,7 @@ export type Database = {
           whatsapp: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           address_line_1?: string | null
@@ -9123,6 +9216,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           brand?: string | null
@@ -9321,6 +9415,7 @@ export type Database = {
           updated_at: string | null
           zip: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           assigned_ambassador_id?: string | null
@@ -9516,6 +9611,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -9568,6 +9664,7 @@ export type Database = {
           note_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_action_items?: string[] | null
           ai_risk_flags?: string[] | null
@@ -9608,6 +9705,7 @@ export type Database = {
           reviewed_at: string
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           new_phone?: string | null
@@ -9645,6 +9743,7 @@ export type Database = {
           source_id: string | null
           source_type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           brand?: string | null
@@ -9690,6 +9789,7 @@ export type Database = {
           timeline: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_assignment_fee?: number | null
           assigned_to?: string | null
@@ -9753,6 +9853,7 @@ export type Database = {
           session_id: string
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           ended_at?: string | null
@@ -9803,6 +9904,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           cleaned_at?: string | null
           new_address?: string | null
@@ -9840,6 +9942,7 @@ export type Database = {
           review_status: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: string | null
           extracted_address?: string | null
@@ -9920,7 +10023,7 @@ export type Database = {
       }
       addresses: {
         Row: {
-          address: Json
+          address: NonNullable<Json>
           created_at: string
           id: string
           is_default: boolean
@@ -9928,8 +10031,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          address: Json
+          address: NonNullable<Json>
           created_at?: string
           id?: string
           is_default?: boolean
@@ -9938,7 +10042,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          address?: Json
+          address?: NonNullable<Json>
           created_at?: string
           id?: string
           is_default?: boolean
@@ -9957,6 +10061,7 @@ export type Database = {
           store_id: string
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           evidence?: string | null
@@ -9987,6 +10092,7 @@ export type Database = {
           target_id: string | null
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id: string
@@ -10022,6 +10128,7 @@ export type Database = {
           started_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           actions_taken?: Json | null
           admin_user_id: string
@@ -10099,6 +10206,7 @@ export type Database = {
           quiet_hours_start: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_user_id: string
           channel: string
@@ -10129,19 +10237,20 @@ export type Database = {
           channel: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           recipient: string
           related_id: string | null
           related_table: string | null
           sent_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           channel: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           recipient: string
           related_id?: string | null
           related_table?: string | null
@@ -10153,7 +10262,7 @@ export type Database = {
           channel?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           recipient?: string
           related_id?: string | null
           related_table?: string | null
@@ -10177,6 +10286,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_label: string
           action_type: string
@@ -10230,6 +10340,7 @@ export type Database = {
           scenario_type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: string | null
           ai_recommendations?: string[] | null
@@ -10276,6 +10387,7 @@ export type Database = {
           time_window: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_items?: Json | null
           ai_recommendations?: string[] | null
@@ -10326,6 +10438,7 @@ export type Database = {
           trigger_name: string
           trigger_type: string
         }
+        ComputedFields: never
         Insert: {
           auto_generated_task?: boolean | null
           category: string
@@ -10373,6 +10486,7 @@ export type Database = {
           referral_code: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           converted?: boolean | null
@@ -10450,6 +10564,7 @@ export type Database = {
           paid_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           click_id?: string | null
@@ -10555,6 +10670,7 @@ export type Database = {
           store_id: string | null
           task_type: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           ai_notes?: string | null
@@ -10720,6 +10836,7 @@ export type Database = {
           reason: string
           to_agent_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted?: boolean | null
           assignment_id?: string | null
@@ -10771,17 +10888,18 @@ export type Database = {
           created_at: string
           id: string
           memory_type: string
-          memory_value: Json
+          memory_value: NonNullable<Json>
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           confidence?: number | null
           created_at?: string
           id?: string
           memory_type: string
-          memory_value?: Json
+          memory_value?: NonNullable<Json>
           store_id: string
           updated_at?: string
         }
@@ -10791,7 +10909,7 @@ export type Database = {
           created_at?: string
           id?: string
           memory_type?: string
-          memory_value?: Json
+          memory_value?: NonNullable<Json>
           store_id?: string
           updated_at?: string
         }
@@ -10922,6 +11040,7 @@ export type Database = {
           original_action: Json | null
           supervisor_id: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           assignment_id?: string | null
@@ -10978,6 +11097,7 @@ export type Database = {
           previous_tone: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           corrected_tone?: string | null
@@ -11022,13 +11142,14 @@ export type Database = {
           id: string
           modification_what_changed: string | null
           modification_why_changed: string | null
-          reasoning: Json
+          reasoning: NonNullable<Json>
           risk_level: string
           sla_deadline: string | null
           status: string
           task_id: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_summary: string
           action_type: string
@@ -11044,7 +11165,7 @@ export type Database = {
           id?: string
           modification_what_changed?: string | null
           modification_why_changed?: string | null
-          reasoning?: Json
+          reasoning?: NonNullable<Json>
           risk_level?: string
           sla_deadline?: string | null
           status?: string
@@ -11066,7 +11187,7 @@ export type Database = {
           id?: string
           modification_what_changed?: string | null
           modification_why_changed?: string | null
-          reasoning?: Json
+          reasoning?: NonNullable<Json>
           risk_level?: string
           sla_deadline?: string | null
           status?: string
@@ -11106,6 +11227,7 @@ export type Database = {
           is_destructive: boolean
           requires_human_review: boolean
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           category: string
@@ -11137,6 +11259,7 @@ export type Database = {
           resolved_at: string | null
           was_escalated: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -11196,6 +11319,7 @@ export type Database = {
           voice_mode: string | null
           voice_provider: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           business_id?: string | null
@@ -11277,6 +11401,7 @@ export type Database = {
           severity: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           action_description: string
           ai_worker_id?: string | null
@@ -11325,7 +11450,7 @@ export type Database = {
           confidence_at_event: number | null
           created_at: string
           decision_trace_id: string | null
-          event_payload: Json
+          event_payload: NonNullable<Json>
           event_severity: string
           event_type: string
           id: string
@@ -11337,6 +11462,7 @@ export type Database = {
           triggered_by: string | null
           trust_score_at_event: number | null
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           authorization_id?: string | null
@@ -11344,7 +11470,7 @@ export type Database = {
           confidence_at_event?: number | null
           created_at?: string
           decision_trace_id?: string | null
-          event_payload?: Json
+          event_payload?: NonNullable<Json>
           event_severity?: string
           event_type: string
           id?: string
@@ -11363,7 +11489,7 @@ export type Database = {
           confidence_at_event?: number | null
           created_at?: string
           decision_trace_id?: string | null
-          event_payload?: Json
+          event_payload?: NonNullable<Json>
           event_severity?: string
           event_type?: string
           id?: string
@@ -11409,13 +11535,14 @@ export type Database = {
           id: string
           intent_timeline: Json | null
           is_immutable: boolean | null
-          payload: Json
+          payload: NonNullable<Json>
           prev_hash: string | null
           row_hash: string | null
           sentiment_timeline: Json | null
           session_id: string | null
           transcript_at_event: string | null
         }
+        ComputedFields: never
         Insert: {
           audit_type: string
           business_id?: string | null
@@ -11425,7 +11552,7 @@ export type Database = {
           id?: string
           intent_timeline?: Json | null
           is_immutable?: boolean | null
-          payload: Json
+          payload: NonNullable<Json>
           prev_hash?: string | null
           row_hash?: string | null
           sentiment_timeline?: Json | null
@@ -11441,7 +11568,7 @@ export type Database = {
           id?: string
           intent_timeline?: Json | null
           is_immutable?: boolean | null
-          payload?: Json
+          payload?: NonNullable<Json>
           prev_hash?: string | null
           row_hash?: string | null
           sentiment_timeline?: Json | null
@@ -11478,6 +11605,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
@@ -11527,6 +11655,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           config?: Json | null
           created_at?: string
@@ -11585,6 +11714,7 @@ export type Database = {
           require_resolved_queue: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_disclosure_script?: string | null
           auto_downgrade_on_failure?: boolean | null
@@ -11694,6 +11824,7 @@ export type Database = {
           voice_provider_override: string | null
           voicemail_count: number | null
         }
+        ComputedFields: never
         Insert: {
           answered_calls?: number | null
           auto_followup_text?: boolean | null
@@ -11832,6 +11963,7 @@ export type Database = {
           session_id: string | null
           transcript_snapshot: string | null
         }
+        ComputedFields: never
         Insert: {
           active_thresholds?: Json | null
           business_id?: string | null
@@ -11898,6 +12030,7 @@ export type Database = {
           updated_at: string
           version: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           business_id?: string | null
@@ -11956,6 +12089,7 @@ export type Database = {
           voice_id: string | null
           voice_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           business_id?: string | null
@@ -12156,6 +12290,7 @@ export type Database = {
           session_id: string | null
           was_accurate: boolean | null
         }
+        ComputedFields: never
         Insert: {
           actual_outcome?: string | null
           business_id?: string | null
@@ -12259,6 +12394,7 @@ export type Database = {
           updated_at: string
           voice_matrix_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_flow_id?: string | null
           ai_notes?: string | null
@@ -12555,6 +12691,7 @@ export type Database = {
           reason: string | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -12594,6 +12731,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_entity_ids?: string[] | null
           affected_entity_type?: string | null
@@ -12641,6 +12779,7 @@ export type Database = {
           suggested_action: string
           urgency: number
         }
+        ComputedFields: never
         Insert: {
           actioned_at?: string | null
           actioned_by?: string | null
@@ -12691,6 +12830,7 @@ export type Database = {
           repair_cost: number | null
           resale_price: number | null
         }
+        ComputedFields: never
         Insert: {
           arv?: number | null
           as_is_value?: number | null
@@ -12750,6 +12890,7 @@ export type Database = {
           scope_value: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -12804,6 +12945,7 @@ export type Database = {
           triggered_by: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           adjustment_delta?: number | null
           approved_by?: string | null
@@ -12864,16 +13006,17 @@ export type Database = {
           brand: string | null
           briefing_date: string
           briefing_type: string
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           brand?: string | null
           briefing_date?: string
           briefing_type: string
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           id?: string
         }
@@ -12882,7 +13025,7 @@ export type Database = {
           brand?: string | null
           briefing_date?: string
           briefing_type?: string
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
         }
@@ -12895,7 +13038,7 @@ export type Database = {
           ai_agent: string
           blocked_reason: string | null
           created_at: string
-          decision_payload: Json
+          decision_payload: NonNullable<Json>
           enforcement_source: string | null
           id: string
           neighborhood_id: string | null
@@ -12903,13 +13046,14 @@ export type Database = {
           permission_source: string
           territory_address_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           actor?: string | null
           ai_agent: string
           blocked_reason?: string | null
           created_at?: string
-          decision_payload?: Json
+          decision_payload?: NonNullable<Json>
           enforcement_source?: string | null
           id?: string
           neighborhood_id?: string | null
@@ -12923,7 +13067,7 @@ export type Database = {
           ai_agent?: string
           blocked_reason?: string | null
           created_at?: string
-          decision_payload?: Json
+          decision_payload?: NonNullable<Json>
           enforcement_source?: string | null
           id?: string
           neighborhood_id?: string | null
@@ -12986,6 +13130,7 @@ export type Database = {
           summary: string | null
           voices_assigned: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_revenue?: number | null
           business_id?: string | null
@@ -13047,6 +13192,7 @@ export type Database = {
           user_id: string | null
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence: number
           contributing_factors?: Json | null
@@ -13094,6 +13240,7 @@ export type Database = {
           reason_code: string
           reason_text: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -13136,6 +13283,7 @@ export type Database = {
           severity: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -13182,6 +13330,7 @@ export type Database = {
           sandbox_permissions: Json | null
           task_type: string
         }
+        ComputedFields: never
         Insert: {
           allowed_execution_modes?: string[] | null
           allowed_roles?: string[] | null
@@ -13238,6 +13387,7 @@ export type Database = {
           why_changed: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_queue_id?: string | null
           confidence_at_decision?: number | null
@@ -13348,6 +13498,7 @@ export type Database = {
           updated_at: string
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_count?: number
           avg_confidence_when_approved?: number | null
@@ -13431,6 +13582,7 @@ export type Database = {
           region: string | null
           result: string | null
         }
+        ComputedFields: never
         Insert: {
           action_category?: string | null
           action_taken: string
@@ -13476,9 +13628,10 @@ export type Database = {
           is_enabled: boolean | null
           midday_enabled: boolean | null
           morning_enabled: boolean | null
-          settings: Json
+          settings: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -13487,7 +13640,7 @@ export type Database = {
           is_enabled?: boolean | null
           midday_enabled?: boolean | null
           morning_enabled?: boolean | null
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -13498,7 +13651,7 @@ export type Database = {
           is_enabled?: boolean | null
           midday_enabled?: boolean | null
           morning_enabled?: boolean | null
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -13519,6 +13672,7 @@ export type Database = {
           prediction_source: string | null
           sport: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           ai_predicted_probability?: number | null
@@ -13573,6 +13727,7 @@ export type Database = {
           trigger_reason: string
           trust_score_at_event: number | null
         }
+        ComputedFields: never
         Insert: {
           approval_notes?: string | null
           approved_by?: string | null
@@ -13650,6 +13805,7 @@ export type Database = {
           shadow_to_assisted_min_predictions: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assisted_to_canary_min_acceptance_rate?: number | null
           assisted_to_canary_min_days?: number | null
@@ -13717,12 +13873,13 @@ export type Database = {
           feedback_status: string | null
           human_feedback: string | null
           id: string
-          input_data: Json
+          input_data: NonNullable<Json>
           playbook_id: string | null
           reasoning: string
           task_id: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           confidence_score: number
@@ -13731,7 +13888,7 @@ export type Database = {
           feedback_status?: string | null
           human_feedback?: string | null
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           playbook_id?: string | null
           reasoning: string
           task_id?: string | null
@@ -13745,7 +13902,7 @@ export type Database = {
           feedback_status?: string | null
           human_feedback?: string | null
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           playbook_id?: string | null
           reasoning?: string
           task_id?: string | null
@@ -13793,6 +13950,7 @@ export type Database = {
           target_worker_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activated_by?: string | null
@@ -13867,6 +14025,7 @@ export type Database = {
           total_stores: number | null
           unpaid_invoices: number | null
         }
+        ComputedFields: never
         Insert: {
           active_stores?: number | null
           brand?: string | null
@@ -13910,7 +14069,7 @@ export type Database = {
           artifact_diff: Json | null
           business_id: string | null
           created_at: string
-          current_artifact: Json
+          current_artifact: NonNullable<Json>
           description: string
           evidence_summary: string | null
           expected_benefit: string
@@ -13919,7 +14078,7 @@ export type Database = {
           is_immutable: boolean | null
           proposal_hash: string | null
           proposal_type: string
-          proposed_artifact: Json
+          proposed_artifact: NonNullable<Json>
           risk_assessment: string
           risk_level: string
           source_calls: string[] | null
@@ -13929,6 +14088,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           affected_playbooks?: string[] | null
           affected_styles?: string[] | null
@@ -13939,7 +14099,7 @@ export type Database = {
           artifact_diff?: Json | null
           business_id?: string | null
           created_at?: string
-          current_artifact: Json
+          current_artifact: NonNullable<Json>
           description: string
           evidence_summary?: string | null
           expected_benefit: string
@@ -13948,7 +14108,7 @@ export type Database = {
           is_immutable?: boolean | null
           proposal_hash?: string | null
           proposal_type: string
-          proposed_artifact: Json
+          proposed_artifact: NonNullable<Json>
           risk_assessment: string
           risk_level: string
           source_calls?: string[] | null
@@ -13968,7 +14128,7 @@ export type Database = {
           artifact_diff?: Json | null
           business_id?: string | null
           created_at?: string
-          current_artifact?: Json
+          current_artifact?: NonNullable<Json>
           description?: string
           evidence_summary?: string | null
           expected_benefit?: string
@@ -13977,7 +14137,7 @@ export type Database = {
           is_immutable?: boolean | null
           proposal_hash?: string | null
           proposal_type?: string
-          proposed_artifact?: Json
+          proposed_artifact?: NonNullable<Json>
           risk_assessment?: string
           risk_level?: string
           source_calls?: string[] | null
@@ -14014,6 +14174,7 @@ export type Database = {
           status: string
           summary: Json | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean | null
           approved_at?: string | null
@@ -14058,7 +14219,7 @@ export type Database = {
           canary_calls_evaluated: number | null
           canary_days_completed: number | null
           created_at: string
-          evidence_snapshot: Json
+          evidence_snapshot: NonNullable<Json>
           expires_at: string | null
           id: string
           justification: string
@@ -14070,6 +14231,7 @@ export type Database = {
           trust_score_at_approval: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_rate_at_approval?: number | null
           authorized_at?: string | null
@@ -14079,7 +14241,7 @@ export type Database = {
           canary_calls_evaluated?: number | null
           canary_days_completed?: number | null
           created_at?: string
-          evidence_snapshot?: Json
+          evidence_snapshot?: NonNullable<Json>
           expires_at?: string | null
           id?: string
           justification: string
@@ -14100,7 +14262,7 @@ export type Database = {
           canary_calls_evaluated?: number | null
           canary_days_completed?: number | null
           created_at?: string
-          evidence_snapshot?: Json
+          evidence_snapshot?: NonNullable<Json>
           expires_at?: string | null
           id?: string
           justification?: string
@@ -14129,17 +14291,18 @@ export type Database = {
           errors: Json | null
           id: string
           notes: string | null
-          results: Json
+          results: NonNullable<Json>
           run_at: string
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cycle_type: string
           errors?: Json | null
           id?: string
           notes?: string | null
-          results?: Json
+          results?: NonNullable<Json>
           run_at?: string
           success?: boolean
         }
@@ -14149,7 +14312,7 @@ export type Database = {
           errors?: Json | null
           id?: string
           notes?: string | null
-          results?: Json
+          results?: NonNullable<Json>
           run_at?: string
           success?: boolean
         }
@@ -14169,6 +14332,7 @@ export type Database = {
           status: string
           task_type: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           completed_at?: string | null
@@ -14222,6 +14386,7 @@ export type Database = {
           period_type: string | null
           total_calls: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_escalated_calls?: number | null
           ai_handled_calls?: number | null
@@ -14281,6 +14446,7 @@ export type Database = {
           time_saved_minutes: number | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_trend?: Json | null
           created_at?: string
@@ -14345,13 +14511,14 @@ export type Database = {
           is_active: boolean | null
           output_types: string[] | null
           requires_approval: boolean | null
-          steps: Json
+          steps: NonNullable<Json>
           title: string
           trigger_conditions: Json | null
           updated_at: string
           user_id: string | null
           version: number | null
         }
+        ComputedFields: never
         Insert: {
           allowed_data_sources?: string[] | null
           approved_at?: string | null
@@ -14366,7 +14533,7 @@ export type Database = {
           is_active?: boolean | null
           output_types?: string[] | null
           requires_approval?: boolean | null
-          steps?: Json
+          steps?: NonNullable<Json>
           title: string
           trigger_conditions?: Json | null
           updated_at?: string
@@ -14387,7 +14554,7 @@ export type Database = {
           is_active?: boolean | null
           output_types?: string[] | null
           requires_approval?: boolean | null
-          steps?: Json
+          steps?: NonNullable<Json>
           title?: string
           trigger_conditions?: Json | null
           updated_at?: string
@@ -14416,11 +14583,11 @@ export type Database = {
           id: string
           is_permanent: boolean | null
           is_rolled_back: boolean | null
-          new_snapshot: Json
-          previous_snapshot: Json
+          new_snapshot: NonNullable<Json>
+          previous_snapshot: NonNullable<Json>
           previous_version_id: string | null
           promoted_at: string
-          promotion_diff: Json
+          promotion_diff: NonNullable<Json>
           promotion_hash: string
           promotion_scope: string
           proposal_id: string
@@ -14432,6 +14599,7 @@ export type Database = {
           watch_mode_active: boolean | null
           watch_mode_until: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_artifact_id?: string | null
           affected_artifact_type: string
@@ -14443,11 +14611,11 @@ export type Database = {
           id?: string
           is_permanent?: boolean | null
           is_rolled_back?: boolean | null
-          new_snapshot: Json
-          previous_snapshot: Json
+          new_snapshot: NonNullable<Json>
+          previous_snapshot: NonNullable<Json>
           previous_version_id?: string | null
           promoted_at?: string
-          promotion_diff: Json
+          promotion_diff: NonNullable<Json>
           promotion_hash: string
           promotion_scope: string
           proposal_id: string
@@ -14470,11 +14638,11 @@ export type Database = {
           id?: string
           is_permanent?: boolean | null
           is_rolled_back?: boolean | null
-          new_snapshot?: Json
-          previous_snapshot?: Json
+          new_snapshot?: NonNullable<Json>
+          previous_snapshot?: NonNullable<Json>
           previous_version_id?: string | null
           promoted_at?: string
-          promotion_diff?: Json
+          promotion_diff?: NonNullable<Json>
           promotion_hash?: string
           promotion_scope?: string
           proposal_id?: string
@@ -14534,6 +14702,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           actioned_at?: string | null
           actioned_by?: string | null
@@ -14589,6 +14758,7 @@ export type Database = {
           risk_triggers: string[] | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -14648,6 +14818,7 @@ export type Database = {
           source_data: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -14695,6 +14866,7 @@ export type Database = {
           run_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -14754,6 +14926,7 @@ export type Database = {
           success_count: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -14818,6 +14991,7 @@ export type Database = {
           products_scored: number | null
           run_status: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -14864,6 +15038,7 @@ export type Database = {
           was_helpful: boolean | null
           would_have_been_correct: boolean | null
         }
+        ComputedFields: never
         Insert: {
           acted_at?: string | null
           business_id: string
@@ -14937,6 +15112,7 @@ export type Database = {
           stores_health_avg: number | null
           wholesalers_health_avg: number | null
         }
+        ComputedFields: never
         Insert: {
           communication_health_score?: number | null
           drivers_health_avg?: number | null
@@ -14978,6 +15154,7 @@ export type Database = {
           target_entity_type: string | null
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           action_description: string
           action_type: string
@@ -15017,7 +15194,7 @@ export type Database = {
           applied_at: string | null
           approved_at: string | null
           approved_by: string | null
-          artifact_content: Json
+          artifact_content: NonNullable<Json>
           artifact_title: string
           artifact_type: string
           created_at: string
@@ -15029,11 +15206,12 @@ export type Database = {
           task_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           approved_at?: string | null
           approved_by?: string | null
-          artifact_content?: Json
+          artifact_content?: NonNullable<Json>
           artifact_title: string
           artifact_type: string
           created_at?: string
@@ -15049,7 +15227,7 @@ export type Database = {
           applied_at?: string | null
           approved_at?: string | null
           approved_by?: string | null
-          artifact_content?: Json
+          artifact_content?: NonNullable<Json>
           artifact_title?: string
           artifact_type?: string
           created_at?: string
@@ -15083,6 +15261,7 @@ export type Database = {
           step_status: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_ms?: number | null
@@ -15128,6 +15307,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -15182,6 +15362,7 @@ export type Database = {
           trust_score: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_rate?: number | null
           accurate_predictions?: number | null
@@ -15259,6 +15440,7 @@ export type Database = {
           would_have_caused_escalation: boolean | null
           would_have_violated_compliance: boolean | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_decision: string
@@ -15377,6 +15559,7 @@ export type Database = {
           total_items: number | null
           validation_errors: Json | null
         }
+        ComputedFields: never
         Insert: {
           approval_notes?: string | null
           approval_status?: string | null
@@ -15514,6 +15697,7 @@ export type Database = {
           total_seconds: number | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_duration_seconds?: number | null
           computed_at?: string
@@ -15552,6 +15736,7 @@ export type Database = {
           worker_name: string
           worker_role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -15602,6 +15787,7 @@ export type Database = {
           yearly_revenue: number | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           bathrooms?: number | null
@@ -15650,6 +15836,7 @@ export type Database = {
           total_reserved: number | null
           unallocated_pct: number | null
         }
+        ComputedFields: never
         Insert: {
           alerts_fired?: number
           divergence_ratio?: number | null
@@ -15680,15 +15867,16 @@ export type Database = {
           ambassador_id: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           ambassador_id: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           store_id?: string | null
         }
         Update: {
@@ -15696,7 +15884,7 @@ export type Database = {
           ambassador_id?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           store_id?: string | null
         }
         Relationships: [
@@ -15764,6 +15952,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_ambassador_id?: string | null
@@ -15910,6 +16099,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           ambassador_id?: string | null
@@ -16163,6 +16353,7 @@ export type Database = {
           status: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -16223,6 +16414,7 @@ export type Database = {
           template_id: string | null
           total_count: number
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           completed_at?: string | null
@@ -16347,6 +16539,7 @@ export type Database = {
           usage_count: number
           voice_persona_id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           created_at?: string
@@ -16396,6 +16589,7 @@ export type Database = {
           recorded_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_m?: number | null
           ambassador_id?: string | null
@@ -16427,6 +16621,7 @@ export type Database = {
           invite_id: string
           metadata: Json | null
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           created_at?: string
@@ -16473,6 +16668,7 @@ export type Database = {
           territory: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -16538,6 +16734,7 @@ export type Database = {
           used_at: string | null
           used_by_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_device_fingerprint?: string | null
@@ -16695,6 +16892,7 @@ export type Database = {
           status: Database["public"]["Enums"]["ambassador_lead_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by_ambassador_id: string
@@ -16783,6 +16981,7 @@ export type Database = {
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string
@@ -16856,8 +17055,9 @@ export type Database = {
           name: string
           updated_at: string
           usage_count: number
-          variables: Json
+          variables: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           body_ar?: string
@@ -16871,7 +17071,7 @@ export type Database = {
           name: string
           updated_at?: string
           usage_count?: number
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Update: {
           ambassador_id?: string | null
@@ -16886,7 +17086,7 @@ export type Database = {
           name?: string
           updated_at?: string
           usage_count?: number
-          variables?: Json
+          variables?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -16940,6 +17140,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           moved_at?: string | null
           payload?: Json | null
@@ -16964,6 +17165,7 @@ export type Database = {
           note_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string
@@ -17050,6 +17252,7 @@ export type Database = {
           tracking_code: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           commission_amount?: number
@@ -17140,6 +17343,7 @@ export type Database = {
           provider_payout_method_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           country?: string | null
@@ -17225,6 +17429,7 @@ export type Database = {
           method_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           ambassador_id: string
@@ -17306,6 +17511,7 @@ export type Database = {
           tiktok_handle: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string
           commission_rate?: number | null
@@ -17345,6 +17551,7 @@ export type Database = {
           quantity: number
           unit_price_snapshot: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -17418,6 +17625,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           ambassador_user_id: string
@@ -17515,6 +17723,7 @@ export type Database = {
           old_value: Json | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           change_type: string
@@ -17589,6 +17798,7 @@ export type Database = {
           role: string | null
           stats: Json | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           ambassador_id: string
@@ -17636,6 +17846,7 @@ export type Database = {
           tracking_code: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_rate?: number | null
           created_at?: string | null
@@ -17677,6 +17888,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string
@@ -17870,6 +18082,7 @@ export type Database = {
           task_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           ambassador_name: string
@@ -17920,6 +18133,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           coverage_radius_miles?: number | null
@@ -18027,6 +18241,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_daily_cost_cap?: number
           ai_call_daily_limit?: number
@@ -18175,6 +18390,7 @@ export type Database = {
           status: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           computation_type: string
           computed_at?: string | null
@@ -18221,6 +18437,7 @@ export type Database = {
           privileges_before: string | null
           revoked_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           note?: string | null
@@ -18252,6 +18469,7 @@ export type Database = {
           secret_key: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -18287,6 +18505,7 @@ export type Database = {
           source: string
           status_code: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
@@ -18318,6 +18537,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -18361,6 +18581,7 @@ export type Database = {
           run_id: string
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string
           invoice_id: string
@@ -18390,6 +18611,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           business_date?: string | null
@@ -18434,6 +18656,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           created_at?: string
@@ -18532,6 +18755,7 @@ export type Database = {
           partner_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_id: string
           assigned_at?: string
@@ -18585,13 +18809,14 @@ export type Database = {
           created_by: string | null
           description: string | null
           engagement_rate: number | null
-          filter_config: Json
+          filter_config: NonNullable<Json>
           id: string
           is_default: boolean
           is_dynamic: boolean
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           cached_at?: string | null
@@ -18600,7 +18825,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           engagement_rate?: number | null
-          filter_config?: Json
+          filter_config?: NonNullable<Json>
           id?: string
           is_default?: boolean
           is_dynamic?: boolean
@@ -18615,7 +18840,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           engagement_rate?: number | null
-          filter_config?: Json
+          filter_config?: NonNullable<Json>
           id?: string
           is_default?: boolean
           is_dynamic?: boolean
@@ -18646,6 +18871,7 @@ export type Database = {
           note: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
@@ -18687,8 +18913,9 @@ export type Database = {
           raw_text: string
           source_type: string
           status: string
-          totals: Json
+          totals: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           batch_status?: string
           closed_at?: string | null
@@ -18701,7 +18928,7 @@ export type Database = {
           raw_text: string
           source_type: string
           status?: string
-          totals?: Json
+          totals?: NonNullable<Json>
         }
         Update: {
           batch_status?: string
@@ -18715,7 +18942,7 @@ export type Database = {
           raw_text?: string
           source_type?: string
           status?: string
-          totals?: Json
+          totals?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -18726,7 +18953,7 @@ export type Database = {
           created_at: string
           description: string
           event_id: string | null
-          evidence: Json
+          evidence: NonNullable<Json>
           flag_type: string
           id: string
           resolution_note: string | null
@@ -18737,13 +18964,14 @@ export type Database = {
           store_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           confidence_score: number
           created_at?: string
           description: string
           event_id?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           flag_type: string
           id?: string
           resolution_note?: string | null
@@ -18760,7 +18988,7 @@ export type Database = {
           created_at?: string
           description?: string
           event_id?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           flag_type?: string
           id?: string
           resolution_note?: string | null
@@ -18803,7 +19031,7 @@ export type Database = {
           finalized_invoice_id: string | null
           id: string
           invoice_date: string | null
-          line_items: Json
+          line_items: NonNullable<Json>
           notes: string | null
           payment_status: string
           source_event_ids: string[]
@@ -18813,6 +19041,7 @@ export type Database = {
           taxes: number | null
           total: number | null
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           approved_at?: string | null
@@ -18827,7 +19056,7 @@ export type Database = {
           finalized_invoice_id?: string | null
           id?: string
           invoice_date?: string | null
-          line_items?: Json
+          line_items?: NonNullable<Json>
           notes?: string | null
           payment_status?: string
           source_event_ids?: string[]
@@ -18851,7 +19080,7 @@ export type Database = {
           finalized_invoice_id?: string | null
           id?: string
           invoice_date?: string | null
-          line_items?: Json
+          line_items?: NonNullable<Json>
           notes?: string | null
           payment_status?: string
           source_event_ids?: string[]
@@ -18878,6 +19107,7 @@ export type Database = {
           locked_by: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           locked?: boolean
           locked_at?: string
@@ -18915,6 +19145,7 @@ export type Database = {
           table_name: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           acted_at?: string | null
           acted_by?: string | null
@@ -18974,6 +19205,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -19011,7 +19243,7 @@ export type Database = {
           event_date: string | null
           event_type: string
           id: string
-          parsed: Json
+          parsed: NonNullable<Json>
           product: string | null
           quantity_numeric: number | null
           quantity_raw: string | null
@@ -19022,6 +19254,7 @@ export type Database = {
           store_match_confidence: number | null
           store_match_method: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           amount_unpaid?: number | null
@@ -19032,7 +19265,7 @@ export type Database = {
           event_date?: string | null
           event_type: string
           id?: string
-          parsed?: Json
+          parsed?: NonNullable<Json>
           product?: string | null
           quantity_numeric?: number | null
           quantity_raw?: string | null
@@ -19053,7 +19286,7 @@ export type Database = {
           event_date?: string | null
           event_type?: string
           id?: string
-          parsed?: Json
+          parsed?: NonNullable<Json>
           product?: string | null
           quantity_numeric?: number | null
           quantity_raw?: string | null
@@ -19082,7 +19315,7 @@ export type Database = {
           confidence_score: number
           created_at: string
           event_summary: string | null
-          evidence: Json
+          evidence: NonNullable<Json>
           id: string
           invoice_summary: string | null
           recommended_action: string
@@ -19092,6 +19325,7 @@ export type Database = {
           status: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           applied_by?: string | null
@@ -19099,7 +19333,7 @@ export type Database = {
           confidence_score: number
           created_at?: string
           event_summary?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           invoice_summary?: string | null
           recommended_action: string
@@ -19116,7 +19350,7 @@ export type Database = {
           confidence_score?: number
           created_at?: string
           event_summary?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           invoice_summary?: string | null
           recommended_action?: string
@@ -19153,6 +19387,7 @@ export type Database = {
           module: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           after?: Json | null
           before?: Json | null
@@ -19178,28 +19413,29 @@ export type Database = {
           batch_id: string
           created_at: string
           id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           status: string
           store_id: string | null
-          summary: Json
+          summary: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           created_at?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           status?: string
           store_id?: string | null
-          summary?: Json
+          summary?: NonNullable<Json>
         }
         Update: {
           batch_id?: string
           created_at?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           status?: string
           store_id?: string | null
-          summary?: Json
+          summary?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -19244,6 +19480,7 @@ export type Database = {
           same_day_funding: boolean | null
           states_available: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           application_steps?: string | null
@@ -19323,6 +19560,7 @@ export type Database = {
           target_user_id: string | null
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           generated_by?: string
@@ -19365,6 +19603,7 @@ export type Database = {
           status: string | null
           suggested_action: Json | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           ai_reasoning?: string | null
@@ -19428,6 +19667,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           automation_job_id: string
           automation_resumed?: boolean
@@ -19479,6 +19719,7 @@ export type Database = {
           trigger_days: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           automation_type: string
           created_at?: string
@@ -19511,8 +19752,9 @@ export type Database = {
           id: string
           level: string
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           application_id?: string | null
@@ -19522,7 +19764,7 @@ export type Database = {
           id?: string
           level?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Update: {
           actor_user_id?: string | null
@@ -19533,7 +19775,7 @@ export type Database = {
           id?: string
           level?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -19560,6 +19802,7 @@ export type Database = {
           transform: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed_values?: string[] | null
           canonical_field: string
@@ -19636,6 +19879,7 @@ export type Database = {
           updated_at: string
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           adapter_key?: string
           application_id: string
@@ -19752,6 +19996,7 @@ export type Database = {
           recipient_phone: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           automation_rule_id?: string | null
@@ -19832,6 +20077,7 @@ export type Database = {
           template_message: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_type?: string
           brand?: string | null
@@ -19899,6 +20145,7 @@ export type Database = {
           updated_at: string
           workspace_path: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           automation_job_id: string
@@ -19962,6 +20209,7 @@ export type Database = {
           updated_at: string
           va_owner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -20005,6 +20253,7 @@ export type Database = {
           is_active: boolean | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           block_reason: string
           block_type: string
@@ -20060,6 +20309,7 @@ export type Database = {
           valid_from: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_intent_types?: string[]
           assignment_id?: string | null
@@ -20152,6 +20402,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_roles_to_approve?: string[]
           allowed_territories?: string[] | null
@@ -20207,6 +20458,7 @@ export type Database = {
           user_id: string | null
           violation_type: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           attempted_action: string
@@ -20276,6 +20528,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_assign_routes?: boolean | null
           auto_create_tasks?: boolean | null
@@ -20310,6 +20563,7 @@ export type Database = {
           is_live: boolean
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           creator_id: string
           ended_at?: string | null
@@ -20350,6 +20604,7 @@ export type Database = {
           tubes: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           applied?: boolean | null
@@ -20393,6 +20648,7 @@ export type Database = {
           source_note: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           bags_left?: number | null
           created_at?: string | null
@@ -20427,6 +20683,7 @@ export type Database = {
           source_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bags_delta: number
           created_at?: string
@@ -20480,6 +20737,7 @@ export type Database = {
           source: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           bags_delta: number
           brand_id?: string | null
@@ -20721,6 +20979,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           min_quantity?: number
@@ -20746,17 +21005,18 @@ export type Database = {
           id: string
           max_pct_per_entry: number
           max_pct_per_state_per_day: number
-          state_bankrolls: Json
+          state_bankrolls: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           global_bankroll?: number
           id?: string
           max_pct_per_entry?: number
           max_pct_per_state_per_day?: number
-          state_bankrolls?: Json
+          state_bankrolls?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -20766,7 +21026,7 @@ export type Database = {
           id?: string
           max_pct_per_entry?: number
           max_pct_per_state_per_day?: number
-          state_bankrolls?: Json
+          state_bankrolls?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -20803,6 +21063,7 @@ export type Database = {
           wholesale_price_per_box_snapshot: number | null
           worker_count: number | null
         }
+        ComputedFields: never
         Insert: {
           approved_by?: string | null
           bag_weight_grams?: number | null
@@ -20939,6 +21200,7 @@ export type Database = {
           reason: string | null
           to_state: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           created_at?: string
@@ -20970,6 +21232,7 @@ export type Database = {
           success_count: number | null
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brands_detected?: string[] | null
           created_at?: string | null
@@ -21009,6 +21272,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_time: string
           created_at?: string
@@ -21073,6 +21337,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -21122,6 +21387,7 @@ export type Database = {
           provider_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -21165,6 +21431,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           add_ons_json?: Json | null
           booking_id: string
@@ -21239,6 +21506,7 @@ export type Database = {
           user_id: string | null
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           application_notes?: string | null
           approved_at?: string | null
@@ -21318,6 +21586,7 @@ export type Database = {
           starting_from_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_name: string
           commission_rate_percent?: number
@@ -21358,6 +21627,7 @@ export type Database = {
           kill_switch_triggered: boolean | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_taken?: string | null
           behavior_code: string
@@ -21423,6 +21693,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           execution_time?: string | null
@@ -21485,6 +21756,7 @@ export type Database = {
           updated_at: string | null
           volatility_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_probability?: number | null
           ai_projection?: number | null
@@ -21560,6 +21832,7 @@ export type Database = {
           task_type: string | null
           territory: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string
           biker_id: string
@@ -21715,6 +21988,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_biker_id?: string | null
           business_id?: string | null
@@ -21889,6 +22163,7 @@ export type Database = {
           lng: number
           recorded_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_meters?: number | null
           biker_id: string
@@ -21936,6 +22211,7 @@ export type Database = {
           note_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           biker_id: string
           created_at?: string
@@ -21982,6 +22258,7 @@ export type Database = {
           tasks_rejected: number | null
           tasks_submitted: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_time_to_submit_minutes?: number | null
           biker_id: string
@@ -22045,6 +22322,7 @@ export type Database = {
           user_id: string
           zone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           default_city?: string | null
@@ -22079,6 +22357,7 @@ export type Database = {
           person_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bike_type?: string | null
           created_at?: string | null
@@ -22120,6 +22399,7 @@ export type Database = {
           store_master_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           biker_name: string
           biker_phone?: string | null
@@ -22275,6 +22555,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           city?: string | null
@@ -22358,6 +22639,7 @@ export type Database = {
           updated_at: string
           webhook_url: string
         }
+        ComputedFields: never
         Insert: {
           agent_name: string
           agent_type: string
@@ -22410,6 +22692,7 @@ export type Database = {
           transcript: string | null
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_type?: string | null
           call_id?: string | null
@@ -22486,6 +22769,7 @@ export type Database = {
           transcript: string | null
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_type?: string | null
           call_id?: string | null
@@ -22544,11 +22828,12 @@ export type Database = {
           from_number: string | null
           inbound: boolean | null
           price: number | null
-          raw: Json
+          raw: NonNullable<Json>
           recording_url: string | null
           status: string | null
           to_number: string | null
         }
+        ComputedFields: never
         Insert: {
           answered_by?: string | null
           call_ended_by?: string | null
@@ -22558,7 +22843,7 @@ export type Database = {
           from_number?: string | null
           inbound?: boolean | null
           price?: number | null
-          raw: Json
+          raw: NonNullable<Json>
           recording_url?: string | null
           status?: string | null
           to_number?: string | null
@@ -22572,7 +22857,7 @@ export type Database = {
           from_number?: string | null
           inbound?: boolean | null
           price?: number | null
-          raw?: Json
+          raw?: NonNullable<Json>
           recording_url?: string | null
           status?: string | null
           to_number?: string | null
@@ -22590,6 +22875,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -22624,6 +22910,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business: string
           created_at?: string
@@ -22660,6 +22947,7 @@ export type Database = {
           status: string
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -22704,6 +22992,7 @@ export type Database = {
           run_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean | null
           business_date?: string | null
@@ -22740,6 +23029,7 @@ export type Database = {
           store_id: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_date?: string | null
@@ -22772,6 +23062,7 @@ export type Database = {
           id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           booking_id: string
@@ -22805,11 +23096,12 @@ export type Database = {
           created_at: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           new_state: Json | null
           previous_state: Json | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_label?: string | null
@@ -22818,7 +23110,7 @@ export type Database = {
           created_at?: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_state?: Json | null
           previous_state?: Json | null
           reason?: string | null
@@ -22831,7 +23123,7 @@ export type Database = {
           created_at?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_state?: Json | null
           previous_state?: Json | null
           reason?: string | null
@@ -22849,6 +23141,7 @@ export type Database = {
           total_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -22900,6 +23193,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -22930,6 +23224,7 @@ export type Database = {
           id: string
           store_master_id: string
         }
+        ComputedFields: never
         Insert: {
           brand: string
           contact_id: string
@@ -23082,6 +23377,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_roles?: string[] | null
           address_city?: string | null
@@ -23158,6 +23454,7 @@ export type Database = {
           calculated_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           ai_top_actions?: string | null
@@ -23192,6 +23489,7 @@ export type Database = {
           quantity: number | null
           store_brand_account_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand: Database["public"]["Enums"]["brand_type"]
           created_at?: string | null
@@ -23231,6 +23529,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -23276,6 +23575,7 @@ export type Database = {
           store_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           category?: string | null
@@ -23324,6 +23624,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           allow_cross_vertical?: boolean | null
           created_at?: string | null
@@ -23370,6 +23671,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_called?: boolean | null
           business_name?: string | null
@@ -23439,6 +23741,7 @@ export type Database = {
           started_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           clicks?: number | null
@@ -23496,6 +23799,7 @@ export type Database = {
           satisfaction_score: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_messages_sent?: number | null
           client_id?: string | null
@@ -23550,6 +23854,7 @@ export type Database = {
           status: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_score?: number | null
           call_sid?: string | null
@@ -23603,6 +23908,7 @@ export type Database = {
           result: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           call_id?: string | null
           close_attempted?: boolean | null
@@ -23658,6 +23964,7 @@ export type Database = {
           status: string
           trigger_source: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           attempt_number?: number | null
@@ -23708,6 +24015,7 @@ export type Database = {
           result: string | null
           trigger_type: string
         }
+        ComputedFields: never
         Insert: {
           action_details?: Json | null
           action_taken: string
@@ -23769,6 +24077,7 @@ export type Database = {
           trigger_type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actions?: Json | null
           business_id?: string | null
@@ -23826,6 +24135,7 @@ export type Database = {
           stop_loss_threshold: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           anomaly_detection_enabled?: boolean | null
           auto_kill_enabled?: boolean | null
@@ -23867,6 +24177,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allocated_amount?: number | null
           campaign_id?: string | null
@@ -23949,6 +24260,7 @@ export type Database = {
           vercel_deployment_id: string | null
           vercel_project_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_retry_count?: number | null
           build_engine?: string
@@ -24091,6 +24403,7 @@ export type Database = {
           pattern_id: string | null
           resulted_in_conversion: boolean | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           build_job_id?: string | null
@@ -24134,6 +24447,7 @@ export type Database = {
           services_requested: string[] | null
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_recommended_next?: string | null
           ai_summary?: string | null
@@ -24196,6 +24510,7 @@ export type Database = {
           phone_used: string | null
           recording_url: string | null
         }
+        ComputedFields: never
         Insert: {
           call_attempt_number?: number
           call_duration?: number | null
@@ -24267,6 +24582,7 @@ export type Database = {
           outcome: string
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           area_code_matched?: boolean | null
           business_id?: string | null
@@ -24335,6 +24651,7 @@ export type Database = {
           times_applied: number | null
           tone_markers: string[] | null
         }
+        ComputedFields: never
         Insert: {
           conversion_probability?: number | null
           created_at?: string
@@ -24380,6 +24697,7 @@ export type Database = {
           retry_count: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_va?: string | null
           campaign_id?: string | null
@@ -24440,6 +24758,7 @@ export type Database = {
           transcript_text: string | null
           transcription_source: string | null
         }
+        ComputedFields: never
         Insert: {
           call_log_id?: string | null
           created_at?: string | null
@@ -24481,6 +24800,7 @@ export type Database = {
           scheduled_time: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           assigned_va: string
           completed_at?: string | null
@@ -24523,6 +24843,7 @@ export type Database = {
           outcome: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_handled?: boolean | null
           call_status?: string | null
@@ -24574,6 +24895,7 @@ export type Database = {
           total_leads: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           city_filter?: string | null
@@ -24633,6 +24955,7 @@ export type Database = {
           website_status: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_name: string
@@ -24705,12 +25028,13 @@ export type Database = {
           total_spent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_name: string
           client_id?: string | null
           client_name?: string | null
           conversions?: number
-          cost_per_lead?: number | null
+          cost_per_lead?: never
           created_at?: string
           id?: string
           kill_switch?: boolean | null
@@ -24719,7 +25043,7 @@ export type Database = {
           performance_score?: number | null
           platform?: string
           revenue_attributed?: number
-          roi_pct?: number | null
+          roi_pct?: never
           scaling_level?: number | null
           service_fee?: number
           status?: string
@@ -24731,7 +25055,7 @@ export type Database = {
           client_id?: string | null
           client_name?: string | null
           conversions?: number
-          cost_per_lead?: number | null
+          cost_per_lead?: never
           created_at?: string
           id?: string
           kill_switch?: boolean | null
@@ -24740,7 +25064,7 @@ export type Database = {
           performance_score?: number | null
           platform?: string
           revenue_attributed?: number
-          roi_pct?: number | null
+          roi_pct?: never
           scaling_level?: number | null
           service_fee?: number
           status?: string
@@ -24761,6 +25085,7 @@ export type Database = {
           resolved_at: string | null
           severity: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           client_id: string
@@ -24804,6 +25129,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -24864,6 +25190,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           client_id?: string | null
@@ -24931,6 +25258,7 @@ export type Database = {
           stage: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_manager?: string | null
           client_id?: string | null
@@ -24984,6 +25312,7 @@ export type Database = {
           traffic_sources: Json | null
           unique_visitors: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_session_duration?: number | null
           bounce_rate?: number | null
@@ -25045,6 +25374,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           created_at?: string
@@ -25108,6 +25438,7 @@ export type Database = {
           sent_at: string | null
           visitors: number | null
         }
+        ComputedFields: never
         Insert: {
           calls_generated?: number | null
           client_id?: string | null
@@ -25170,6 +25501,7 @@ export type Database = {
           target_keywords: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           client_id?: string | null
@@ -25225,6 +25557,7 @@ export type Database = {
           service_type: string
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           cancelled_at?: string | null
@@ -25266,6 +25599,7 @@ export type Database = {
           sent_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           client_id?: string | null
@@ -25310,6 +25644,7 @@ export type Database = {
           updated_at: string | null
           upsell_probability: number | null
         }
+        ComputedFields: never
         Insert: {
           churn_risk?: number | null
           client_grade?: string | null
@@ -25362,6 +25697,7 @@ export type Database = {
           updated_at: string | null
           views_count: number | null
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           change_requests?: Json | null
@@ -25435,6 +25771,7 @@ export type Database = {
           website_package: string | null
           website_package_price: number | null
         }
+        ComputedFields: never
         Insert: {
           addon_services?: Json | null
           address?: string | null
@@ -25557,6 +25894,7 @@ export type Database = {
           updated_at: string
           urgency_level: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_va_id?: string | null
           auto_actions_taken?: string[] | null
@@ -25649,6 +25987,7 @@ export type Database = {
           winning_message: string | null
           winning_rebuttal: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           final_outcome?: string | null
@@ -25701,6 +26040,7 @@ export type Database = {
           session_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string | null
@@ -25735,6 +26075,7 @@ export type Database = {
           metadata: Json | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           created_at?: string | null
@@ -25785,6 +26126,7 @@ export type Database = {
           value_positioning: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -25861,6 +26203,7 @@ export type Database = {
           upsell_path: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           aggressive_rebuttal?: string | null
           ai_response?: string | null
@@ -25949,6 +26292,7 @@ export type Database = {
           updated_at: string | null
           urgency_score: number | null
         }
+        ComputedFields: never
         Insert: {
           assigned_human_closer?: string | null
           close_probability?: number | null
@@ -26023,6 +26367,7 @@ export type Database = {
           technique_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -26056,6 +26401,7 @@ export type Database = {
           reposition_strategy: string | null
           revenue_captured: number | null
         }
+        ComputedFields: never
         Insert: {
           capture_method?: string | null
           competitor_id?: string | null
@@ -26103,6 +26449,7 @@ export type Database = {
           strengths: Json | null
           weaknesses: Json | null
         }
+        ComputedFields: never
         Insert: {
           competitor_name: string
           created_at?: string | null
@@ -26141,6 +26488,7 @@ export type Database = {
           validated: boolean | null
           weakness_type: string
         }
+        ComputedFields: never
         Insert: {
           competitor_id: string
           created_at?: string | null
@@ -26190,6 +26538,7 @@ export type Database = {
           weaknesses: string[] | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           guarantees?: string[] | null
@@ -26236,6 +26585,7 @@ export type Database = {
           total_contacts: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           cooldown_until?: string | null
           created_at?: string | null
@@ -26279,6 +26629,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           build_job_id?: string | null
           client_id?: string | null
@@ -26356,6 +26707,7 @@ export type Database = {
           to_number: string | null
           twilio_message_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_response?: string | null
           channel?: string | null
@@ -26408,7 +26760,7 @@ export type Database = {
           id: string
           industry_type: string | null
           is_active: boolean | null
-          pattern_data: Json
+          pattern_data: NonNullable<Json>
           pattern_key: string
           pattern_score: number | null
           pattern_type: string
@@ -26420,6 +26772,7 @@ export type Database = {
           updated_at: string | null
           usage_frequency: number | null
         }
+        ComputedFields: never
         Insert: {
           builds_with_payment?: number | null
           close_rate?: number | null
@@ -26429,7 +26782,7 @@ export type Database = {
           id?: string
           industry_type?: string | null
           is_active?: boolean | null
-          pattern_data?: Json
+          pattern_data?: NonNullable<Json>
           pattern_key: string
           pattern_score?: number | null
           pattern_type: string
@@ -26450,7 +26803,7 @@ export type Database = {
           id?: string
           industry_type?: string | null
           is_active?: boolean | null
-          pattern_data?: Json
+          pattern_data?: NonNullable<Json>
           pattern_key?: string
           pattern_score?: number | null
           pattern_type?: string
@@ -26477,9 +26830,10 @@ export type Database = {
           outcome: string | null
           predicted_at: string
           priority_tier: string
-          scoring_factors: Json
+          scoring_factors: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acted_on?: boolean
           action_strategy?: string
@@ -26492,7 +26846,7 @@ export type Database = {
           outcome?: string | null
           predicted_at?: string
           priority_tier?: string
-          scoring_factors?: Json
+          scoring_factors?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -26507,7 +26861,7 @@ export type Database = {
           outcome?: string | null
           predicted_at?: string
           priority_tier?: string
-          scoring_factors?: Json
+          scoring_factors?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -26530,6 +26884,7 @@ export type Database = {
           ip_address: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           demo_id: string
@@ -26579,6 +26934,7 @@ export type Database = {
           reviewed_by: string | null
           uniqueness_score: number | null
         }
+        ComputedFields: never
         Insert: {
           conversion_score?: number | null
           created_at?: string | null
@@ -26701,6 +27057,7 @@ export type Database = {
           view_count: number
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           about_variant?: string | null
           address?: string | null
@@ -26877,6 +27234,7 @@ export type Database = {
           vercel_project_id: string | null
           vercel_template_repo: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           brand_colors?: Json | null
@@ -26939,6 +27297,7 @@ export type Database = {
           variant_index: number | null
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           component_type: string
           conversion_rate?: number | null
@@ -26994,6 +27353,7 @@ export type Database = {
           updated_at: string | null
           usage_count: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_conversion_rate?: number | null
           avg_order_value?: number | null
@@ -27065,6 +27425,7 @@ export type Database = {
           times_used: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           animation_type?: string | null
           color_scheme?: Json | null
@@ -27115,6 +27476,7 @@ export type Database = {
           style: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           animation_profile?: string | null
           avg_close_rate?: number | null
@@ -27165,6 +27527,7 @@ export type Database = {
           status: string | null
           total_found: number | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           completed_at?: string | null
@@ -27212,6 +27575,7 @@ export type Database = {
           period: string | null
           recorded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           country?: string | null
@@ -27246,6 +27610,7 @@ export type Database = {
           retry_count: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
@@ -27286,6 +27651,7 @@ export type Database = {
           revenue_attributed: number | null
           trigger_source: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           business_id?: string | null
@@ -27344,6 +27710,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_strategy?: string
           attempts?: number
@@ -27407,6 +27774,7 @@ export type Database = {
           suggested_city: string
           suggested_state: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -27461,6 +27829,7 @@ export type Database = {
           typography: Json | null
           usage_count: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_score?: number | null
           build_job_id?: string | null
@@ -27525,6 +27894,7 @@ export type Database = {
           sent_at: string | null
           step: number | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           created_at?: string | null
@@ -27572,6 +27942,7 @@ export type Database = {
           status: string | null
           step_number: number | null
         }
+        ComputedFields: never
         Insert: {
           automation_id?: string | null
           business_id?: string | null
@@ -27639,6 +28010,7 @@ export type Database = {
           trigger_event: string
           voice_call_id: string | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -27705,6 +28077,7 @@ export type Database = {
           sequence_step: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -27768,9 +28141,10 @@ export type Database = {
           total_revenue: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
-          avg_revenue_per_close?: number | null
-          close_rate?: number | null
+          avg_revenue_per_close?: never
+          close_rate?: never
           created_at?: string | null
           framework_name: string
           id?: string
@@ -27781,8 +28155,8 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
-          avg_revenue_per_close?: number | null
-          close_rate?: number | null
+          avg_revenue_per_close?: never
+          close_rate?: never
           created_at?: string | null
           framework_name?: string
           id?: string
@@ -27806,6 +28180,7 @@ export type Database = {
           rule_name: string
           trigger_phrases: string[] | null
         }
+        ComputedFields: never
         Insert: {
           auto_transfer?: boolean | null
           created_at?: string
@@ -27847,6 +28222,7 @@ export type Database = {
           session_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_closer?: string | null
           closer_notes?: string | null
@@ -27906,6 +28282,7 @@ export type Database = {
           sender_email: string | null
           sender_phone: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_auto_responded?: boolean | null
           ai_response?: string | null
@@ -27958,6 +28335,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hook: string
@@ -27999,6 +28377,7 @@ export type Database = {
           website_adoption_rate: number | null
           winning_hooks: Json | null
         }
+        ComputedFields: never
         Insert: {
           avg_business_age_years?: number | null
           avg_close_rate?: number | null
@@ -28053,6 +28432,7 @@ export type Database = {
           total_revenue: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_ltv?: number | null
           avg_revenue?: number | null
@@ -28088,6 +28468,7 @@ export type Database = {
           reason: string | null
           suggested_stage: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -28141,11 +28522,12 @@ export type Database = {
           total_spent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget_daily?: number
           campaign_name: string
           conversions?: number
-          cost_per_lead?: number | null
+          cost_per_lead?: never
           created_at?: string
           funnel_stage?: string | null
           id?: string
@@ -28154,7 +28536,7 @@ export type Database = {
           performance_score?: number | null
           platform?: string
           revenue_generated?: number
-          roi_pct?: number | null
+          roi_pct?: never
           scaling_level?: number | null
           status?: string
           target_audience?: string | null
@@ -28167,7 +28549,7 @@ export type Database = {
           budget_daily?: number
           campaign_name?: string
           conversions?: number
-          cost_per_lead?: number | null
+          cost_per_lead?: never
           created_at?: string
           funnel_stage?: string | null
           id?: string
@@ -28176,7 +28558,7 @@ export type Database = {
           performance_score?: number | null
           platform?: string
           revenue_generated?: number
-          roi_pct?: number | null
+          roi_pct?: never
           scaling_level?: number | null
           status?: string
           target_audience?: string | null
@@ -28203,6 +28585,7 @@ export type Database = {
           retry_count: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number | null
           created_at?: string | null
@@ -28244,6 +28627,7 @@ export type Database = {
           lead_id: string
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_by: string
@@ -28286,6 +28670,7 @@ export type Database = {
           id: string
           lead_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           assigned_to?: string | null
@@ -28334,6 +28719,7 @@ export type Database = {
           source: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           created_at?: string | null
@@ -28396,6 +28782,7 @@ export type Database = {
           status: string
           total_received: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -28441,6 +28828,7 @@ export type Database = {
           memory_value: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string | null
@@ -28479,6 +28867,7 @@ export type Database = {
           sms_sent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           call_picked_up?: boolean
           converted?: boolean
@@ -28535,6 +28924,7 @@ export type Database = {
           state: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           area_code?: string | null
           business_name?: string | null
@@ -28621,6 +29011,7 @@ export type Database = {
           va_notes: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_locked_until?: string | null
           assigned_manager_id?: string | null
@@ -28774,6 +29165,7 @@ export type Database = {
           was_close: boolean | null
           was_success: boolean | null
         }
+        ComputedFields: never
         Insert: {
           buying_signals?: Json | null
           call_session_id?: string | null
@@ -28823,6 +29215,7 @@ export type Database = {
           va_notes: string | null
           website_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_notes?: string | null
           call_id?: string | null
@@ -28887,6 +29280,7 @@ export type Database = {
           state: string | null
           target_keyword: string
         }
+        ComputedFields: never
         Insert: {
           avg_position?: number | null
           city?: string | null
@@ -28930,13 +29324,14 @@ export type Database = {
           due_date: string | null
           id: string
           lead_id: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           priority: string
           status: string
           task_type: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           ai_reasoning?: string | null
@@ -28949,7 +29344,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           lead_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           priority?: string
           status?: string
           task_type: string
@@ -28968,7 +29363,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           lead_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           priority?: string
           status?: string
           task_type?: string
@@ -29003,6 +29398,7 @@ export type Database = {
           status: string | null
           target_territory_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           components_cloned?: Json | null
@@ -29067,6 +29463,7 @@ export type Database = {
           website_adoption_rate: number | null
           winning_pitch: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_business_size?: string | null
           avg_import_rate?: number | null
@@ -29134,6 +29531,7 @@ export type Database = {
           territory_id: string | null
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           brandaro_leads?: number | null
           competitor_id?: string | null
@@ -29184,6 +29582,7 @@ export type Database = {
           send_status: string
           sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string | null
@@ -29255,6 +29654,7 @@ export type Database = {
           total_revenue: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_response_time_min?: number | null
           best_day?: number | null
@@ -29301,6 +29701,7 @@ export type Database = {
           started_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -29334,6 +29735,7 @@ export type Database = {
           message: string
           number_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean | null
           alert_type: string
@@ -29382,6 +29784,7 @@ export type Database = {
           total_conversions: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer_rate?: number | null
           area_code: string
@@ -29450,6 +29853,7 @@ export type Database = {
           started_at: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -29491,6 +29895,7 @@ export type Database = {
           times_used: number | null
           va_response: string
         }
+        ComputedFields: never
         Insert: {
           coaching_tip?: string | null
           created_at?: string | null
@@ -29535,6 +29940,7 @@ export type Database = {
           success_rate: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           alternative_responses?: string[] | null
           avg_deal_value_when_handled?: number | null
@@ -29572,6 +29978,7 @@ export type Database = {
           resolved: boolean | null
           response_sent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -29609,6 +30016,7 @@ export type Database = {
           urgency_trigger: string | null
           value_props: Json | null
         }
+        ComputedFields: never
         Insert: {
           conversion_count?: number | null
           conversion_rate?: number | null
@@ -29660,6 +30068,7 @@ export type Database = {
           upsell_from: string | null
           upsell_to: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           conversion_priority?: number | null
@@ -29699,6 +30108,7 @@ export type Database = {
           target_id: string | null
           target_name: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           auto_executed?: boolean | null
@@ -29743,6 +30153,7 @@ export type Database = {
           suggested_value: string | null
           task_type: string
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           applied_at?: string | null
@@ -29808,6 +30219,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           best_for: string
           created_at?: string
@@ -29846,6 +30258,7 @@ export type Database = {
           stripe_payment_link_url: string | null
           stripe_price_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string | null
@@ -29880,6 +30293,7 @@ export type Database = {
           total_amount: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           deposit_amount: number
@@ -29923,6 +30337,7 @@ export type Database = {
           status: string
           step: number
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           created_at?: string | null
@@ -29978,6 +30393,7 @@ export type Database = {
           sent_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           ai_agent?: string | null
           approved_at?: string | null
@@ -30033,6 +30449,7 @@ export type Database = {
           total_calls: number | null
           total_closes: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_deal_size?: number | null
           close_rate?: number | null
@@ -30078,6 +30495,7 @@ export type Database = {
           voice_id: string | null
           voice_provider: string | null
         }
+        ComputedFields: never
         Insert: {
           archetype?: string | null
           cadence?: string
@@ -30134,6 +30552,7 @@ export type Database = {
           status: string | null
           winner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           conversions_a?: number | null
@@ -30200,6 +30619,7 @@ export type Database = {
           lead_id: string | null
           personality_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_reason?: string | null
           created_at?: string
@@ -30238,6 +30658,7 @@ export type Database = {
           traits_inherited: Json | null
           traits_modified: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           evolution_type: string
@@ -30296,6 +30717,7 @@ export type Database = {
           total_calls: number | null
           total_messages: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_time_to_close_mins?: number | null
           conversions?: number | null
@@ -30348,6 +30770,7 @@ export type Database = {
           tier: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           composite_score?: number | null
           conversion_rate?: number | null
@@ -30394,6 +30817,7 @@ export type Database = {
           script: string
           usage_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -30451,6 +30875,7 @@ export type Database = {
           updated_at: string | null
           voice_webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_campaign?: string | null
           assigned_va_id?: string | null
@@ -30529,6 +30954,7 @@ export type Database = {
           updated_at: string | null
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           conversion_rate?: number | null
           created_at?: string | null
@@ -30563,6 +30989,7 @@ export type Database = {
           steps: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -30597,6 +31024,7 @@ export type Database = {
           test_status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price: number
           conversion_count?: number | null
@@ -30631,10 +31059,10 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
-          features: Json
+          features: NonNullable<Json>
           id: string
           is_active: boolean
-          monthly_obligations: Json
+          monthly_obligations: NonNullable<Json>
           name: string
           price: number
           product_type: string
@@ -30643,15 +31071,16 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_interval?: string | null
           category?: string
           created_at?: string
           description?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           is_active?: boolean
-          monthly_obligations?: Json
+          monthly_obligations?: NonNullable<Json>
           name: string
           price?: number
           product_type?: string
@@ -30665,10 +31094,10 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           is_active?: boolean
-          monthly_obligations?: Json
+          monthly_obligations?: NonNullable<Json>
           name?: string
           price?: number
           product_type?: string
@@ -30711,6 +31140,7 @@ export type Database = {
           tracking_script_installed: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_ai_agent?: string | null
           assigned_builder?: string | null
@@ -30829,6 +31259,7 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           addons?: Json | null
@@ -30979,6 +31410,7 @@ export type Database = {
           va_notes: string | null
           website_status: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_paused?: boolean | null
@@ -31034,7 +31466,7 @@ export type Database = {
           lead_status?: string | null
           name_for_emails?: string | null
           next_callback_at?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number?: string | null
           photos?: Json | null
           pipeline_stage?: string
@@ -31118,7 +31550,7 @@ export type Database = {
           lead_status?: string | null
           name_for_emails?: string | null
           next_callback_at?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number?: string | null
           photos?: Json | null
           pipeline_stage?: string
@@ -31176,6 +31608,7 @@ export type Database = {
           reviewed_by: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           build_id?: string | null
           created_at?: string | null
@@ -31222,6 +31655,7 @@ export type Database = {
           website_url: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_name: string
@@ -31292,6 +31726,7 @@ export type Database = {
           summary: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_booked?: boolean
           appointment_datetime?: string | null
@@ -31411,6 +31846,7 @@ export type Database = {
           twilio_phone_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           agent_provisioned?: boolean
@@ -31559,6 +31995,7 @@ export type Database = {
           status: string | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           allocations?: Json | null
           campaigns_created?: number | null
@@ -31603,6 +32040,7 @@ export type Database = {
           updated_at: string | null
           usage_count: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_outcome_score?: number | null
           created_at?: string | null
@@ -31646,6 +32084,7 @@ export type Database = {
           template_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           average_order_value?: number | null
           build_job_id?: string | null
@@ -31689,6 +32128,7 @@ export type Database = {
           project_id: string | null
           template_id: string | null
         }
+        ComputedFields: never
         Insert: {
           build_job_id?: string | null
           client_id?: string | null
@@ -31737,6 +32177,7 @@ export type Database = {
           total_leads: number | null
           upsell_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_deal_size?: number | null
           created_at?: string | null
@@ -31781,6 +32222,7 @@ export type Database = {
           stripe_reference: string | null
           subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attributed_campaign?: string | null
           attributed_industry?: string | null
@@ -31854,6 +32296,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           auto_retry_count?: number | null
@@ -31929,6 +32372,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           best_for: string
@@ -31981,6 +32425,7 @@ export type Database = {
           version: number
           wait_for_response: boolean | null
         }
+        ComputedFields: never
         Insert: {
           coaching_tip?: string | null
           created_at?: string | null
@@ -32047,6 +32492,7 @@ export type Database = {
           target_campaign: string | null
           target_channel: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           automated?: boolean | null
@@ -32084,6 +32530,7 @@ export type Database = {
           result: string | null
           territory_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string | null
@@ -32140,6 +32587,7 @@ export type Database = {
           total_spent_all_time: number | null
           use_market_intelligence: boolean | null
         }
+        ComputedFields: never
         Insert: {
           auto_discover_new_markets?: boolean | null
           budget_alert_threshold?: number | null
@@ -32214,6 +32662,7 @@ export type Database = {
           success_rate: number | null
           worth_revisiting: boolean | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           id?: string
@@ -32256,6 +32705,7 @@ export type Database = {
           stop_reason: string | null
           total_imported: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           decisions?: Json | null
@@ -32294,6 +32744,7 @@ export type Database = {
           id: string
           run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           cost: number
@@ -32339,6 +32790,7 @@ export type Database = {
           variant_key: string
           variant_label: string
         }
+        ComputedFields: never
         Insert: {
           conversion_count?: number
           conversion_rate?: number
@@ -32388,6 +32840,7 @@ export type Database = {
           status: string | null
           total_imported: number | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           completed_at?: string | null
@@ -32431,6 +32884,7 @@ export type Database = {
           support_keywords: string[] | null
           traffic_estimate: number | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           cluster_name: string
@@ -32481,6 +32935,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           clicks?: number | null
@@ -32545,6 +33000,7 @@ export type Database = {
           task_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           content?: string | null
@@ -32604,6 +33060,7 @@ export type Database = {
           project_id: string
           version_number: number | null
         }
+        ComputedFields: never
         Insert: {
           content_snapshot?: Json | null
           created_at?: string | null
@@ -32643,16 +33100,17 @@ export type Database = {
           description: string | null
           id: string
           name: string
-          structure: Json
+          structure: NonNullable<Json>
           success_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           best_use_case?: string | null
           created_at?: string
           description?: string | null
           id?: string
           name: string
-          structure?: Json
+          structure?: NonNullable<Json>
           success_rate?: number | null
         }
         Update: {
@@ -32661,7 +33119,7 @@ export type Database = {
           description?: string | null
           id?: string
           name?: string
-          structure?: Json
+          structure?: NonNullable<Json>
           success_rate?: number | null
         }
         Relationships: []
@@ -32678,6 +33136,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           created_at?: string
@@ -32718,6 +33177,7 @@ export type Database = {
           text_color: string | null
           times_used: number | null
         }
+        ComputedFields: never
         Insert: {
           accent_color: string
           avg_quality_score?: number | null
@@ -32769,6 +33229,7 @@ export type Database = {
           tier: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cancelled_at?: string | null
           client_id: string
@@ -32834,6 +33295,7 @@ export type Database = {
           output_snapshot: Json | null
           request_id: string
         }
+        ComputedFields: never
         Insert: {
           action_taken: string
           created_at?: string | null
@@ -32874,6 +33336,7 @@ export type Database = {
           task_type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           client_id?: string | null
@@ -32937,6 +33400,7 @@ export type Database = {
           team_name: string | null
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -32987,6 +33451,7 @@ export type Database = {
           updated_at: string | null
           usage_count: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_engagement_seconds?: number | null
           avg_scroll_depth?: number | null
@@ -33044,6 +33509,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_team?: Json | null
           city: string
@@ -33096,6 +33562,7 @@ export type Database = {
           roi: number | null
           territory_id: string
         }
+        ComputedFields: never
         Insert: {
           best_offer?: string | null
           best_personality?: string | null
@@ -33142,6 +33609,7 @@ export type Database = {
           rating: number | null
           testimonial_text: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           created_at?: string | null
@@ -33176,6 +33644,7 @@ export type Database = {
           times_used: number | null
           urgency_trigger: string | null
         }
+        ComputedFields: never
         Insert: {
           brandaro_counter_offer: string
           competitor_id?: string | null
@@ -33224,6 +33693,7 @@ export type Database = {
           status: string | null
           upsell_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           acted_at?: string | null
           created_at?: string | null
@@ -33264,6 +33734,7 @@ export type Database = {
           stage: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           client_id?: string | null
@@ -33319,6 +33790,7 @@ export type Database = {
           lead_id: string | null
           urgency_level: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expires_at: string
@@ -33347,6 +33819,7 @@ export type Database = {
           target_lead_id: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -33385,6 +33858,7 @@ export type Database = {
           recommended_action: string
           va_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           call_session_id?: string | null
           created_at?: string | null
@@ -33433,6 +33907,7 @@ export type Database = {
           target_va_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string | null
@@ -33467,6 +33942,7 @@ export type Database = {
           id: string
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_icon?: string | null
           badge_key: string
@@ -33498,6 +33974,7 @@ export type Database = {
           signal_type: string
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           call_session_id: string
           created_at?: string | null
@@ -33539,6 +34016,7 @@ export type Database = {
           summary: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           call_duration_seconds?: number | null
           created_at?: string | null
@@ -33598,6 +34076,7 @@ export type Database = {
           urgency_level: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_analyzed?: boolean | null
           buying_signal_count?: number | null
@@ -33656,6 +34135,7 @@ export type Database = {
           updated_at: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           closer_user_id?: string | null
           created_at?: string | null
@@ -33714,6 +34194,7 @@ export type Database = {
           va_user_id: string
           weak_points: string[] | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           call_log_id?: string | null
@@ -33787,6 +34268,7 @@ export type Database = {
           updated_at: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_call_duration_seconds?: number | null
           avg_objections_per_call?: number | null
@@ -33859,6 +34341,7 @@ export type Database = {
           updated_at: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           callbacks_booked?: number | null
           callbacks_completed?: number | null
@@ -33935,6 +34418,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           closing_probability?: number | null
           created_at?: string | null
@@ -33981,6 +34465,7 @@ export type Database = {
           severity: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_recommended_response?: string | null
           ai_strategy?: string | null
@@ -34029,6 +34514,7 @@ export type Database = {
           period_start: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           calls_made?: number | null
           created_at?: string | null
@@ -34072,6 +34558,7 @@ export type Database = {
           related_task_id: string | null
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           event_type: string
@@ -34107,6 +34594,7 @@ export type Database = {
           va_user_id: string
           weakest_area: string | null
         }
+        ComputedFields: never
         Insert: {
           closing_score?: number | null
           conversion_rate?: number | null
@@ -34151,6 +34639,7 @@ export type Database = {
           task_type: string
           va_user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_generated?: boolean | null
           campaign_id?: string | null
@@ -34201,6 +34690,7 @@ export type Database = {
           task_type: string
           va_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           call_id?: string | null
           completed_at?: string | null
@@ -34265,6 +34755,7 @@ export type Database = {
           transferred_to_human: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           ai_control_score?: number | null
@@ -34339,7 +34830,7 @@ export type Database = {
       brandaro_voice_agent_scripts: {
         Row: {
           behavior_rules: Json | null
-          call_structure: Json
+          call_structure: NonNullable<Json>
           created_at: string
           created_by: string | null
           demo_offer: string | null
@@ -34347,9 +34838,9 @@ export type Database = {
           hard_close: string | null
           id: string
           is_active: boolean
-          opening_lines: Json
+          opening_lines: NonNullable<Json>
           parent_version_id: string | null
-          qualification_questions: Json
+          qualification_questions: NonNullable<Json>
           script_name: string
           script_version: number
           soft_close: string | null
@@ -34359,9 +34850,10 @@ export type Database = {
           value_positioning: string | null
           voice_style: Json | null
         }
+        ComputedFields: never
         Insert: {
           behavior_rules?: Json | null
-          call_structure?: Json
+          call_structure?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           demo_offer?: string | null
@@ -34369,9 +34861,9 @@ export type Database = {
           hard_close?: string | null
           id?: string
           is_active?: boolean
-          opening_lines?: Json
+          opening_lines?: NonNullable<Json>
           parent_version_id?: string | null
-          qualification_questions?: Json
+          qualification_questions?: NonNullable<Json>
           script_name: string
           script_version?: number
           soft_close?: string | null
@@ -34383,7 +34875,7 @@ export type Database = {
         }
         Update: {
           behavior_rules?: Json | null
-          call_structure?: Json
+          call_structure?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           demo_offer?: string | null
@@ -34391,9 +34883,9 @@ export type Database = {
           hard_close?: string | null
           id?: string
           is_active?: boolean
-          opening_lines?: Json
+          opening_lines?: NonNullable<Json>
           parent_version_id?: string | null
-          qualification_questions?: Json
+          qualification_questions?: NonNullable<Json>
           script_name?: string
           script_version?: number
           soft_close?: string | null
@@ -34427,10 +34919,11 @@ export type Database = {
           times_used: number | null
           trigger_phrases: string[]
         }
+        ComputedFields: never
         Insert: {
           ai_response: string
           created_at?: string
-          effectiveness_rate?: number | null
+          effectiveness_rate?: never
           escalation_action?: string | null
           followup_question?: string | null
           id?: string
@@ -34443,7 +34936,7 @@ export type Database = {
         Update: {
           ai_response?: string
           created_at?: string
-          effectiveness_rate?: number | null
+          effectiveness_rate?: never
           escalation_action?: string | null
           followup_question?: string | null
           id?: string
@@ -34481,6 +34974,7 @@ export type Database = {
           urgency_trigger: string | null
           won_trigger: string | null
         }
+        ComputedFields: never
         Insert: {
           closer_type?: string | null
           created_at?: string | null
@@ -34536,6 +35030,7 @@ export type Database = {
           sample_size: number | null
           success_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_revenue?: number | null
           created_at?: string | null
@@ -34567,6 +35062,7 @@ export type Database = {
           logo_url: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           color?: string | null
@@ -34595,11 +35091,12 @@ export type Database = {
           expires_at: string | null
           id: string
           lead_id: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           phone: string
           phone_last10: string
           revoked_at: string | null
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           consent_source: string
@@ -34609,7 +35106,7 @@ export type Database = {
           expires_at?: string | null
           id?: string
           lead_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone: string
           phone_last10: string
           revoked_at?: string | null
@@ -34623,7 +35120,7 @@ export type Database = {
           expires_at?: string | null
           id?: string
           lead_id?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone?: string
           phone_last10?: string
           revoked_at?: string | null
@@ -34632,15 +35129,16 @@ export type Database = {
       }
       bs_consent_events: {
         Row: {
-          artifact: Json
+          artifact: NonNullable<Json>
           created_at: string
           event_type: string
           id: string
           lead_id: string | null
           occurred_at: string
         }
+        ComputedFields: never
         Insert: {
-          artifact?: Json
+          artifact?: NonNullable<Json>
           created_at?: string
           event_type: string
           id?: string
@@ -34648,7 +35146,7 @@ export type Database = {
           occurred_at?: string
         }
         Update: {
-          artifact?: Json
+          artifact?: NonNullable<Json>
           created_at?: string
           event_type?: string
           id?: string
@@ -34687,6 +35185,7 @@ export type Database = {
           updated_at: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business?: string
@@ -34701,7 +35200,7 @@ export type Database = {
           id?: string
           lead_score?: number | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           source?: string | null
           state?: string | null
           status?: string
@@ -34722,7 +35221,7 @@ export type Database = {
           id?: string
           lead_score?: number | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           source?: string | null
           state?: string | null
           status?: string
@@ -34746,6 +35245,7 @@ export type Database = {
           updated_at: string
           vertical: string
         }
+        ComputedFields: never
         Insert: {
           blocking_gate?: string | null
           call_window?: string | null
@@ -34812,6 +35312,7 @@ export type Database = {
           utility_territory: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_tpo?: boolean | null
           active?: boolean
@@ -34893,12 +35394,13 @@ export type Database = {
           id: string
           lead_id: string | null
           lead_state: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           phone: string | null
           phone_last10: string | null
           reason_code: string
           reason_detail: string | null
         }
+        ComputedFields: never
         Insert: {
           caller_function: string
           channel: string
@@ -34907,7 +35409,7 @@ export type Database = {
           id?: string
           lead_id?: string | null
           lead_state?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone?: string | null
           phone_last10?: string | null
           reason_code: string
@@ -34921,7 +35423,7 @@ export type Database = {
           id?: string
           lead_id?: string | null
           lead_state?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone?: string | null
           phone_last10?: string | null
           reason_code?: string
@@ -34944,6 +35446,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_period?: string | null
           category_budgets?: Json | null
@@ -34991,6 +35494,7 @@ export type Database = {
           response_received_date: string | null
           response_type: string | null
         }
+        ComputedFields: never
         Insert: {
           bureau: string
           certified_mail_number?: string | null
@@ -35000,9 +35504,9 @@ export type Database = {
           escalation_sent?: boolean | null
           id?: string
           letter_sent_date: string
-          response_deadline_30?: string | null
-          response_deadline_45?: string | null
-          response_deadline_60?: string | null
+          response_deadline_30?: never
+          response_deadline_45?: never
+          response_deadline_60?: never
           response_notes?: string | null
           response_received_date?: string | null
           response_type?: string | null
@@ -35016,9 +35520,9 @@ export type Database = {
           escalation_sent?: boolean | null
           id?: string
           letter_sent_date?: string
-          response_deadline_30?: string | null
-          response_deadline_45?: string | null
-          response_deadline_60?: string | null
+          response_deadline_30?: never
+          response_deadline_45?: never
+          response_deadline_60?: never
           response_notes?: string | null
           response_received_date?: string | null
           response_type?: string | null
@@ -35055,6 +35559,7 @@ export type Database = {
           status: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           created_at?: string
@@ -35127,6 +35632,7 @@ export type Database = {
           vault_ref_label: string | null
           workspace_label: string | null
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           balance_basis?: string
@@ -35204,6 +35710,7 @@ export type Database = {
           changed_fields: Json | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           action: string
@@ -35242,6 +35749,7 @@ export type Database = {
           updated_at: string
           voicemail_configured: boolean | null
         }
+        ComputedFields: never
         Insert: {
           after_hours_configured?: boolean | null
           ai_auto_answer_blocked_reason?: string | null
@@ -35315,6 +35823,7 @@ export type Database = {
           tags: string[] | null
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           approved_by?: string | null
@@ -35372,6 +35881,7 @@ export type Database = {
           revenue_source: Database["public"]["Enums"]["revenue_source_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_connected_at?: string | null
           api_provider?: string | null
@@ -35446,6 +35956,7 @@ export type Database = {
           total_revenue: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           confidence_score?: number
@@ -35453,7 +35964,7 @@ export type Database = {
           data_source?: string
           expense_breakdown?: Json | null
           id?: string
-          net_profit?: number | null
+          net_profit?: never
           notes?: string | null
           period_type: string
           revenue_breakdown?: Json | null
@@ -35469,7 +35980,7 @@ export type Database = {
           data_source?: string
           expense_breakdown?: Json | null
           id?: string
-          net_profit?: number | null
+          net_profit?: never
           notes?: string | null
           period_type?: string
           revenue_breakdown?: Json | null
@@ -35499,6 +36010,7 @@ export type Database = {
           rule: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -35670,8 +36182,9 @@ export type Database = {
           website_domain: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
-          addr_norm?: string | null
+          addr_norm?: never
           ai_call_eligible?: boolean
           ai_call_last_attempt_at?: string | null
           ai_call_result?: string | null
@@ -35718,7 +36231,7 @@ export type Database = {
           longitude?: number | null
           maps_url?: string | null
           metro?: string | null
-          name_norm?: string | null
+          name_norm?: never
           next_step?: string | null
           notes?: string | null
           onboarded_at?: string | null
@@ -35727,7 +36240,7 @@ export type Database = {
           owner_verified?: boolean
           partner_id?: string | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           priority_bucket?: string | null
           priority_score?: number | null
           recommended_ai_agent?: string | null
@@ -35744,11 +36257,11 @@ export type Database = {
           timezone?: string | null
           updated_at?: string
           website?: string | null
-          website_domain?: string | null
+          website_domain?: never
           zip?: string | null
         }
         Update: {
-          addr_norm?: string | null
+          addr_norm?: never
           ai_call_eligible?: boolean
           ai_call_last_attempt_at?: string | null
           ai_call_result?: string | null
@@ -35795,7 +36308,7 @@ export type Database = {
           longitude?: number | null
           maps_url?: string | null
           metro?: string | null
-          name_norm?: string | null
+          name_norm?: never
           next_step?: string | null
           notes?: string | null
           onboarded_at?: string | null
@@ -35804,7 +36317,7 @@ export type Database = {
           owner_verified?: boolean
           partner_id?: string | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           priority_bucket?: string | null
           priority_score?: number | null
           recommended_ai_agent?: string | null
@@ -35821,7 +36334,7 @@ export type Database = {
           timezone?: string | null
           updated_at?: string
           website?: string | null
-          website_domain?: string | null
+          website_domain?: never
           zip?: string | null
         }
         Relationships: [
@@ -35907,6 +36420,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           id?: string
@@ -35959,6 +36473,7 @@ export type Database = {
           removed_name: string | null
           removed_slug: string | null
         }
+        ComputedFields: never
         Insert: {
           kept_id?: string | null
           kept_name?: string | null
@@ -35991,6 +36506,7 @@ export type Database = {
           ring_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           contact_type?: string
@@ -36037,6 +36553,7 @@ export type Database = {
           updated_at: string | null
           voice_webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_agent_id?: string | null
           assigned_va_id?: string | null
@@ -36105,6 +36622,7 @@ export type Database = {
           stream_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -36151,7 +36669,7 @@ export type Database = {
           external_transaction_id: string | null
           id: string
           line_items: Json | null
-          metadata: Json
+          metadata: NonNullable<Json>
           occurred_at: string | null
           receipt_url: string | null
           region: string | null
@@ -36162,6 +36680,7 @@ export type Database = {
           transaction_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           brand?: string | null
@@ -36175,7 +36694,7 @@ export type Database = {
           external_transaction_id?: string | null
           id?: string
           line_items?: Json | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string | null
           receipt_url?: string | null
           region?: string | null
@@ -36199,7 +36718,7 @@ export type Database = {
           external_transaction_id?: string | null
           id?: string
           line_items?: Json | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string | null
           receipt_url?: string | null
           region?: string | null
@@ -36230,6 +36749,7 @@ export type Database = {
           transcription_enabled: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_followup_enabled?: boolean | null
           auto_sms_enabled?: boolean | null
@@ -36345,6 +36865,7 @@ export type Database = {
           website: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           address?: string | null
@@ -36538,6 +37059,7 @@ export type Database = {
           transcript: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_metadata?: Json | null
           business_id?: string | null
@@ -36740,6 +37262,7 @@ export type Database = {
           updated_at: string | null
           voice_selection: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_actions?: Json | null
           business_name: string
@@ -36787,6 +37310,7 @@ export type Database = {
           keywords_detected: string[] | null
           severity: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean | null
           acknowledged_at?: string | null
@@ -36843,6 +37367,7 @@ export type Database = {
           revenue_generated: number | null
           total_calls: number | null
         }
+        ComputedFields: never
         Insert: {
           answered_calls?: number | null
           avg_duration?: number | null
@@ -36891,6 +37416,7 @@ export type Database = {
           updated_at: string | null
           voicemail_drop_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_agent_id?: string | null
           appointments_set?: number | null
@@ -36957,6 +37483,7 @@ export type Database = {
           subject: string | null
           to_address: string
         }
+        ComputedFields: never
         Insert: {
           ai_handled?: boolean | null
           body?: string | null
@@ -37007,6 +37534,7 @@ export type Database = {
           tags: string[] | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_agent_id?: string | null
           answered_by?: string | null
@@ -37077,6 +37605,7 @@ export type Database = {
           status: string | null
           to_number: string
         }
+        ComputedFields: never
         Insert: {
           ai_reply?: boolean | null
           business_name?: string | null
@@ -37130,6 +37659,7 @@ export type Database = {
           updated_at: string | null
           voicemail_greeting_url: string | null
         }
+        ComputedFields: never
         Insert: {
           after_hours_forwarding?: string | null
           business_name: string
@@ -37170,6 +37700,7 @@ export type Database = {
           recording_url: string
           transcription_status: string | null
         }
+        ComputedFields: never
         Insert: {
           call_log_id?: string | null
           created_at?: string | null
@@ -37200,9 +37731,9 @@ export type Database = {
       }
       call_center_routing_rules: {
         Row: {
-          actions: Json
+          actions: NonNullable<Json>
           business_name: string | null
-          conditions: Json
+          conditions: NonNullable<Json>
           created_at: string | null
           id: string
           is_active: boolean | null
@@ -37210,10 +37741,11 @@ export type Database = {
           priority: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
-          actions?: Json
+          actions?: NonNullable<Json>
           business_name?: string | null
-          conditions?: Json
+          conditions?: NonNullable<Json>
           created_at?: string | null
           id?: string
           is_active?: boolean | null
@@ -37222,9 +37754,9 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
-          actions?: Json
+          actions?: NonNullable<Json>
           business_name?: string | null
-          conditions?: Json
+          conditions?: NonNullable<Json>
           created_at?: string | null
           id?: string
           is_active?: boolean | null
@@ -37250,6 +37782,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           business_name?: string | null
@@ -37315,6 +37848,7 @@ export type Database = {
           session_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           billable_minutes?: number | null
           business_id?: string | null
@@ -37374,6 +37908,7 @@ export type Database = {
           id: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           call_terminated_for_violation?: boolean | null
           campaign_id?: string | null
@@ -37441,6 +37976,7 @@ export type Database = {
           reason_category: string | null
           recording_consent_given: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           call_log_id: string
@@ -37496,6 +38032,7 @@ export type Database = {
           trigger_details: Json | null
           trigger_type: string
         }
+        ComputedFields: never
         Insert: {
           call_bridged?: boolean | null
           campaign_id?: string | null
@@ -37568,6 +38105,7 @@ export type Database = {
           trigger_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_target_role?: string | null
           action_target_user_id?: string | null
@@ -37629,6 +38167,7 @@ export type Database = {
           orders: number | null
           persona_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answered?: number | null
           avg_sentiment?: number | null
@@ -37675,6 +38214,7 @@ export type Database = {
           id: string
           to_node_id: string
         }
+        ComputedFields: never
         Insert: {
           condition_label?: string | null
           condition_type?: string | null
@@ -37728,6 +38268,7 @@ export type Database = {
           node_type: string
           order_index: number | null
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -37769,6 +38310,7 @@ export type Database = {
           persona_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -37839,6 +38381,7 @@ export type Database = {
           updated_at: string
           voicemail_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -37975,6 +38518,7 @@ export type Database = {
           suggested_action: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -38047,6 +38591,7 @@ export type Database = {
           recording_url: string | null
           sentiment_analysis: Json | null
         }
+        ComputedFields: never
         Insert: {
           ai_notes?: string | null
           call_duration?: number | null
@@ -38111,6 +38656,7 @@ export type Database = {
           updated_at: string
           voicemail_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           answer_rate?: number | null
           average_call_duration?: number | null
@@ -38173,6 +38719,7 @@ export type Database = {
           time_to_resolution_seconds: number | null
           turns_to_resolution: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_avg?: number | null
           ai_confidence_min?: number | null
@@ -38302,6 +38849,7 @@ export type Database = {
           users_attempted: string[] | null
           voicemail_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           call_sid?: string | null
@@ -38401,6 +38949,7 @@ export type Database = {
           session_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           contact_id?: string | null
@@ -38445,21 +38994,22 @@ export type Database = {
           campaign_id: string | null
           created_at: string
           id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           created_at?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           store_id?: string | null
         }
         Update: {
           campaign_id?: string | null
           created_at?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           store_id?: string | null
         }
         Relationships: [
@@ -38599,6 +39149,7 @@ export type Database = {
           store_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_prediction?: Json | null
           campaign_id?: string | null
@@ -38702,6 +39253,7 @@ export type Database = {
           strengths: string[] | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           analytics_id?: string | null
           business_id?: string | null
@@ -38909,6 +39461,7 @@ export type Database = {
           session_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           call_id?: string | null
@@ -39087,6 +39640,7 @@ export type Database = {
           transcript_path: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           channels?: string | null
@@ -39283,6 +39837,7 @@ export type Database = {
           session_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attributed_at?: string | null
           campaign_id?: string | null
@@ -39432,6 +39987,7 @@ export type Database = {
           session_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           business_id?: string | null
@@ -39599,9 +40155,9 @@ export type Database = {
       }
       call_routing_rules: {
         Row: {
-          action: Json
+          action: NonNullable<Json>
           business_id: string | null
-          condition: Json
+          condition: NonNullable<Json>
           created_at: string
           description: string | null
           id: string
@@ -39610,10 +40166,11 @@ export type Database = {
           priority: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          action?: Json
+          action?: NonNullable<Json>
           business_id?: string | null
-          condition?: Json
+          condition?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -39623,9 +40180,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          action?: Json
+          action?: NonNullable<Json>
           business_id?: string | null
-          condition?: Json
+          condition?: NonNullable<Json>
           created_at?: string
           description?: string | null
           id?: string
@@ -39669,6 +40226,7 @@ export type Database = {
           transcript_snapshot: string | null
           would_have_matched: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           comparison_notes?: string | null
@@ -39750,6 +40308,7 @@ export type Database = {
           state_locked_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_speaker?: string | null
           ai_speech_allowed?: boolean
@@ -39810,6 +40369,7 @@ export type Database = {
           requires_human: boolean | null
           to_state: Database["public"]["Enums"]["call_state"]
         }
+        ComputedFields: never
         Insert: {
           allowed?: boolean
           blocks_ai_speech?: boolean | null
@@ -39854,6 +40414,7 @@ export type Database = {
           trigger_details: Json | null
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_was_speaking?: boolean | null
           business_id: string
@@ -39900,7 +40461,7 @@ export type Database = {
       }
       campaign_audit_frames: {
         Row: {
-          campaign_state: Json
+          campaign_state: NonNullable<Json>
           confidence_at_frame: number | null
           created_at: string
           decision_id: string | null
@@ -39915,8 +40476,9 @@ export type Database = {
           run_id: string
           sentinel_state: Json | null
         }
+        ComputedFields: never
         Insert: {
-          campaign_state: Json
+          campaign_state: NonNullable<Json>
           confidence_at_frame?: number | null
           created_at?: string
           decision_id?: string | null
@@ -39932,7 +40494,7 @@ export type Database = {
           sentinel_state?: Json | null
         }
         Update: {
-          campaign_state?: Json
+          campaign_state?: NonNullable<Json>
           confidence_at_frame?: number | null
           created_at?: string
           decision_id?: string | null
@@ -40010,6 +40572,7 @@ export type Database = {
           time_to_permission_ms: number | null
           validation_errors: string[] | null
         }
+        ComputedFields: never
         Insert: {
           ai_decisions_made?: Json | null
           ai_disclosure_spoken?: boolean | null
@@ -40130,6 +40693,7 @@ export type Database = {
           status: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempt_number?: number
           call_sid?: string | null
@@ -40283,6 +40847,7 @@ export type Database = {
           trigger_type: string
           triggered_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           containment_action: string
@@ -40341,6 +40906,7 @@ export type Database = {
           run_id: string
           sentinel_status: string | null
         }
+        ComputedFields: never
         Insert: {
           action_plan?: Json | null
           approved_at?: string | null
@@ -40429,6 +40995,7 @@ export type Database = {
           triggered_by: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_trigger_complaint_count?: number | null
           auto_trigger_escalation_rate?: number | null
@@ -40500,6 +41067,7 @@ export type Database = {
           sent_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string | null
@@ -40560,6 +41128,7 @@ export type Database = {
           opt_out_rate: number | null
           snapshot_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_call_duration_seconds?: number | null
           avg_confidence_score?: number | null
@@ -40624,6 +41193,7 @@ export type Database = {
           queued_by: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           created_at?: string
@@ -40702,6 +41272,7 @@ export type Database = {
           sent_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           contact_id?: string | null
@@ -40766,6 +41337,7 @@ export type Database = {
           updated_at: string
           violations: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_end?: string | null
           actual_start?: string | null
@@ -40853,6 +41425,7 @@ export type Database = {
           metric_value: number
           recorded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           id?: string
@@ -40902,6 +41475,7 @@ export type Database = {
           total_recipients: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           channel: string
@@ -40987,6 +41561,7 @@ export type Database = {
           unresolved_calls_count: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_active_duration_seconds?: number | null
           business_id?: string | null
@@ -41086,6 +41661,7 @@ export type Database = {
           triggered_at: string | null
           was_successful: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           canary_log_id?: string | null
@@ -41150,6 +41726,7 @@ export type Database = {
           placeholder_fields: Json | null
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           asset_type: string
           brand?: string | null
@@ -41181,19 +41758,20 @@ export type Database = {
           email: string | null
           event_type: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           phone: string | null
           user_agent: string | null
           user_id: string | null
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cart_total?: number
           created_at?: string
           email?: string | null
           event_type: string
           id?: string
-          items: Json
+          items: NonNullable<Json>
           phone?: string | null
           user_agent?: string | null
           user_id?: string | null
@@ -41205,7 +41783,7 @@ export type Database = {
           email?: string | null
           event_type?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           phone?: string | null
           user_agent?: string | null
           user_id?: string | null
@@ -41222,6 +41800,7 @@ export type Database = {
           product_id: string | null
           qty: number | null
         }
+        ComputedFields: never
         Insert: {
           cart_id?: string | null
           created_at?: string | null
@@ -41253,33 +41832,34 @@ export type Database = {
           created_at: string
           id: string
           provider_id: string | null
-          selected_services: Json
+          selected_services: NonNullable<Json>
           status: string
           total_value: number
           updated_at: string
-          upsell_interactions: Json
+          upsell_interactions: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           provider_id?: string | null
-          selected_services?: Json
+          selected_services?: NonNullable<Json>
           status?: string
           total_value?: number
           updated_at?: string
-          upsell_interactions?: Json
+          upsell_interactions?: NonNullable<Json>
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
           provider_id?: string | null
-          selected_services?: Json
+          selected_services?: NonNullable<Json>
           status?: string
           total_value?: number
           updated_at?: string
-          upsell_interactions?: Json
+          upsell_interactions?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -41300,6 +41880,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -41325,6 +41906,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_assisted?: boolean
           body: string
@@ -41353,6 +41935,7 @@ export type Database = {
           note: string
           pinned: boolean | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           author_name?: string | null
@@ -41403,6 +41986,7 @@ export type Database = {
           trigger_type: string | null
           weighted_total: number | null
         }
+        ComputedFields: never
         Insert: {
           availability_score?: number | null
           booking_request_id: string
@@ -41490,6 +42074,7 @@ export type Database = {
           trip_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aircraft_preference?: string | null
           arrival_airport?: string | null
@@ -41595,6 +42180,7 @@ export type Database = {
           sent_at: string | null
           template_used: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_request_id?: string | null
           channel?: string
@@ -41655,6 +42241,7 @@ export type Database = {
           target_margin_percentage: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_recommend?: boolean | null
           category?: string
@@ -41713,6 +42300,7 @@ export type Database = {
           updated_at: string
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           aircraft_type?: string | null
           alternate_offer_notes?: string | null
@@ -41800,6 +42388,7 @@ export type Database = {
           used: boolean
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_request_id: string
           created_at?: string
@@ -41848,6 +42437,7 @@ export type Database = {
           quote_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_override?: boolean | null
           booking_request_id: string
@@ -41901,18 +42491,19 @@ export type Database = {
           booking_request_id: string
           created_at: string
           id: string
-          quote_snapshot: Json
+          quote_snapshot: NonNullable<Json>
           selected_by: string | null
           selected_partner_id: string
           selected_quote_id: string
           selection_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           backup_quote_ids?: string[] | null
           booking_request_id: string
           created_at?: string
           id?: string
-          quote_snapshot: Json
+          quote_snapshot: NonNullable<Json>
           selected_by?: string | null
           selected_partner_id: string
           selected_quote_id: string
@@ -41923,7 +42514,7 @@ export type Database = {
           booking_request_id?: string
           created_at?: string
           id?: string
-          quote_snapshot?: Json
+          quote_snapshot?: NonNullable<Json>
           selected_by?: string | null
           selected_partner_id?: string
           selected_quote_id?: string
@@ -41966,6 +42557,7 @@ export type Database = {
           updated_at: string
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_request_id: string
           channel?: string
@@ -42031,6 +42623,7 @@ export type Database = {
           status: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           assigned_to?: string | null
@@ -42080,6 +42673,7 @@ export type Database = {
           reasoning: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_impact?: Json | null
           confidence_score?: number | null
@@ -42122,6 +42716,7 @@ export type Database = {
           predictions: Json | null
           timeframe: string
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           confidence_score?: number | null
@@ -42157,6 +42752,7 @@ export type Database = {
           performance_improvement: number | null
           strategy_adjustments: Json | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           created_at?: string | null
@@ -42195,6 +42791,7 @@ export type Database = {
           report_type: string
           team_performance: Json | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           bottlenecks?: Json | null
@@ -42233,6 +42830,7 @@ export type Database = {
           p: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           grp?: string | null
           p?: string | null
@@ -42255,6 +42853,7 @@ export type Database = {
           details: Json | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
@@ -42299,6 +42898,7 @@ export type Database = {
           requires_note: boolean | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           ai_flag_reason?: string | null
           ai_flagged?: boolean | null
@@ -42360,6 +42960,7 @@ export type Database = {
           updated_at: string
           visit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_risk_flags?: Json | null
           ai_risk_level?: string | null
@@ -42534,6 +43135,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -42620,6 +43222,7 @@ export type Database = {
           item_type: string
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           checklist_id?: string | null
           completed?: boolean | null
@@ -42665,6 +43268,7 @@ export type Database = {
           sku: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_at?: string | null
@@ -42728,6 +43332,7 @@ export type Database = {
           total: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivering_to_store?: string | null
@@ -42804,6 +43409,7 @@ export type Database = {
           store_id: string | null
           visit_date: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           file_name?: string | null
@@ -42876,6 +43482,7 @@ export type Database = {
           store_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           brand_notes?: string | null
@@ -42959,6 +43566,7 @@ export type Database = {
           updated_at: string | null
           visit_date: string | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           count?: number | null
@@ -43060,6 +43668,7 @@ export type Database = {
           updated_at: string | null
           visit_date: string | null
         }
+        ComputedFields: never
         Insert: {
           bring_samples?: boolean | null
           bring_starter_kit?: boolean | null
@@ -43148,6 +43757,7 @@ export type Database = {
           storage_path: string
           uploaded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_name: string
@@ -43191,6 +43801,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string | null
@@ -43248,6 +43859,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           content: string
@@ -43294,6 +43906,7 @@ export type Database = {
           reminder_type: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           completed_at?: string | null
@@ -43342,6 +43955,7 @@ export type Database = {
           score_tu: number | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string | null
@@ -43390,6 +44004,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_label?: string | null
           action_required?: boolean
@@ -43456,6 +44071,7 @@ export type Database = {
           wise_account_id: string | null
           wise_email: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           bio?: string | null
@@ -43521,30 +44137,31 @@ export type Database = {
           clipper_account_id: string | null
           created_at: string
           email: string
-          follower_ranges: Json
+          follower_ranges: NonNullable<Json>
           full_name: string
           id: string
           phone: string | null
           review_notes: string | null
           reviewed_at: string | null
           reviewed_by: string | null
-          socials: Json
+          socials: NonNullable<Json>
           status: string
           updated_at: string
           why_join: string | null
         }
+        ComputedFields: never
         Insert: {
           clipper_account_id?: string | null
           created_at?: string
           email: string
-          follower_ranges?: Json
+          follower_ranges?: NonNullable<Json>
           full_name: string
           id?: string
           phone?: string | null
           review_notes?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
-          socials?: Json
+          socials?: NonNullable<Json>
           status?: string
           updated_at?: string
           why_join?: string | null
@@ -43553,14 +44170,14 @@ export type Database = {
           clipper_account_id?: string | null
           created_at?: string
           email?: string
-          follower_ranges?: Json
+          follower_ranges?: NonNullable<Json>
           full_name?: string
           id?: string
           phone?: string | null
           review_notes?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
-          socials?: Json
+          socials?: NonNullable<Json>
           status?: string
           updated_at?: string
           why_join?: string | null
@@ -43584,6 +44201,7 @@ export type Database = {
           status: string | null
           tracking_link: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           campaign_id?: string | null
@@ -43639,6 +44257,7 @@ export type Database = {
           total_views: number | null
           tracking_base_url: string | null
         }
+        ComputedFields: never
         Insert: {
           base_rate_per_1k?: number
           brand_name: string
@@ -43695,6 +44314,7 @@ export type Database = {
           submission_id: string | null
           tracking_link: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           clipper_id?: string | null
@@ -43753,6 +44373,7 @@ export type Database = {
           submission_id: string | null
           views_at_calculation: number | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           campaign_id?: string | null
@@ -43811,6 +44432,7 @@ export type Database = {
           status: string | null
           stripe_transfer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           clipper_id?: string | null
@@ -43856,6 +44478,7 @@ export type Database = {
           platform: string
           profile_url: string | null
         }
+        ComputedFields: never
         Insert: {
           clipper_id?: string | null
           connected_at?: string | null
@@ -43914,6 +44537,7 @@ export type Database = {
           total_earnings: number | null
           views: number | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           base_earnings?: number | null
@@ -44005,6 +44629,7 @@ export type Database = {
           wholesale_friendly: boolean
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           average_close_days?: number | null
@@ -44055,8 +44680,9 @@ export type Database = {
           label: string | null
           notes: string | null
           owner_id: string
-          snapshot_data: Json
+          snapshot_data: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           checkpoint_type?: string
           created_at?: string
@@ -44064,7 +44690,7 @@ export type Database = {
           label?: string | null
           notes?: string | null
           owner_id: string
-          snapshot_data?: Json
+          snapshot_data?: NonNullable<Json>
         }
         Update: {
           checkpoint_type?: string
@@ -44073,7 +44699,7 @@ export type Database = {
           label?: string | null
           notes?: string | null
           owner_id?: string
-          snapshot_data?: Json
+          snapshot_data?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -44092,6 +44718,7 @@ export type Database = {
           unit_cost: number
           units_consumed: number
         }
+        ComputedFields: never
         Insert: {
           cost_layer_id?: string | null
           id?: string
@@ -44153,6 +44780,7 @@ export type Database = {
           updated_at: string
           voice_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_type?: string
           completed_count?: number
@@ -44198,6 +44826,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           call_sid?: string | null
           campaign_id: string
@@ -44258,6 +44887,7 @@ export type Database = {
           total_overdue: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_ambassador_id?: string | null
           assigned_to_user_id?: string | null
@@ -44327,6 +44957,7 @@ export type Database = {
           subject: string | null
           template_used: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: Database["public"]["Enums"]["collection_action_type"]
           case_id?: string | null
@@ -44390,6 +45021,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["collection_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           closed_reason?: string | null
@@ -44444,6 +45076,7 @@ export type Database = {
           status: string
           template_key: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: Database["public"]["Enums"]["collection_action_type"]
           channel: Database["public"]["Enums"]["collection_channel"]
@@ -44489,7 +45122,7 @@ export type Database = {
       }
       collection_rules: {
         Row: {
-          action_sequence: Json
+          action_sequence: NonNullable<Json>
           brand: string | null
           created_at: string
           created_by: string | null
@@ -44509,8 +45142,9 @@ export type Database = {
             | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          action_sequence?: Json
+          action_sequence?: NonNullable<Json>
           brand?: string | null
           created_at?: string
           created_by?: string | null
@@ -44531,7 +45165,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          action_sequence?: Json
+          action_sequence?: NonNullable<Json>
           brand?: string | null
           created_at?: string
           created_by?: string | null
@@ -44562,6 +45196,7 @@ export type Database = {
           created_at: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -44592,6 +45227,7 @@ export type Database = {
           twilio_messaging_service_sid: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           biztext_account_id?: string | null
           business_id?: string | null
@@ -44639,6 +45275,7 @@ export type Database = {
           unread_count: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -44679,6 +45316,7 @@ export type Database = {
           mime_type: string | null
           uploaded_by_ambassador_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dispute_id: string
@@ -44766,6 +45404,7 @@ export type Database = {
           id: string
           message: string
         }
+        ComputedFields: never
         Insert: {
           author_admin_user_id?: string | null
           author_ambassador_id?: string | null
@@ -44867,6 +45506,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adjustment_ledger_id?: string | null
           admin_notes?: string | null
@@ -45174,6 +45814,7 @@ export type Database = {
           status: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           approved_at?: string | null
@@ -45557,6 +46198,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           beneficiary_ambassador_id: string
@@ -45801,6 +46443,7 @@ export type Database = {
           role_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           applies_to_channel?: string | null
@@ -45840,6 +46483,7 @@ export type Database = {
           status: string
           total_amount: number
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string | null
@@ -45912,6 +46556,7 @@ export type Database = {
           id: string
           payout_batch_id: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_ledger_id?: string | null
           created_at?: string | null
@@ -45990,6 +46635,7 @@ export type Database = {
           name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           applies_to: string
@@ -46030,6 +46676,7 @@ export type Database = {
           scope: string | null
           scope_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           changed_at?: string
@@ -46068,6 +46715,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -46107,6 +46755,7 @@ export type Database = {
           rate_override: number | null
           source_channel: string
         }
+        ComputedFields: never
         Insert: {
           commission_plan_id?: string | null
           created_at?: string | null
@@ -46149,6 +46798,7 @@ export type Database = {
           released_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -46183,6 +46833,7 @@ export type Database = {
           last_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_count?: number
           alert_key: string
@@ -46206,7 +46857,7 @@ export type Database = {
       comms_health_checks: {
         Row: {
           created_at: string
-          detail: Json
+          detail: NonNullable<Json>
           id: string
           layer: string
           message: string | null
@@ -46214,9 +46865,10 @@ export type Database = {
           status: string
           target: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
           layer: string
           message?: string | null
@@ -46226,7 +46878,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
           layer?: string
           message?: string | null
@@ -46250,6 +46902,7 @@ export type Database = {
           severity: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           business_id?: string | null
@@ -46404,6 +47057,7 @@ export type Database = {
           logged_by: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           business_name?: string | null
@@ -46453,6 +47107,7 @@ export type Database = {
           source_table: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           channel_type: string
@@ -46527,6 +47182,7 @@ export type Database = {
           updated_at: string
           warnings: string[] | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           approved_at?: string | null
@@ -46640,6 +47296,7 @@ export type Database = {
           severity: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_notes?: string | null
           assigned_department?: string | null
@@ -46809,6 +47466,7 @@ export type Database = {
           summary: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           created_at?: string
@@ -46961,6 +47619,7 @@ export type Database = {
           voice_persona_used: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_items?: Json | null
           ai_assisted?: boolean
@@ -47272,7 +47931,7 @@ export type Database = {
           from_number: string | null
           id: string
           idempotency_key: string | null
-          media_urls: Json
+          media_urls: NonNullable<Json>
           metadata: Json | null
           owner_user_id: string | null
           phone_number: string | null
@@ -47291,6 +47950,7 @@ export type Database = {
           to_number: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_type?: string | null
           ai_generated?: boolean | null
@@ -47316,7 +47976,7 @@ export type Database = {
           from_number?: string | null
           id?: string
           idempotency_key?: string | null
-          media_urls?: Json
+          media_urls?: NonNullable<Json>
           metadata?: Json | null
           owner_user_id?: string | null
           phone_number?: string | null
@@ -47360,7 +48020,7 @@ export type Database = {
           from_number?: string | null
           id?: string
           idempotency_key?: string | null
-          media_urls?: Json
+          media_urls?: NonNullable<Json>
           metadata?: Json | null
           owner_user_id?: string | null
           phone_number?: string | null
@@ -47581,6 +48241,7 @@ export type Database = {
           trigger_type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actions?: Json | null
           conditions?: Json | null
@@ -47639,6 +48300,7 @@ export type Database = {
           sent_by: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at: string
           approved_by: string
@@ -47712,6 +48374,7 @@ export type Database = {
           tone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -47773,6 +48436,7 @@ export type Database = {
           usage_count: number | null
           variables: Json | null
         }
+        ComputedFields: never
         Insert: {
           brand?: Database["public"]["Enums"]["brand_type"] | null
           category: Database["public"]["Enums"]["template_category"]
@@ -47835,6 +48499,7 @@ export type Database = {
           unread_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_id?: string | null
           created_at?: string
@@ -47877,6 +48542,7 @@ export type Database = {
           trend_summary: string | null
           trend_type: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -47923,6 +48589,7 @@ export type Database = {
           status: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -47986,6 +48653,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           boro?: string | null
           brand_focus?: string[] | null
@@ -48055,6 +48723,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           can_receive_email?: boolean | null
           can_receive_sms?: boolean | null
@@ -48103,6 +48772,7 @@ export type Database = {
           note_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -48150,6 +48820,7 @@ export type Database = {
           severity: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean | null
           acknowledged_at?: string | null
@@ -48228,6 +48899,7 @@ export type Database = {
           supersedes_baseline_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           baseline_name: string
           baseline_version?: string
@@ -48321,6 +48993,7 @@ export type Database = {
           severity: string
           triggered_containment: boolean | null
         }
+        ComputedFields: never
         Insert: {
           baseline_id?: string | null
           baseline_value?: number | null
@@ -48420,6 +49093,7 @@ export type Database = {
           total_calls: number | null
           unapproved_technique_uses: number | null
         }
+        ComputedFields: never
         Insert: {
           audit_completeness_rate?: number | null
           avg_human_takeover_latency_ms?: number | null
@@ -48481,6 +49155,7 @@ export type Database = {
           previous_winner: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_user_id?: string | null
@@ -48527,6 +49202,7 @@ export type Database = {
           sport: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           away_team: string
@@ -48579,7 +49255,7 @@ export type Database = {
         Row: {
           conflict_class: Database["public"]["Enums"]["conflict_class"]
           conflict_type: string
-          conflicting_values: Json
+          conflicting_values: NonNullable<Json>
           description: string
           detected_at: string | null
           id: string
@@ -48594,10 +49270,11 @@ export type Database = {
           temporal_details: Json | null
           winning_intent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           conflict_class: Database["public"]["Enums"]["conflict_class"]
           conflict_type: string
-          conflicting_values: Json
+          conflicting_values: NonNullable<Json>
           description: string
           detected_at?: string | null
           id?: string
@@ -48615,7 +49292,7 @@ export type Database = {
         Update: {
           conflict_class?: Database["public"]["Enums"]["conflict_class"]
           conflict_type?: string
-          conflicting_values?: Json
+          conflicting_values?: NonNullable<Json>
           description?: string
           detected_at?: string | null
           id?: string
@@ -48649,6 +49326,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           basis?: string | null
           linked_at?: string | null
@@ -48682,6 +49360,7 @@ export type Database = {
           phone_e164: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           consent_status?: string
@@ -48733,6 +49412,7 @@ export type Database = {
           status: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           created_at?: string
@@ -48882,6 +49562,7 @@ export type Database = {
           summary: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           channel: string
           contact_id: string
@@ -49084,6 +49765,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -49152,6 +49834,7 @@ export type Database = {
           total_revenue: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           account_type?: string | null
           address?: string | null
@@ -49280,6 +49963,7 @@ export type Database = {
           saved_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           contact_id: string
@@ -49401,6 +50085,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string | null
@@ -49446,6 +50131,7 @@ export type Database = {
           unresolved_items: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           associated_businesses?: string[] | null
@@ -49496,6 +50182,7 @@ export type Database = {
           reason: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           business_id?: string | null
@@ -49645,6 +50332,7 @@ export type Database = {
           total_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addons?: Json | null
           chauffeur_id?: string | null
@@ -49703,6 +50391,7 @@ export type Database = {
           subtotal: number | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -49711,7 +50400,7 @@ export type Database = {
           price?: number
           proposal_id: string
           quantity?: number
-          subtotal?: number | null
+          subtotal?: never
           type: string
         }
         Update: {
@@ -49722,7 +50411,7 @@ export type Database = {
           price?: number
           proposal_id?: string
           quantity?: number
-          subtotal?: number | null
+          subtotal?: never
           type?: string
         }
         Relationships: [
@@ -49749,6 +50438,7 @@ export type Database = {
           total: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -49796,6 +50486,7 @@ export type Database = {
           subtotal: number | null
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -49803,7 +50494,7 @@ export type Database = {
           provider_id: string
           quantity?: number
           request_id: string
-          subtotal?: number | null
+          subtotal?: never
           unit_price?: number
         }
         Update: {
@@ -49813,7 +50504,7 @@ export type Database = {
           provider_id?: string
           quantity?: number
           request_id?: string
-          subtotal?: number | null
+          subtotal?: never
           unit_price?: number
         }
         Relationships: [
@@ -49850,6 +50541,7 @@ export type Database = {
           unit_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           city?: string | null
@@ -49895,6 +50587,7 @@ export type Database = {
           selected_rate: number | null
           subtotal: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -49944,6 +50637,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_planner?: string | null
           budget_range?: string | null
@@ -49998,6 +50692,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -50050,6 +50745,7 @@ export type Database = {
           supplier_venue_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amenities?: string[] | null
@@ -50118,6 +50814,7 @@ export type Database = {
           reports_to_bureaus: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           application_steps?: string | null
@@ -50201,6 +50898,7 @@ export type Database = {
           updated_at: string | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           abbreviation?: string | null
           application_url?: string | null
@@ -50261,6 +50959,7 @@ export type Database = {
           verified_by: string | null
           zone_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_m?: number | null
           created_at?: string
@@ -50326,6 +51025,7 @@ export type Database = {
           user_id: string
           zone_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -50372,6 +51072,7 @@ export type Database = {
           target_drops: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           boundary?: Json | null
           city?: string | null
@@ -50411,6 +51112,7 @@ export type Database = {
           storage_provider: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_export_enabled?: boolean | null
           business_id: string
@@ -50459,6 +51161,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_ambassador?: string | null
           business_name: string
@@ -50512,6 +51215,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_type?: string | null
@@ -50596,12 +51300,13 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_value?: number | null
           business_slug?: string
           category?: string | null
           city?: string | null
-          commission_amount?: number | null
+          commission_amount?: never
           commission_rate?: number | null
           created_at?: string
           customer_email?: string | null
@@ -50626,7 +51331,7 @@ export type Database = {
           business_slug?: string
           category?: string | null
           city?: string | null
-          commission_amount?: number | null
+          commission_amount?: never
           commission_rate?: number | null
           created_at?: string
           customer_email?: string | null
@@ -50671,6 +51376,7 @@ export type Database = {
           record_count: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           completed_at?: string | null
@@ -50731,6 +51437,7 @@ export type Database = {
           total_rows: number | null
           warnings: Json | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -50789,6 +51496,7 @@ export type Database = {
           total_rows: number | null
           validation_errors: Json | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           can_rollback?: boolean | null
@@ -50851,6 +51559,7 @@ export type Database = {
           id: string
           invitation_id: string
         }
+        ComputedFields: never
         Insert: {
           access_role?: Database["public"]["Enums"]["crm_access_role"]
           crm_id: string
@@ -50893,6 +51602,7 @@ export type Database = {
           notes: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by_user_id?: string | null
@@ -50931,6 +51641,7 @@ export type Database = {
           partner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_slug: string
           created_at?: string
@@ -51022,6 +51733,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_rules?: string | null
           booking_link?: string | null
@@ -51136,6 +51848,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -51165,6 +51878,7 @@ export type Database = {
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           edited_at?: string
@@ -51202,6 +51916,7 @@ export type Database = {
           relationship_status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_state?: string | null
@@ -51251,9 +51966,10 @@ export type Database = {
           metadata: Json | null
           record_counts: Json | null
           size_bytes: number | null
-          snapshot_data: Json
+          snapshot_data: NonNullable<Json>
           snapshot_type: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -51264,7 +51980,7 @@ export type Database = {
           metadata?: Json | null
           record_counts?: Json | null
           size_bytes?: number | null
-          snapshot_data: Json
+          snapshot_data: NonNullable<Json>
           snapshot_type?: string
         }
         Update: {
@@ -51277,7 +51993,7 @@ export type Database = {
           metadata?: Json | null
           record_counts?: Json | null
           size_bytes?: number | null
-          snapshot_data?: Json
+          snapshot_data?: NonNullable<Json>
           snapshot_type?: string
         }
         Relationships: [
@@ -51309,6 +52025,7 @@ export type Database = {
           revoked_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_role?: Database["public"]["Enums"]["crm_access_role"]
           crm_id: string
@@ -51352,6 +52069,7 @@ export type Database = {
           id: string
           partner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           bundle_discount?: number | null
@@ -51384,6 +52102,7 @@ export type Database = {
           source_category: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           created_at?: string | null
@@ -51429,6 +52148,7 @@ export type Database = {
           trigger_category: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           city_filter?: string | null
@@ -51472,6 +52192,7 @@ export type Database = {
           id: string
           role_name: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           color?: string | null
@@ -51501,6 +52222,7 @@ export type Database = {
           outstanding_balance: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -51545,6 +52267,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_dev_email?: string | null
           created_at?: string
@@ -51590,6 +52313,7 @@ export type Database = {
           file_url: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           customer_id?: string | null
@@ -51623,7 +52347,7 @@ export type Database = {
           customer_email: string | null
           customer_name: string | null
           customer_site_id: string | null
-          form_data: Json
+          form_data: NonNullable<Json>
           form_type: string
           id: string
           source_brand: string | null
@@ -51631,13 +52355,14 @@ export type Database = {
           source_table: string | null
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           attachments?: Json | null
           created_at?: string
           customer_email?: string | null
           customer_name?: string | null
           customer_site_id?: string | null
-          form_data?: Json
+          form_data?: NonNullable<Json>
           form_type?: string
           id?: string
           source_brand?: string | null
@@ -51651,7 +52376,7 @@ export type Database = {
           customer_email?: string | null
           customer_name?: string | null
           customer_site_id?: string | null
-          form_data?: Json
+          form_data?: NonNullable<Json>
           form_type?: string
           id?: string
           source_brand?: string | null
@@ -51696,6 +52421,7 @@ export type Database = {
           tax: number | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           created_at?: string | null
@@ -51771,6 +52497,7 @@ export type Database = {
           tax: number | null
           total: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           customer_id?: string | null
@@ -51818,6 +52545,7 @@ export type Database = {
           stripe_customer_id: string | null
           stripe_payment_method_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -51861,6 +52589,7 @@ export type Database = {
           last_accessed: string | null
           session_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -51904,6 +52633,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -51950,6 +52680,7 @@ export type Database = {
           receipt_date: string | null
           receipt_number: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           created_at?: string | null
@@ -51995,6 +52726,7 @@ export type Database = {
           id: string
           role_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -52027,6 +52759,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_dev_email?: string | null
           business_name?: string | null
@@ -52074,6 +52807,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date: string
@@ -52093,16 +52827,17 @@ export type Database = {
           email_body: string | null
           generated_at: string
           id: string
-          metrics: Json
+          metrics: NonNullable<Json>
           report_date: string
           sent_to: string[] | null
           sms_body: string | null
         }
+        ComputedFields: never
         Insert: {
           email_body?: string | null
           generated_at?: string
           id?: string
-          metrics: Json
+          metrics: NonNullable<Json>
           report_date: string
           sent_to?: string[] | null
           sms_body?: string | null
@@ -52111,7 +52846,7 @@ export type Database = {
           email_body?: string | null
           generated_at?: string
           id?: string
-          metrics?: Json
+          metrics?: NonNullable<Json>
           report_date?: string
           sent_to?: string[] | null
           sms_body?: string | null
@@ -52140,6 +52875,7 @@ export type Database = {
           success: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_winner?: string | null
           away_score?: number | null
@@ -52196,6 +52932,7 @@ export type Database = {
           tobacco_lbs_used: number
           workers_present: number
         }
+        ComputedFields: never
         Insert: {
           boxes_completed?: number
           created_at?: string
@@ -52233,6 +52970,7 @@ export type Database = {
           rows_total: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           ai_cleaning_summary?: Json | null
           completed_at?: string | null
@@ -52277,6 +53015,7 @@ export type Database = {
           type: string
           validation_rules: Json | null
         }
+        ComputedFields: never
         Insert: {
           destination_field: string
           file_id?: string | null
@@ -52316,6 +53055,7 @@ export type Database = {
           resolved_at: string | null
           resolved_by: string | null
         }
+        ComputedFields: never
         Insert: {
           details?: Json | null
           entity_id: string
@@ -52347,6 +53087,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           agent_id: string
@@ -52397,6 +53138,7 @@ export type Database = {
           total_minutes: number | null
           voice_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           agent_type?: string | null
@@ -52455,6 +53197,7 @@ export type Database = {
           status: string
           total_count: number
         }
+        ComputedFields: never
         Insert: {
           agent_bland_id?: string | null
           agent_name?: string | null
@@ -52518,6 +53261,7 @@ export type Database = {
           store_id: string | null
           to_number: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           call_id?: string | null
@@ -52573,6 +53317,7 @@ export type Database = {
           status: string | null
           stripe_customer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           billing_start_date?: string | null
           business_name: string
@@ -52623,6 +53368,7 @@ export type Database = {
           sync_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agents_label?: string | null
           business_key: string
@@ -52681,6 +53427,7 @@ export type Database = {
           transcript: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           agent_name?: string | null
@@ -52747,6 +53494,7 @@ export type Database = {
           max_concurrent_calls: number | null
           timezone: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           business_unit_key?: string | null
@@ -52802,6 +53550,7 @@ export type Database = {
           name: string
           script_notes: string | null
         }
+        ComputedFields: never
         Insert: {
           business_unit_key?: string | null
           created_at?: string
@@ -52873,6 +53622,7 @@ export type Database = {
           voicemail_drop_template_id: string | null
           voicemails_skipped: number | null
         }
+        ComputedFields: never
         Insert: {
           active_days?: Json | null
           agent_id?: string | null
@@ -52938,20 +53688,21 @@ export type Database = {
           business_unit_key: string | null
           call_id: string | null
           created_at: string
-          event_data: Json
+          event_data: NonNullable<Json>
           event_type: string
           id: string
           lead_id: string | null
           occurred_at: string
           source_table: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string
           actor_user_id?: string | null
           business_unit_key?: string | null
           call_id?: string | null
           created_at?: string
-          event_data?: Json
+          event_data?: NonNullable<Json>
           event_type: string
           id?: string
           lead_id?: string | null
@@ -52964,7 +53715,7 @@ export type Database = {
           business_unit_key?: string | null
           call_id?: string | null
           created_at?: string
-          event_data?: Json
+          event_data?: NonNullable<Json>
           event_type?: string
           id?: string
           lead_id?: string | null
@@ -52988,6 +53739,7 @@ export type Database = {
           created_at: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           code: string
@@ -53027,6 +53779,7 @@ export type Database = {
           source_table: string
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_version?: string | null
           analyzed_at?: string | null
@@ -53101,6 +53854,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           business_unit_key?: string | null
@@ -53302,6 +54056,7 @@ export type Database = {
           sync_direction: string
           sync_source: string
         }
+        ComputedFields: never
         Insert: {
           business_unit_key: string
           created_at?: string
@@ -53366,6 +54121,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business?: string | null
@@ -53467,6 +54223,7 @@ export type Database = {
           warming_until: string | null
           webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           answer_rate?: number | null
           assigned_agent_id?: string | null
@@ -53572,6 +54329,7 @@ export type Database = {
           updated_at: string
           voice_talent: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           business_unit_key: string
@@ -53615,18 +54373,19 @@ export type Database = {
           configured: number
           excluded_brandaro: number
           failed: number
-          failures: Json
+          failures: NonNullable<Json>
           has_credential_issue: boolean
           id: string
           ran_at: string
           total: number
           triggered_by: string
         }
+        ComputedFields: never
         Insert: {
           configured: number
           excluded_brandaro?: number
           failed: number
-          failures?: Json
+          failures?: NonNullable<Json>
           has_credential_issue?: boolean
           id?: string
           ran_at?: string
@@ -53637,7 +54396,7 @@ export type Database = {
           configured?: number
           excluded_brandaro?: number
           failed?: number
-          failures?: Json
+          failures?: NonNullable<Json>
           has_credential_issue?: boolean
           id?: string
           ran_at?: string
@@ -53648,7 +54407,7 @@ export type Database = {
       }
       dd_abandoned_carts: {
         Row: {
-          cart_data: Json
+          cart_data: NonNullable<Json>
           cart_total: number | null
           created_at: string | null
           email: string | null
@@ -53662,8 +54421,9 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          cart_data?: Json
+          cart_data?: NonNullable<Json>
           cart_total?: number | null
           created_at?: string | null
           email?: string | null
@@ -53678,7 +54438,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
-          cart_data?: Json
+          cart_data?: NonNullable<Json>
           cart_total?: number | null
           created_at?: string | null
           email?: string | null
@@ -53705,24 +54465,25 @@ export type Database = {
           earned_at: string | null
           id: string
           kind: string
-          meta: Json
+          meta: NonNullable<Json>
           order_id: string | null
           paid_at: string | null
           payout_batch_id: string | null
           status: string
           visitor_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_id: string
           amount?: number
-          click_day?: string | null
+          click_day?: never
           commission_amount?: number
           commission_rate?: number | null
           created_at?: string
           earned_at?: string | null
           id?: string
           kind: string
-          meta?: Json
+          meta?: NonNullable<Json>
           order_id?: string | null
           paid_at?: string | null
           payout_batch_id?: string | null
@@ -53732,14 +54493,14 @@ export type Database = {
         Update: {
           affiliate_id?: string
           amount?: number
-          click_day?: string | null
+          click_day?: never
           commission_amount?: number
           commission_rate?: number | null
           created_at?: string
           earned_at?: string | null
           id?: string
           kind?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           order_id?: string | null
           paid_at?: string | null
           payout_batch_id?: string | null
@@ -53783,7 +54544,7 @@ export type Database = {
           email: string | null
           id: string
           notes: string | null
-          payout_details: Json
+          payout_details: NonNullable<Json>
           phone: string | null
           status: string
           tier: string
@@ -53792,6 +54553,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           approved_at?: string | null
@@ -53804,7 +54566,7 @@ export type Database = {
           email?: string | null
           id?: string
           notes?: string | null
-          payout_details?: Json
+          payout_details?: NonNullable<Json>
           phone?: string | null
           status?: string
           tier?: string
@@ -53825,7 +54587,7 @@ export type Database = {
           email?: string | null
           id?: string
           notes?: string | null
-          payout_details?: Json
+          payout_details?: NonNullable<Json>
           phone?: string | null
           status?: string
           tier?: string
@@ -53892,6 +54654,7 @@ export type Database = {
           remove_bg_api_key: string | null
           serpapi_key: string | null
         }
+        ComputedFields: never
         Insert: {
           anthropic_api_key: string
           cloudinary_api_key?: string | null
@@ -53928,11 +54691,12 @@ export type Database = {
           reviewed_by: string | null
           scan_date: string
           severity: string
-          signals: Json
+          signals: NonNullable<Json>
           status: string
           summary: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           created_at?: string
@@ -53942,7 +54706,7 @@ export type Database = {
           reviewed_by?: string | null
           scan_date?: string
           severity?: string
-          signals?: Json
+          signals?: NonNullable<Json>
           status?: string
           summary?: string | null
           title: string
@@ -53956,7 +54720,7 @@ export type Database = {
           reviewed_by?: string | null
           scan_date?: string
           severity?: string
-          signals?: Json
+          signals?: NonNullable<Json>
           status?: string
           summary?: string | null
           title?: string
@@ -53979,6 +54743,7 @@ export type Database = {
           sort_order: number | null
           width_in: number
         }
+        ComputedFields: never
         Insert: {
           box_name: string
           carrier?: string | null
@@ -54020,6 +54785,7 @@ export type Database = {
           qty: number
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           bundle_id: string
           created_at?: string
@@ -54060,6 +54826,7 @@ export type Database = {
           updated_at: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           bundle_type?: string
           cover_image_url?: string | null
@@ -54099,6 +54866,7 @@ export type Database = {
           weight: number
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           campaign_id: string
@@ -54162,6 +54930,7 @@ export type Database = {
           total_orders: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           campaign_code: string
@@ -54293,7 +55062,7 @@ export type Database = {
           finalized_product_id: string | null
           id: string
           identifiers: Json | null
-          payload: Json
+          payload: NonNullable<Json>
           photo_count: number
           photo_paths: string[]
           provenance: Json | null
@@ -54302,6 +55071,7 @@ export type Database = {
           user_id: string
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_key: string
           created_at?: string
@@ -54309,7 +55079,7 @@ export type Database = {
           finalized_product_id?: string | null
           id: string
           identifiers?: Json | null
-          payload: Json
+          payload: NonNullable<Json>
           photo_count?: number
           photo_paths?: string[]
           provenance?: Json | null
@@ -54325,7 +55095,7 @@ export type Database = {
           finalized_product_id?: string | null
           id?: string
           identifiers?: Json | null
-          payload?: Json
+          payload?: NonNullable<Json>
           photo_count?: number
           photo_paths?: string[]
           provenance?: Json | null
@@ -54338,19 +55108,19 @@ export type Database = {
       }
       dd_catalog_drafts: {
         Row: {
-          candidates: Json
+          candidates: NonNullable<Json>
           category: string | null
           confirmed_at: string | null
           confirmed_by: string | null
-          copy: Json
+          copy: NonNullable<Json>
           cost: number | null
           created_at: string
           created_by: string | null
           dimensions: Json | null
-          enhanced: Json
+          enhanced: NonNullable<Json>
           id: string
           image_variants: Json | null
-          input_photos: Json
+          input_photos: NonNullable<Json>
           inventory_qty: number | null
           label_extraction: Json | null
           label_photo_url: string | null
@@ -54365,19 +55135,19 @@ export type Database = {
           pack_count_set_by: string | null
           pack_count_source: string | null
           price_research: Json | null
-          pricing: Json
+          pricing: NonNullable<Json>
           product_name: string
           published_product_id: string | null
           recognition: Json | null
           rejection_reason: string | null
           reviewed_at: string | null
           reviewed_by: string | null
-          selected: Json
+          selected: NonNullable<Json>
           selected_candidate_urls: string[]
           sku: string | null
           source: string
           sourced_specs: Json | null
-          staged: Json
+          staged: NonNullable<Json>
           status: string
           submitted_at: string | null
           submitted_by: string | null
@@ -54386,20 +55156,21 @@ export type Database = {
           updated_at: string
           weight_oz: number | null
         }
+        ComputedFields: never
         Insert: {
-          candidates?: Json
+          candidates?: NonNullable<Json>
           category?: string | null
           confirmed_at?: string | null
           confirmed_by?: string | null
-          copy?: Json
+          copy?: NonNullable<Json>
           cost?: number | null
           created_at?: string
           created_by?: string | null
           dimensions?: Json | null
-          enhanced?: Json
+          enhanced?: NonNullable<Json>
           id?: string
           image_variants?: Json | null
-          input_photos?: Json
+          input_photos?: NonNullable<Json>
           inventory_qty?: number | null
           label_extraction?: Json | null
           label_photo_url?: string | null
@@ -54414,19 +55185,19 @@ export type Database = {
           pack_count_set_by?: string | null
           pack_count_source?: string | null
           price_research?: Json | null
-          pricing?: Json
+          pricing?: NonNullable<Json>
           product_name: string
           published_product_id?: string | null
           recognition?: Json | null
           rejection_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
-          selected?: Json
+          selected?: NonNullable<Json>
           selected_candidate_urls?: string[]
           sku?: string | null
           source?: string
           sourced_specs?: Json | null
-          staged?: Json
+          staged?: NonNullable<Json>
           status?: string
           submitted_at?: string | null
           submitted_by?: string | null
@@ -54436,19 +55207,19 @@ export type Database = {
           weight_oz?: number | null
         }
         Update: {
-          candidates?: Json
+          candidates?: NonNullable<Json>
           category?: string | null
           confirmed_at?: string | null
           confirmed_by?: string | null
-          copy?: Json
+          copy?: NonNullable<Json>
           cost?: number | null
           created_at?: string
           created_by?: string | null
           dimensions?: Json | null
-          enhanced?: Json
+          enhanced?: NonNullable<Json>
           id?: string
           image_variants?: Json | null
-          input_photos?: Json
+          input_photos?: NonNullable<Json>
           inventory_qty?: number | null
           label_extraction?: Json | null
           label_photo_url?: string | null
@@ -54463,19 +55234,19 @@ export type Database = {
           pack_count_set_by?: string | null
           pack_count_source?: string | null
           price_research?: Json | null
-          pricing?: Json
+          pricing?: NonNullable<Json>
           product_name?: string
           published_product_id?: string | null
           recognition?: Json | null
           rejection_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
-          selected?: Json
+          selected?: NonNullable<Json>
           selected_candidate_urls?: string[]
           sku?: string | null
           source?: string
           sourced_specs?: Json | null
-          staged?: Json
+          staged?: NonNullable<Json>
           status?: string
           submitted_at?: string | null
           submitted_by?: string | null
@@ -54584,6 +55355,7 @@ export type Database = {
           supplier_id: string | null
           vamp_tracked: boolean
         }
+        ComputedFields: never
         Insert: {
           absorbed_by_dynasty_cents?: number
           chargeback_cents?: number
@@ -54653,6 +55425,7 @@ export type Database = {
           updated_by: string | null
           wholesaler_self_serve_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           ai_catalog_engine_enabled?: boolean | null
           auto_reorder_enabled?: boolean | null
@@ -54730,17 +55503,18 @@ export type Database = {
           created_at: string
           id: string
           image_url: string
-          metadata: Json
+          metadata: NonNullable<Json>
           product_id: string | null
           prompt: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_type: string
           brief_id?: string | null
           created_at?: string
           id?: string
           image_url: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           product_id?: string | null
           prompt?: string | null
         }
@@ -54750,7 +55524,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           product_id?: string | null
           prompt?: string | null
         }
@@ -54822,14 +55596,15 @@ export type Database = {
           hero_image_url: string | null
           id: string
           notes: string | null
-          photoshoot_concepts: Json
+          photoshoot_concepts: NonNullable<Json>
           product_id: string | null
           product_name: string
-          social_captions: Json
+          social_captions: NonNullable<Json>
           status: string
-          ugc_concepts: Json
+          ugc_concepts: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_name?: string | null
           created_at?: string
@@ -54838,12 +55613,12 @@ export type Database = {
           hero_image_url?: string | null
           id?: string
           notes?: string | null
-          photoshoot_concepts?: Json
+          photoshoot_concepts?: NonNullable<Json>
           product_id?: string | null
           product_name: string
-          social_captions?: Json
+          social_captions?: NonNullable<Json>
           status?: string
-          ugc_concepts?: Json
+          ugc_concepts?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -54854,12 +55629,12 @@ export type Database = {
           hero_image_url?: string | null
           id?: string
           notes?: string | null
-          photoshoot_concepts?: Json
+          photoshoot_concepts?: NonNullable<Json>
           product_id?: string | null
           product_name?: string
-          social_captions?: Json
+          social_captions?: NonNullable<Json>
           status?: string
-          ugc_concepts?: Json
+          ugc_concepts?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -54953,10 +55728,11 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
-          available_credit?: number | null
+          available_credit?: never
           created_at?: string
           credit_limit?: number
           current_balance?: number
@@ -54973,7 +55749,7 @@ export type Database = {
         Update: {
           approved_at?: string | null
           approved_by?: string | null
-          available_credit?: number | null
+          available_credit?: never
           created_at?: string
           credit_limit?: number
           current_balance?: number
@@ -55011,6 +55787,7 @@ export type Database = {
           paid_at: string | null
           transaction_type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after?: number | null
@@ -55062,6 +55839,7 @@ export type Database = {
           valid_from: string | null
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -55161,6 +55939,7 @@ export type Database = {
           total_stops: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           driver_name?: string | null
@@ -55203,6 +55982,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           created_at?: string
@@ -55286,6 +56066,7 @@ export type Database = {
           tracking_evidence: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -55344,6 +56125,7 @@ export type Database = {
           reason: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_lower: string
@@ -55361,16 +56143,17 @@ export type Database = {
       dd_error_log: {
         Row: {
           alerted: boolean
-          context: Json
+          context: NonNullable<Json>
           created_at: string
           id: string
           message: string
           severity: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           alerted?: boolean
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           id?: string
           message: string
@@ -55379,7 +56162,7 @@ export type Database = {
         }
         Update: {
           alerted?: boolean
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           id?: string
           message?: string
@@ -55401,6 +56184,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_terms_at?: string | null
           checkout_session_id?: string | null
@@ -55459,6 +56243,7 @@ export type Database = {
           updated_at: string
           uses_count: number | null
         }
+        ComputedFields: never
         Insert: {
           banner_text?: string | null
           category_filter?: string | null
@@ -55510,6 +56295,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number | null
           created_at?: string | null
@@ -55563,6 +56349,7 @@ export type Database = {
           tracking_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_claimed_cents?: number
           amount_recovered_cents?: number
@@ -55643,7 +56430,7 @@ export type Database = {
           stripe_refund_id: string | null
           tracking_delivered_at: string | null
           tracking_fetch_error: string | null
-          tracking_history: Json
+          tracking_history: NonNullable<Json>
           tracking_last_scan_at: string | null
           tracking_last_scan_location: string | null
           tracking_number: string | null
@@ -55654,6 +56441,7 @@ export type Database = {
           verdict: string
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address_mismatch?: boolean
           address_mismatch_detail?: Json | null
@@ -55687,7 +56475,7 @@ export type Database = {
           stripe_refund_id?: string | null
           tracking_delivered_at?: string | null
           tracking_fetch_error?: string | null
-          tracking_history?: Json
+          tracking_history?: NonNullable<Json>
           tracking_last_scan_at?: string | null
           tracking_last_scan_location?: string | null
           tracking_number?: string | null
@@ -55731,7 +56519,7 @@ export type Database = {
           stripe_refund_id?: string | null
           tracking_delivered_at?: string | null
           tracking_fetch_error?: string | null
-          tracking_history?: Json
+          tracking_history?: NonNullable<Json>
           tracking_last_scan_at?: string | null
           tracking_last_scan_location?: string | null
           tracking_number?: string | null
@@ -55752,6 +56540,7 @@ export type Database = {
           secret_hash: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -55784,6 +56573,7 @@ export type Database = {
           reference_type: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_role?: string | null
@@ -55891,6 +56681,7 @@ export type Database = {
           tier_updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -55933,6 +56724,7 @@ export type Database = {
           points: number
           transaction_type: string | null
         }
+        ComputedFields: never
         Insert: {
           balance_after?: number | null
           created_at?: string | null
@@ -55981,6 +56773,7 @@ export type Database = {
           supplier_cost_cents: number | null
           supplier_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -56075,6 +56868,7 @@ export type Database = {
           source_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -56160,6 +56954,7 @@ export type Database = {
           team_member: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           created_at?: string
@@ -56217,6 +57012,7 @@ export type Database = {
           wholesaler_id: string | null
           wholesaler_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           calculation_type?: string | null
@@ -56415,6 +57211,7 @@ export type Database = {
           total_revenue: number | null
           wholesaler_referral_earnings: number | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -56492,6 +57289,7 @@ export type Database = {
           total_paid_lifetime: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           created_at?: string | null
@@ -56550,6 +57348,7 @@ export type Database = {
           total_revenue_generated: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agreement_signed_at?: string | null
           ambassador_id?: string | null
@@ -56675,6 +57474,7 @@ export type Database = {
           status: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           carrier: string
           created_at?: string | null
@@ -56720,6 +57520,7 @@ export type Database = {
           structure: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           competitor_price?: number | null
@@ -56816,6 +57617,7 @@ export type Database = {
           trial_ends_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           billing_cycle_day?: number | null
           cancelled_at?: string | null
@@ -56864,6 +57666,7 @@ export type Database = {
           margin_pct: number
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -56944,6 +57747,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
@@ -56988,6 +57792,7 @@ export type Database = {
           user_id: string | null
           verified_purchase: boolean | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -57096,7 +57901,7 @@ export type Database = {
           expected_ship_date: string | null
           grabba_sync_id: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           marketplace_order_id: string | null
           notes: string | null
           payment_terms: string
@@ -57110,6 +57915,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           actual_ship_date?: string | null
@@ -57121,7 +57927,7 @@ export type Database = {
           expected_ship_date?: string | null
           grabba_sync_id?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           marketplace_order_id?: string | null
           notes?: string | null
           payment_terms?: string
@@ -57146,7 +57952,7 @@ export type Database = {
           expected_ship_date?: string | null
           grabba_sync_id?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           marketplace_order_id?: string | null
           notes?: string | null
           payment_terms?: string
@@ -57230,6 +58036,7 @@ export type Database = {
           status: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           approval_required?: boolean
@@ -57327,6 +58134,7 @@ export type Database = {
           return_id: string
           unit_price_cents: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -57395,6 +58203,7 @@ export type Database = {
           user_id: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           approved_at?: string | null
@@ -57498,6 +58307,7 @@ export type Database = {
           reason: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           created_at?: string
@@ -57535,6 +58345,7 @@ export type Database = {
           reason: string | null
           state_code: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -57683,6 +58494,7 @@ export type Database = {
           wholesaler_id: string | null
           width_in: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_delivery?: string | null
           adjustment_detected_at?: string | null
@@ -57791,6 +58603,7 @@ export type Database = {
           pickup_time_window: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           carrier: string
@@ -57827,6 +58640,7 @@ export type Database = {
           wholesaler_id: string
           window_days: number
         }
+        ComputedFields: never
         Insert: {
           computed_at?: string
           id?: string
@@ -57865,6 +58679,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -57896,43 +58711,44 @@ export type Database = {
       dd_spec_sourcing_log: {
         Row: {
           applied: boolean
-          candidates: Json
+          candidates: NonNullable<Json>
           chosen: Json | null
           created_at: string
           error: string | null
           id: string
           identifier_key: string | null
-          identifiers: Json
+          identifiers: NonNullable<Json>
           product_id: string | null
-          sources_tried: Json
+          sources_tried: NonNullable<Json>
           status: string
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
-          candidates?: Json
+          candidates?: NonNullable<Json>
           chosen?: Json | null
           created_at?: string
           error?: string | null
           id?: string
           identifier_key?: string | null
-          identifiers?: Json
+          identifiers?: NonNullable<Json>
           product_id?: string | null
-          sources_tried?: Json
+          sources_tried?: NonNullable<Json>
           status: string
           triggered_by?: string | null
         }
         Update: {
           applied?: boolean
-          candidates?: Json
+          candidates?: NonNullable<Json>
           chosen?: Json | null
           created_at?: string
           error?: string | null
           id?: string
           identifier_key?: string | null
-          identifiers?: Json
+          identifiers?: NonNullable<Json>
           product_id?: string | null
-          sources_tried?: Json
+          sources_tried?: NonNullable<Json>
           status?: string
           triggered_by?: string | null
         }
@@ -58012,6 +58828,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dd_margin_cents?: number
@@ -58128,6 +58945,7 @@ export type Database = {
           unit_cost: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_qty?: number | null
@@ -58236,6 +59054,7 @@ export type Database = {
           rewarded_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           first_order_id?: string | null
@@ -58293,6 +59112,7 @@ export type Database = {
           store_account_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -58380,7 +59200,7 @@ export type Database = {
           failure_reason: string | null
           frequency: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           last_order_date: string | null
           last_order_id: string | null
           name: string | null
@@ -58394,12 +59214,13 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           failure_reason?: string | null
           frequency: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           last_order_date?: string | null
           last_order_id?: string | null
           name?: string | null
@@ -58418,7 +59239,7 @@ export type Database = {
           failure_reason?: string | null
           frequency?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           last_order_date?: string | null
           last_order_id?: string | null
           name?: string | null
@@ -58458,6 +59279,7 @@ export type Database = {
           supplier_phone: string | null
           supplier_store_address: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -58515,6 +59337,7 @@ export type Database = {
           shipments_labeled: number
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_fulfillment_hours?: number | null
           calculated_at?: string | null
@@ -58623,6 +59446,7 @@ export type Database = {
           user_id: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           category?: string
@@ -58701,6 +59525,7 @@ export type Database = {
           sender_user_id: string | null
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           body: string
@@ -58741,6 +59566,7 @@ export type Database = {
           source: string
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           payload?: Json | null
@@ -58770,6 +59596,7 @@ export type Database = {
           status: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           applied_at?: string | null
@@ -58816,6 +59643,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           accepts_returns?: boolean
           created_at?: string
@@ -58852,6 +59680,7 @@ export type Database = {
           team_member: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           contacted_at?: string
           created_at?: string
@@ -58890,6 +59719,7 @@ export type Database = {
           store_master_id: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           store_master_id: string
@@ -59042,6 +59872,7 @@ export type Database = {
           wire_received: boolean | null
           wire_sent: boolean | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           assignment_fee: number
@@ -59107,6 +59938,7 @@ export type Database = {
           title: string
           views_count: number | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           created_at?: string | null
@@ -59190,6 +60022,7 @@ export type Database = {
           updated_at: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           campaign_id?: string | null
@@ -59380,6 +60213,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -59408,13 +60242,14 @@ export type Database = {
           subtotal: number | null
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           booking_id: string
           created_at?: string
           id?: string
           quantity?: number
-          subtotal?: number | null
+          subtotal?: never
           unit_price?: number
         }
         Update: {
@@ -59423,7 +60258,7 @@ export type Database = {
           created_at?: string
           id?: string
           quantity?: number
-          subtotal?: number | null
+          subtotal?: never
           unit_price?: number
         }
         Relationships: [
@@ -59462,6 +60297,7 @@ export type Database = {
           user_id: string | null
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customization_data?: Json | null
@@ -59530,6 +60366,7 @@ export type Database = {
           image_url: string
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -59565,6 +60402,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decorator_id: string
@@ -59617,6 +60455,7 @@ export type Database = {
           match_score: number | null
           provider_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -59657,6 +60496,7 @@ export type Database = {
           is_feature: boolean
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -59693,6 +60533,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           caption_text?: string | null
@@ -59730,6 +60571,7 @@ export type Database = {
           id: string
           theme: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           color?: string | null
@@ -59774,6 +60616,7 @@ export type Database = {
           specialties: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           city: string
@@ -59831,6 +60674,7 @@ export type Database = {
           user_location: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_max?: number | null
           budget_min?: number | null
@@ -59883,6 +60727,7 @@ export type Database = {
           provider_id: string
           style: string | null
         }
+        ComputedFields: never
         Insert: {
           after_image?: string | null
           before_image?: string | null
@@ -59923,6 +60768,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decorator_id: string
@@ -59984,6 +60830,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price_max?: number | null
           base_price_min?: number | null
@@ -60049,6 +60896,7 @@ export type Database = {
           similarity_score: number
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duplicate_id: string
@@ -60091,6 +60939,7 @@ export type Database = {
           pw_hash: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bulk_threshold?: number
           id?: number
@@ -60140,6 +60989,7 @@ export type Database = {
           updated_at: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           address?: string | null
@@ -60220,7 +61070,7 @@ export type Database = {
           deleted_at: string
           deleted_by: string
           entity_id: string
-          entity_snapshot: Json
+          entity_snapshot: NonNullable<Json>
           entity_table: string
           entity_type: string
           id: string
@@ -60229,12 +61079,13 @@ export type Database = {
           restored_by: string | null
           source_ui: string | null
         }
+        ComputedFields: never
         Insert: {
           delete_reason?: string | null
           deleted_at?: string
           deleted_by: string
           entity_id: string
-          entity_snapshot: Json
+          entity_snapshot: NonNullable<Json>
           entity_table: string
           entity_type: string
           id?: string
@@ -60248,7 +61099,7 @@ export type Database = {
           deleted_at?: string
           deleted_by?: string
           entity_id?: string
-          entity_snapshot?: Json
+          entity_snapshot?: NonNullable<Json>
           entity_table?: string
           entity_type?: string
           id?: string
@@ -60288,6 +61139,7 @@ export type Database = {
           total_quantity: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_driver_id?: string | null
           brand?: string | null
@@ -60428,6 +61280,7 @@ export type Database = {
           id: string
           metadata_json: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -60492,6 +61345,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -60617,6 +61471,7 @@ export type Database = {
           updated_at: string
           utilization_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           biker_count?: number
           city: string
@@ -60666,6 +61521,7 @@ export type Database = {
           user_id: string
           visit_date: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           contact_updates?: Json | null
@@ -60722,6 +61578,7 @@ export type Database = {
           resolved_by: string | null
           severity: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivery_id: string
@@ -60789,6 +61646,7 @@ export type Database = {
           status: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           action_label: string
           action_type: string
@@ -60838,18 +61696,19 @@ export type Database = {
           delivery_date: string
           driver_id: string | null
           id: string
-          manifest: Json
+          manifest: NonNullable<Json>
           notes: string | null
           status: string
           total_units: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           delivery_date: string
           driver_id?: string | null
           id?: string
-          manifest?: Json
+          manifest?: NonNullable<Json>
           notes?: string | null
           status?: string
           total_units?: number | null
@@ -60860,7 +61719,7 @@ export type Database = {
           delivery_date?: string
           driver_id?: string | null
           id?: string
-          manifest?: Json
+          manifest?: NonNullable<Json>
           notes?: string | null
           status?: string
           total_units?: number | null
@@ -60893,6 +61752,7 @@ export type Database = {
           updated_at: string
           worker_type: string
         }
+        ComputedFields: never
         Insert: {
           base_rate?: number
           bonus_rules_json?: Json | null
@@ -60931,7 +61791,7 @@ export type Database = {
           deliver_by: string | null
           delivered_at: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           pending_route_stop_id: string | null
           request_type: string
@@ -60944,6 +61804,7 @@ export type Database = {
           time_window: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           batch_id?: string | null
@@ -60951,7 +61812,7 @@ export type Database = {
           deliver_by?: string | null
           delivered_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           pending_route_stop_id?: string | null
           request_type?: string
@@ -60971,7 +61832,7 @@ export type Database = {
           deliver_by?: string | null
           delivered_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           pending_route_stop_id?: string | null
           request_type?: string
@@ -61123,6 +61984,7 @@ export type Database = {
           window_end: string | null
           window_start: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_due?: number | null
           completion_time?: string | null
@@ -61192,6 +62054,7 @@ export type Database = {
           store_order_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           biker_id?: string | null
@@ -61313,6 +62176,7 @@ export type Database = {
           target_id: string | null
           target_table: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email: string
@@ -61336,15 +62200,16 @@ export type Database = {
       developer_portal_config: {
         Row: {
           config_key: string
-          config_value: Json
+          config_value: NonNullable<Json>
           created_at: string
           id: string
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           config_key: string
-          config_value?: Json
+          config_value?: NonNullable<Json>
           created_at?: string
           id?: string
           updated_at?: string
@@ -61352,7 +62217,7 @@ export type Database = {
         }
         Update: {
           config_key?: string
-          config_value?: Json
+          config_value?: NonNullable<Json>
           created_at?: string
           id?: string
           updated_at?: string
@@ -61373,6 +62238,7 @@ export type Database = {
           testing_notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           funnel_source: string
@@ -61421,6 +62287,7 @@ export type Database = {
           user_id: string
           wrap_up_seconds: number
         }
+        ComputedFields: never
         Insert: {
           active_calls_count?: number | null
           ai_agent_id?: string | null
@@ -61503,6 +62370,7 @@ export type Database = {
           transcript_url: string | null
           whisper_played: boolean | null
         }
+        ComputedFields: never
         Insert: {
           agent_answered_at?: string | null
           agent_call_sid?: string | null
@@ -61602,11 +62470,12 @@ export type Database = {
           dedupe_key: string | null
           event_type: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           queue_item_id: string | null
           severity: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           call_session_id?: string | null
@@ -61616,7 +62485,7 @@ export type Database = {
           dedupe_key?: string | null
           event_type: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           queue_item_id?: string | null
           severity?: string
           source?: string
@@ -61630,7 +62499,7 @@ export type Database = {
           dedupe_key?: string | null
           event_type?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           queue_item_id?: string | null
           severity?: string
           source?: string
@@ -61679,6 +62548,7 @@ export type Database = {
           voicemail_count: number | null
           voicemail_message: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           agent_provider?: string | null
@@ -61785,6 +62655,7 @@ export type Database = {
           total_dials: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_answer_rate?: number | null
           business_id: string
@@ -61835,6 +62706,7 @@ export type Database = {
           updates_store_stage: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           category?: string
@@ -61907,6 +62779,7 @@ export type Database = {
           pipeline_stage: string | null
           priority_weight: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           business_id?: string
@@ -61955,6 +62828,7 @@ export type Database = {
           outcomes: Json | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           agents_claimed?: number | null
           business_id?: string
@@ -61998,6 +62872,7 @@ export type Database = {
           locked_until: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           locked_by?: string | null
@@ -62032,6 +62907,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           created_at?: string | null
@@ -62189,6 +63065,7 @@ export type Database = {
           paused_reason: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_pause_on_limit?: boolean | null
           business_id?: string | null
@@ -62239,6 +63116,7 @@ export type Database = {
           queue_priority_rows_changed: number | null
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           agent_routing_gini?: number | null
           agent_routing_top_rep_share?: number | null
@@ -62301,6 +63179,7 @@ export type Database = {
           status: Database["public"]["Enums"]["intelligence_step_status"]
           step_name: string
         }
+        ComputedFields: never
         Insert: {
           duration_ms?: number | null
           ended_at?: string | null
@@ -62377,6 +63256,7 @@ export type Database = {
           target_gap: number | null
           target_mode_action: string | null
         }
+        ComputedFields: never
         Insert: {
           adaptive_lock_cycles_remaining?: number | null
           adaptive_locked?: boolean | null
@@ -62459,6 +63339,7 @@ export type Database = {
           session_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -62538,6 +63419,7 @@ export type Database = {
           whisper_enabled: boolean | null
           whisper_template: string | null
         }
+        ComputedFields: never
         Insert: {
           after_hours_behavior?: string | null
           ai_prescreen_enabled?: boolean | null
@@ -62648,10 +63530,11 @@ export type Database = {
           event_type: string
           external_id: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string
           provider: string
         }
+        ComputedFields: never
         Insert: {
           bland_call_id?: string | null
           call_session_id?: string | null
@@ -62659,7 +63542,7 @@ export type Database = {
           event_type: string
           external_id: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string
           provider: string
         }
@@ -62670,7 +63553,7 @@ export type Database = {
           event_type?: string
           external_id?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string
           provider?: string
         }
@@ -62688,6 +63571,7 @@ export type Database = {
           updated_at: string | null
           vip_status: boolean | null
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
           channel?: string | null
@@ -62734,6 +63618,7 @@ export type Database = {
           used_count: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -62764,10 +63649,10 @@ export type Database = {
       }
       dispatch_action_executions: {
         Row: {
-          after_state: Json
+          after_state: NonNullable<Json>
           approved_at: string | null
           approved_by: string | null
-          before_state: Json
+          before_state: NonNullable<Json>
           error_message: string | null
           executed_at: string | null
           executed_by: string | null
@@ -62780,11 +63665,12 @@ export type Database = {
           rolled_back_by: string | null
           verification_result: Json | null
         }
+        ComputedFields: never
         Insert: {
-          after_state: Json
+          after_state: NonNullable<Json>
           approved_at?: string | null
           approved_by?: string | null
-          before_state: Json
+          before_state: NonNullable<Json>
           error_message?: string | null
           executed_at?: string | null
           executed_by?: string | null
@@ -62798,10 +63684,10 @@ export type Database = {
           verification_result?: Json | null
         }
         Update: {
-          after_state?: Json
+          after_state?: NonNullable<Json>
           approved_at?: string | null
           approved_by?: string | null
-          before_state?: Json
+          before_state?: NonNullable<Json>
           error_message?: string | null
           executed_at?: string | null
           executed_by?: string | null
@@ -62835,12 +63721,13 @@ export type Database = {
           predicted_impact: Json | null
           priority: Database["public"]["Enums"]["dispatch_priority"]
           proposal_type: Database["public"]["Enums"]["dispatch_proposal_type"]
-          proposed_payload: Json
+          proposed_payload: NonNullable<Json>
           reason: string
           route_id: string | null
           status: Database["public"]["Enums"]["dispatch_proposal_status"]
           territory: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence: number
           created_at?: string
@@ -62851,7 +63738,7 @@ export type Database = {
           predicted_impact?: Json | null
           priority?: Database["public"]["Enums"]["dispatch_priority"]
           proposal_type: Database["public"]["Enums"]["dispatch_proposal_type"]
-          proposed_payload: Json
+          proposed_payload: NonNullable<Json>
           reason: string
           route_id?: string | null
           status?: Database["public"]["Enums"]["dispatch_proposal_status"]
@@ -62867,7 +63754,7 @@ export type Database = {
           predicted_impact?: Json | null
           priority?: Database["public"]["Enums"]["dispatch_priority"]
           proposal_type?: Database["public"]["Enums"]["dispatch_proposal_type"]
-          proposed_payload?: Json
+          proposed_payload?: NonNullable<Json>
           reason?: string
           route_id?: string | null
           status?: Database["public"]["Enums"]["dispatch_proposal_status"]
@@ -62910,6 +63797,7 @@ export type Database = {
           route_id: string | null
           stop_id: string | null
         }
+        ComputedFields: never
         Insert: {
           after_state?: Json | null
           approved_at?: string | null
@@ -63020,6 +63908,7 @@ export type Database = {
           store_id: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           assigned_driver_id?: string | null
           business_id: string
@@ -63184,6 +64073,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           budget?: number
@@ -63243,6 +64133,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           company_name: string
@@ -63284,6 +64175,7 @@ export type Database = {
           talent_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -63337,6 +64229,7 @@ export type Database = {
           talent_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agreed_rate?: number
           campaign_id: string
@@ -63395,6 +64288,7 @@ export type Database = {
           resolved_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           created_at?: string
@@ -63432,6 +64326,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           config_key: string
           config_value: string
@@ -63463,6 +64358,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           audience_size?: number | null
           bio?: string | null
@@ -63510,6 +64406,7 @@ export type Database = {
           reason: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           added_at?: string | null
           added_by?: string | null
@@ -63517,7 +64414,7 @@ export type Database = {
           id?: string
           metadata?: Json | null
           phone_e164?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number: string
           reason?: string | null
           source?: string | null
@@ -63529,7 +64426,7 @@ export type Database = {
           id?: string
           metadata?: Json | null
           phone_e164?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number?: string
           reason?: string | null
           source?: string | null
@@ -63557,6 +64454,7 @@ export type Database = {
           table_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bytes?: number
           error?: string | null
@@ -63606,6 +64504,7 @@ export type Database = {
           tables_total: number | null
           trigger: string
         }
+        ComputedFields: never
         Insert: {
           drive_folder_id?: string | null
           drive_folder_url?: string | null
@@ -63647,6 +64546,7 @@ export type Database = {
           route_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string
           created_at?: string
@@ -63807,6 +64707,7 @@ export type Database = {
           recorded_by_user_id: string | null
           reference: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -63858,6 +64759,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -63918,6 +64820,7 @@ export type Database = {
           note_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -63963,6 +64866,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           calculated_breakdown?: Json | null
@@ -64006,6 +64910,7 @@ export type Database = {
           user_id: string
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           default_city?: string | null
@@ -64045,6 +64950,7 @@ export type Database = {
           last_updated: string
           total_xp: number
         }
+        ComputedFields: never
         Insert: {
           calculated_tier?: string
           created_at?: string
@@ -64082,6 +64988,7 @@ export type Database = {
           updated_at: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           is_available?: boolean | null
@@ -64126,6 +65033,7 @@ export type Database = {
           store_id: string | null
           task_type: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_owed?: number | null
           brand?: string | null
@@ -64213,6 +65121,7 @@ export type Database = {
           route_date: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           driver_id?: string | null
@@ -64250,6 +65159,7 @@ export type Database = {
           total_stops_completed: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ended_at?: string | null
           id?: string
@@ -64302,6 +65212,7 @@ export type Database = {
           source: string
           xp_amount: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           driver_id: string
@@ -64351,6 +65262,7 @@ export type Database = {
           user_id: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           city?: string | null
@@ -64431,6 +65343,7 @@ export type Database = {
           lng: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           driver_id: string
           id?: string
@@ -64478,6 +65391,7 @@ export type Database = {
           supplier_product_id: string | null
           tracking_number: string | null
         }
+        ComputedFields: never
         Insert: {
           autods_order_id?: string | null
           carrier?: string | null
@@ -64536,6 +65450,7 @@ export type Database = {
           total_profit: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           best_selling_product?: string | null
           date: string
@@ -64571,6 +65486,7 @@ export type Database = {
           revenue_split: Json | null
           setter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_id?: string | null
           closer_id?: string | null
@@ -64633,6 +65549,7 @@ export type Database = {
           score: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           completed_at?: string | null
@@ -64681,6 +65598,7 @@ export type Database = {
           scheduled_time: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string | null
@@ -64730,6 +65648,7 @@ export type Database = {
           outcome: string
           recording_url: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           ai_suggestions_used?: number | null
@@ -64776,6 +65695,7 @@ export type Database = {
           certified_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           category: string
@@ -64815,6 +65735,7 @@ export type Database = {
           setter_payout: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_id?: string | null
           affiliate_payout?: number | null
@@ -64890,6 +65811,7 @@ export type Database = {
           status: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           affiliate_id?: string | null
           brand_id?: string | null
@@ -64970,6 +65892,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_id?: string | null
           assigned_closer_id?: string | null
@@ -65035,6 +65958,7 @@ export type Database = {
           title: string
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           created_at?: string | null
@@ -65081,6 +66005,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           close_rate?: number | null
@@ -65129,6 +66054,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string | null
@@ -65166,6 +66092,7 @@ export type Database = {
           store_id: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amount?: number | null
@@ -65207,11 +66134,12 @@ export type Database = {
           valid_from: string | null
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price: number
           created_at?: string
           demand_level?: string
-          effective_price?: number | null
+          effective_price?: never
           id?: string
           provider_id?: string | null
           service_id?: string | null
@@ -65225,7 +66153,7 @@ export type Database = {
           base_price?: number
           created_at?: string
           demand_level?: string
-          effective_price?: number | null
+          effective_price?: never
           id?: string
           provider_id?: string | null
           service_id?: string | null
@@ -65266,6 +66194,7 @@ export type Database = {
           requires_human_approval: boolean | null
           run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_data?: Json | null
           action_target?: string | null
@@ -65318,6 +66247,7 @@ export type Database = {
           related_store: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           action_required?: boolean | null
           action_taken?: boolean | null
@@ -65366,6 +66296,7 @@ export type Database = {
           summary: string | null
           triggers_fired: number | null
         }
+        ComputedFields: never
         Insert: {
           actions_taken?: number | null
           agent_id?: string | null
@@ -65424,6 +66355,7 @@ export type Database = {
           total_actions_taken: number | null
           total_runs: number | null
         }
+        ComputedFields: never
         Insert: {
           agent_name: string
           agent_type: string
@@ -65496,6 +66428,7 @@ export type Database = {
           transcript: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           agent_name?: string | null
@@ -65602,6 +66535,7 @@ export type Database = {
           transcript: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           agent_name?: string | null
@@ -65685,6 +66619,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_name: string
           budget?: number | null
@@ -65731,6 +66666,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           budget?: number | null
@@ -65781,6 +66717,7 @@ export type Database = {
           recipient_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -65816,6 +66753,7 @@ export type Database = {
           subscription_tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_name?: string | null
@@ -65878,6 +66816,7 @@ export type Database = {
           what_went_well: string[] | null
           worst_moment: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_cost_cents?: number | null
           analysis_version?: string | null
@@ -65969,6 +66908,7 @@ export type Database = {
           total_cost_cents: number | null
           total_leads: number | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           business_unit: string
@@ -66029,6 +66969,7 @@ export type Database = {
           updated_at: string
           variables: Json | null
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string | null
           business_type?: string | null
@@ -66100,6 +67041,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           average_call_score?: number | null
           business_units?: string[] | null
@@ -66158,6 +67100,7 @@ export type Database = {
           state: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           assignment_notes?: string | null
@@ -66207,6 +67150,7 @@ export type Database = {
           text: string
           timestamp: number
         }
+        ComputedFields: never
         Insert: {
           call_id: string
           created_at?: string
@@ -66241,6 +67185,7 @@ export type Database = {
           session_id: string | null
           session_label: string | null
         }
+        ComputedFields: never
         Insert: {
           after_data?: Json | null
           before_data?: Json | null
@@ -66280,15 +67225,16 @@ export type Database = {
           label: string
           notes: string | null
           owner_id: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           label: string
           notes?: string | null
           owner_id: string
-          payload: Json
+          payload: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -66296,7 +67242,7 @@ export type Database = {
           label?: string
           notes?: string | null
           owner_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -66315,6 +67261,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaigns_completed?: number | null
           created_at?: string
@@ -66355,6 +67302,7 @@ export type Database = {
           reviewer_user_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decision?: string
@@ -66394,6 +67342,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -66445,6 +67394,7 @@ export type Database = {
           source_description: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           affiliate_id: string
           amount?: number
@@ -66504,6 +67454,7 @@ export type Database = {
           program_id: string
           unique_code: string
         }
+        ComputedFields: never
         Insert: {
           affiliate_id: string
           clicks?: number | null
@@ -66551,6 +67502,7 @@ export type Database = {
           notification_type: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           affiliate_id: string
           created_at?: string
@@ -66590,6 +67542,7 @@ export type Database = {
           status: string
           total_amount: number
         }
+        ComputedFields: never
         Insert: {
           affiliate_id: string
           created_at?: string
@@ -66636,6 +67589,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           commission_type?: string
@@ -66694,6 +67648,7 @@ export type Database = {
           updated_at: string | null
           won_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_price_cents?: number | null
           assigned_at?: string | null
@@ -66830,6 +67785,7 @@ export type Database = {
           voicemails_count: number | null
           wholesale_orders_count: number | null
         }
+        ComputedFields: never
         Insert: {
           bag_sale_ledger_count?: number | null
           cached_at?: string
@@ -66976,6 +67932,7 @@ export type Database = {
           refreshed_by: string | null
           rows_cached: number | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           last_refresh_duration_seconds?: number | null
@@ -67002,6 +67959,7 @@ export type Database = {
           set_at: string
           set_by: string | null
         }
+        ComputedFields: never
         Insert: {
           duplicate_group_id: number
           id?: string
@@ -67031,6 +67989,7 @@ export type Database = {
           set_at: string
           set_by: string | null
         }
+        ComputedFields: never
         Insert: {
           duplicate_group_id: number
           id?: string
@@ -67064,6 +68023,7 @@ export type Database = {
           times_overcome: number | null
           unsuccessful_responses: string[] | null
         }
+        ComputedFields: never
         Insert: {
           business_unit: string
           first_seen_at?: string | null
@@ -67103,6 +68063,7 @@ export type Database = {
           method: string | null
           response_status: number | null
         }
+        ComputedFields: never
         Insert: {
           caller_ip?: string | null
           created_at?: string | null
@@ -67132,6 +68093,7 @@ export type Database = {
           plan: string
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string
@@ -67189,6 +68151,7 @@ export type Database = {
           voice_model: string | null
           voice_name: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_description?: string | null
           agent_name: string
@@ -67263,6 +68226,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discount_code?: string | null
@@ -67295,7 +68259,7 @@ export type Database = {
           idempotency_key: string
           last_error: string | null
           order_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           recipient_email: string
           scheduled_for: string
           sent_at: string | null
@@ -67304,6 +68268,7 @@ export type Database = {
           template: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -67311,7 +68276,7 @@ export type Database = {
           idempotency_key: string
           last_error?: string | null
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           recipient_email: string
           scheduled_for?: string
           sent_at?: string | null
@@ -67327,7 +68292,7 @@ export type Database = {
           idempotency_key?: string
           last_error?: string | null
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           recipient_email?: string
           scheduled_for?: string
           sent_at?: string | null
@@ -67354,6 +68319,7 @@ export type Database = {
           total_messages: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_notes?: string | null
           avg_response_time_hours?: number | null
@@ -67506,6 +68472,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           note?: string | null
           run_id?: string
@@ -67531,6 +68498,7 @@ export type Database = {
           new_value: Json | null
           old_value: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           edited_by?: string | null
@@ -67566,9 +68534,10 @@ export type Database = {
           name: string
           notification_method: string
           priority: number
-          trigger_config: Json
+          trigger_config: NonNullable<Json>
           trigger_type: string
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           channel_type?: string | null
@@ -67581,7 +68550,7 @@ export type Database = {
           name: string
           notification_method?: string
           priority?: number
-          trigger_config?: Json
+          trigger_config?: NonNullable<Json>
           trigger_type: string
         }
         Update: {
@@ -67596,7 +68565,7 @@ export type Database = {
           name?: string
           notification_method?: string
           priority?: number
-          trigger_config?: Json
+          trigger_config?: NonNullable<Json>
           trigger_type?: string
         }
         Relationships: [
@@ -67620,6 +68589,7 @@ export type Database = {
           trigger_keywords: string[] | null
           trigger_type: string
         }
+        ComputedFields: never
         Insert: {
           auto_escalate?: boolean | null
           business_id?: string | null
@@ -67670,6 +68640,7 @@ export type Database = {
           status: string
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           created_at?: string
@@ -67734,6 +68705,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -67763,6 +68735,7 @@ export type Database = {
           price: number | null
           quantity: number | null
         }
+        ComputedFields: never
         Insert: {
           cart_id: string
           created_at?: string | null
@@ -67816,7 +68789,7 @@ export type Database = {
           is_featured: boolean | null
           latitude: number | null
           longitude: number | null
-          mirror_extra: Json
+          mirror_extra: NonNullable<Json>
           name: string
           owner_user_id: string | null
           parking_info: string | null
@@ -67839,6 +68812,7 @@ export type Database = {
           website_url: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amenities?: string[] | null
@@ -67861,7 +68835,7 @@ export type Database = {
           is_featured?: boolean | null
           latitude?: number | null
           longitude?: number | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           name: string
           owner_user_id?: string | null
           parking_info?: string | null
@@ -67906,7 +68880,7 @@ export type Database = {
           is_featured?: boolean | null
           latitude?: number | null
           longitude?: number | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           name?: string
           owner_user_id?: string | null
           parking_info?: string | null
@@ -67947,6 +68921,7 @@ export type Database = {
           supplier_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           city?: string | null
@@ -67996,6 +68971,7 @@ export type Database = {
           is_available: boolean
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -68029,6 +69005,7 @@ export type Database = {
           feature: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_space_id: string
@@ -68059,6 +69036,7 @@ export type Database = {
           image_url: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_space_id: string
@@ -68099,6 +69077,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           commission_rate?: number | null
@@ -68147,6 +69126,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           capacity?: number | null
@@ -68202,6 +69182,7 @@ export type Database = {
           supplier_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_status?: string | null
           city?: string | null
@@ -68254,6 +69235,7 @@ export type Database = {
           type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           company_name: string
@@ -68299,6 +69281,7 @@ export type Database = {
           upload_date: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           action_plan?: Json | null
           ai_recommendations?: string | null
@@ -68346,6 +69329,7 @@ export type Database = {
           last_check_result: boolean | null
           violation_count: number | null
         }
+        ComputedFields: never
         Insert: {
           assertion_name: string
           assertion_query: string
@@ -68380,12 +69364,13 @@ export type Database = {
           campaign_id: string | null
           campaign_run_id: string | null
           checked_at: string
-          checks_performed: Json
+          checks_performed: NonNullable<Json>
           failed_checks: string[] | null
           gate_check_passed: boolean
           id: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           block_reason?: string | null
           business_id?: string | null
@@ -68393,7 +69378,7 @@ export type Database = {
           campaign_id?: string | null
           campaign_run_id?: string | null
           checked_at?: string
-          checks_performed?: Json
+          checks_performed?: NonNullable<Json>
           failed_checks?: string[] | null
           gate_check_passed: boolean
           id?: string
@@ -68406,7 +69391,7 @@ export type Database = {
           campaign_id?: string | null
           campaign_run_id?: string | null
           checked_at?: string
-          checks_performed?: Json
+          checks_performed?: NonNullable<Json>
           failed_checks?: string[] | null
           gate_check_passed?: boolean
           id?: string
@@ -68470,6 +69455,7 @@ export type Database = {
           updated_at: string
           violations_today: number | null
         }
+        ComputedFields: never
         Insert: {
           active_campaign_ids?: string[] | null
           active_policy_ids?: string[] | null
@@ -68553,6 +69539,7 @@ export type Database = {
           target_metrics: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           constraints?: Json | null
@@ -68624,6 +69611,7 @@ export type Database = {
           what_failed: string[] | null
           what_worked: string[] | null
         }
+        ComputedFields: never
         Insert: {
           artifact_summary?: string | null
           artifact_title: string
@@ -68717,6 +69705,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           allowed_actions?: string[]
           approval_required_for?: string[]
@@ -68797,6 +69786,7 @@ export type Database = {
           sentinel_can_restrict: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_powers?: string[] | null
           business_id: string
@@ -68844,6 +69834,7 @@ export type Database = {
           report_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivered_at?: string | null
@@ -68876,7 +69867,7 @@ export type Database = {
       }
       executive_reports: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           delivered_channels: Json | null
           generated_at: string
           id: string
@@ -68884,8 +69875,9 @@ export type Database = {
           period: string
           report_date: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           delivered_channels?: Json | null
           generated_at?: string
           id?: string
@@ -68894,7 +69886,7 @@ export type Database = {
           report_date: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           delivered_channels?: Json | null
           generated_at?: string
           id?: string
@@ -68927,6 +69919,7 @@ export type Database = {
           simulation_type: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -69002,6 +69995,7 @@ export type Database = {
           start_time: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assignment_status?: string | null
           chauffeur_name?: string | null
@@ -69056,6 +70050,7 @@ export type Database = {
           updated_at: string
           use_case_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -69089,6 +70084,7 @@ export type Database = {
           pickup_fee: number | null
           quote_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivery_address?: string | null
@@ -69133,6 +70129,7 @@ export type Database = {
           quote_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivery_address?: string | null
@@ -69213,6 +70210,7 @@ export type Database = {
           vehicle_type: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           airport_delivery_available?: boolean | null
           availability_mode?: string | null
@@ -69306,6 +70304,7 @@ export type Database = {
           updated_at: string
           weekend_markup: number | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -69342,6 +70341,7 @@ export type Database = {
           total_requests: number | null
           upsell_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_booking_value?: number | null
           avg_partner_response_minutes?: number | null
@@ -69387,6 +70387,7 @@ export type Database = {
           response_notes: string | null
           same_day_supported: boolean | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -69460,6 +70461,7 @@ export type Database = {
           sent_by_user_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exotic_car_request_id?: string | null
@@ -69535,6 +70537,7 @@ export type Database = {
           supports_self_drive: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_response_minutes?: number | null
           city?: string | null
@@ -69587,6 +70590,7 @@ export type Database = {
           quote_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           exotic_car_request_id: string
@@ -69642,6 +70646,7 @@ export type Database = {
           total_price: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -69709,6 +70714,7 @@ export type Database = {
           upsell_amount: number | null
           viewed_by_customer_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_by_customer_at?: string | null
           add_on_amount?: number | null
@@ -69812,6 +70818,7 @@ export type Database = {
           metadata: Json | null
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_label: string
           activity_type: string
@@ -69852,6 +70859,7 @@ export type Database = {
           note_text: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author_user_id?: string | null
           created_at?: string | null
@@ -69893,6 +70901,7 @@ export type Database = {
           task_title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_user_id?: string | null
           created_at?: string | null
@@ -69996,6 +71005,7 @@ export type Database = {
           urgency_level: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acceptable_alternatives?: string[] | null
           assigned_staff_user_id?: string | null
@@ -70153,6 +71163,7 @@ export type Database = {
           state: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           affordability_score?: number | null
           ai_analysis?: Json | null
@@ -70206,6 +71217,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           driver_capacity_needed?: number | null
@@ -70246,6 +71258,7 @@ export type Database = {
           sort_order: number | null
           tax_deductible: boolean
         }
+        ComputedFields: never
         Insert: {
           applies_to_industries?: string[] | null
           category_group: string
@@ -70273,6 +71286,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -70293,6 +71307,7 @@ export type Database = {
           experience_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           experience_id: string
@@ -70333,6 +71348,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -70389,6 +71405,7 @@ export type Database = {
           severity: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           booking_id?: string | null
@@ -70455,6 +71472,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           addon_total?: number | null
           base_price?: number | null
@@ -70519,6 +71537,7 @@ export type Database = {
           upsells_accepted: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -70560,6 +71579,7 @@ export type Database = {
           rule_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           city?: string | null
@@ -70604,6 +71624,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           city: string
@@ -70654,6 +71675,7 @@ export type Database = {
           trigger_service: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_order_value?: number
           conversion_rate?: number
@@ -70690,6 +71712,7 @@ export type Database = {
           id: string
           payload: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -70728,13 +71751,14 @@ export type Database = {
           updated_at: string
           viator_product_code: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_type?: string
           category?: string | null
           city?: string | null
           created_at?: string
           description?: string | null
-          display_price?: number | null
+          display_price?: never
           duration?: string | null
           external_url?: string | null
           id?: string
@@ -70755,7 +71779,7 @@ export type Database = {
           city?: string | null
           created_at?: string
           description?: string | null
-          display_price?: number | null
+          display_price?: never
           duration?: string | null
           external_url?: string | null
           id?: string
@@ -70788,6 +71812,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -70834,6 +71859,7 @@ export type Database = {
           status: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_ambassador_id?: string | null
           assigned_at?: string | null
@@ -70913,6 +71939,7 @@ export type Database = {
           reconciled_by: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           collected_at?: string
@@ -70955,8 +71982,9 @@ export type Database = {
           rep_id: string
           rep_role: string | null
           updated_at: string
-          wrong_addresses: Json
+          wrong_addresses: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           completed_count?: number
           created_at?: string
@@ -70968,7 +71996,7 @@ export type Database = {
           rep_id: string
           rep_role?: string | null
           updated_at?: string
-          wrong_addresses?: Json
+          wrong_addresses?: NonNullable<Json>
         }
         Update: {
           completed_count?: number
@@ -70981,7 +72009,7 @@ export type Database = {
           rep_id?: string
           rep_role?: string | null
           updated_at?: string
-          wrong_addresses?: Json
+          wrong_addresses?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -71001,6 +72029,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -71043,10 +72072,11 @@ export type Database = {
           is_active: boolean | null
           require_approval: boolean | null
           risk_score_modifier: number | null
-          rule_condition: Json
+          rule_condition: NonNullable<Json>
           rule_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_type: Database["public"]["Enums"]["field_action_type"]
           auto_approve?: boolean | null
@@ -71056,7 +72086,7 @@ export type Database = {
           is_active?: boolean | null
           require_approval?: boolean | null
           risk_score_modifier?: number | null
-          rule_condition: Json
+          rule_condition: NonNullable<Json>
           rule_name: string
           updated_at?: string
         }
@@ -71069,7 +72099,7 @@ export type Database = {
           is_active?: boolean | null
           require_approval?: boolean | null
           risk_score_modifier?: number | null
-          rule_condition?: Json
+          rule_condition?: NonNullable<Json>
           rule_name?: string
           updated_at?: string
         }
@@ -71088,7 +72118,7 @@ export type Database = {
           id: string
           is_applied: boolean | null
           is_rolled_back: boolean | null
-          payload_after: Json
+          payload_after: NonNullable<Json>
           payload_before: Json | null
           rejection_reason: string | null
           reviewed_at: string | null
@@ -71103,6 +72133,7 @@ export type Database = {
           submitted_by_user_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_type: Database["public"]["Enums"]["field_action_type"]
           admin_notes?: string | null
@@ -71115,7 +72146,7 @@ export type Database = {
           id?: string
           is_applied?: boolean | null
           is_rolled_back?: boolean | null
-          payload_after: Json
+          payload_after: NonNullable<Json>
           payload_before?: Json | null
           rejection_reason?: string | null
           reviewed_at?: string | null
@@ -71142,7 +72173,7 @@ export type Database = {
           id?: string
           is_applied?: boolean | null
           is_rolled_back?: boolean | null
-          payload_after?: Json
+          payload_after?: NonNullable<Json>
           payload_before?: Json | null
           rejection_reason?: string | null
           reviewed_at?: string | null
@@ -71312,6 +72343,7 @@ export type Database = {
           stat_type: string | null
           team: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_winner: string
           ai_confidence_score?: number | null
@@ -71423,6 +72455,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: Json | null
@@ -71471,6 +72504,7 @@ export type Database = {
           start_date: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assumptions?: Json | null
           confidence_score?: number | null
@@ -71521,6 +72555,7 @@ export type Database = {
           user_id: string | null
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dropoff_location?: string | null
@@ -71598,6 +72633,7 @@ export type Database = {
           vip_transport: boolean
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           available_for_chauffeur?: boolean
           available_for_decor?: boolean
@@ -71678,6 +72714,7 @@ export type Database = {
           summary: string | null
           tokens_used: number | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           completed_at?: string | null
@@ -71732,6 +72769,7 @@ export type Database = {
           tokens_used_today: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_name: string
           budget_reset_at?: string
@@ -71781,6 +72819,7 @@ export type Database = {
           section: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           audit_pass?: string | null
           floor: string
@@ -71818,6 +72857,7 @@ export type Database = {
           processed_at: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_taken: string
           details?: Json | null
@@ -71968,6 +73008,7 @@ export type Database = {
           source: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string | null
           business_id?: string | null
@@ -72130,6 +73171,7 @@ export type Database = {
           total_targets: number
           voice_engine: string
         }
+        ComputedFields: never
         Insert: {
           batch_size?: number
           business_id?: string | null
@@ -72189,6 +73231,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number
           created_at?: string
@@ -72237,6 +73280,7 @@ export type Database = {
           sequence_id: string | null
           step_number: number
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -72298,6 +73342,7 @@ export type Database = {
           updated_at: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           business_id?: string | null
@@ -72468,15 +73513,16 @@ export type Database = {
           id: string
           is_active: boolean
           name: string
-          steps: Json
+          steps: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
           is_active?: boolean
           name: string
-          steps?: Json
+          steps?: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -72484,7 +73530,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name?: string
-          steps?: Json
+          steps?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -72499,6 +73545,7 @@ export type Database = {
           related_entity_id: string | null
           related_entity_type: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           completed?: boolean | null
@@ -72542,6 +73589,7 @@ export type Database = {
           suggested_date: string | null
           suggested_message: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expires_at?: string | null
@@ -72616,6 +73664,7 @@ export type Database = {
           severity: string
           trigger_kill_switch: boolean | null
         }
+        ComputedFields: never
         Insert: {
           auto_terminate?: boolean | null
           behavior_code: string
@@ -72654,6 +73703,7 @@ export type Database = {
           predicted_revenue_total: number
           predicted_revenue_wholesale: number
         }
+        ComputedFields: never
         Insert: {
           actual_revenue_total?: number | null
           assumptions?: Json | null
@@ -72703,6 +73753,7 @@ export type Database = {
           transcript_fragment: string | null
           trust_score: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_speaker?: string | null
           call_state: string
@@ -72777,6 +73828,7 @@ export type Database = {
           replayed_by: string | null
           row_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -72838,6 +73890,7 @@ export type Database = {
           timestamp: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           driver_id?: string | null
@@ -72920,6 +73973,7 @@ export type Database = {
           id: string
           provider: string
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           created_at?: string
@@ -73000,6 +74054,7 @@ export type Database = {
           women_owned: boolean | null
           years_in_business: number | null
         }
+        ComputedFields: never
         Insert: {
           annual_revenue?: number | null
           average_bank_balance?: number | null
@@ -73123,11 +74178,12 @@ export type Database = {
           event_id: string | null
           id: string
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           new_status: string
           previous_status: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           automation_job_id?: string | null
@@ -73138,7 +74194,7 @@ export type Database = {
           event_id?: string | null
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_status: string
           previous_status?: string | null
           source?: string
@@ -73153,7 +74209,7 @@ export type Database = {
           event_id?: string | null
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_status?: string
           previous_status?: string | null
           source?: string
@@ -73200,6 +74256,7 @@ export type Database = {
           term_months: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           application_date?: string
           approved_amount?: number | null
@@ -73299,6 +74356,7 @@ export type Database = {
           submitted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_profile_id?: string | null
           client_id?: string | null
@@ -73357,6 +74415,7 @@ export type Database = {
           target_transaction_count: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_avg_daily_balance?: number | null
           actual_monthly_deposits?: number | null
@@ -73421,6 +74480,7 @@ export type Database = {
           updated_at: string
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           auto_pay_enabled?: boolean | null
@@ -73497,6 +74557,7 @@ export type Database = {
           updated_at: string
           zero_apr_months: number | null
         }
+        ComputedFields: never
         Insert: {
           annual_fee?: number | null
           approval_tier?: number | null
@@ -73566,6 +74627,7 @@ export type Database = {
           storage_url: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           bureau?: string | null
           client_id: string
@@ -73611,6 +74673,7 @@ export type Database = {
           notes: string | null
           paid_by: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -73655,6 +74718,7 @@ export type Database = {
           notes: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           approved_amount?: number | null
@@ -73764,6 +74828,7 @@ export type Database = {
           women_owned: boolean | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_analysis_date?: string | null
@@ -73966,6 +75031,7 @@ export type Database = {
           updated_at: string
           utilization_pct: number | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           balance?: number | null
@@ -74033,23 +75099,24 @@ export type Database = {
           ai_commentary: string | null
           briefing_date: string
           briefing_type: string
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           generated_by: string | null
           id: string
-          metrics: Json
+          metrics: NonNullable<Json>
           summary: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_commentary?: string | null
           briefing_date?: string
           briefing_type?: string
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           generated_by?: string | null
           id?: string
-          metrics?: Json
+          metrics?: NonNullable<Json>
           summary?: string | null
           updated_at?: string
         }
@@ -74057,11 +75124,11 @@ export type Database = {
           ai_commentary?: string | null
           briefing_date?: string
           briefing_type?: string
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           generated_by?: string | null
           id?: string
-          metrics?: Json
+          metrics?: NonNullable<Json>
           summary?: string | null
           updated_at?: string
         }
@@ -74096,6 +75163,7 @@ export type Database = {
           tradeline_density: number | null
           utilization_ratio: number | null
         }
+        ComputedFields: never
         Insert: {
           banking_history?: number | null
           business_credit_age?: number | null
@@ -74171,6 +75239,7 @@ export type Database = {
           updated_at: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           component: string
           description?: string | null
@@ -74210,6 +75279,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bureau: string
           client_id: string
@@ -74282,6 +75352,7 @@ export type Database = {
           step_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           completed_at?: string | null
@@ -74361,6 +75432,7 @@ export type Database = {
           submission_method: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepts_bank_statements?: boolean | null
           application_url?: string | null
@@ -74453,9 +75525,9 @@ export type Database = {
       }
       funding_lender_import_batches: {
         Row: {
-          column_mapping: Json
+          column_mapping: NonNullable<Json>
           created_at: string
-          errors: Json
+          errors: NonNullable<Json>
           file_name: string
           id: string
           imported_by: string | null
@@ -74468,10 +75540,11 @@ export type Database = {
           target_table: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          column_mapping?: Json
+          column_mapping?: NonNullable<Json>
           created_at?: string
-          errors?: Json
+          errors?: NonNullable<Json>
           file_name: string
           id?: string
           imported_by?: string | null
@@ -74485,9 +75558,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          column_mapping?: Json
+          column_mapping?: NonNullable<Json>
           created_at?: string
-          errors?: Json
+          errors?: NonNullable<Json>
           file_name?: string
           id?: string
           imported_by?: string | null
@@ -74530,6 +75603,7 @@ export type Database = {
           stack_priority: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           application_url?: string | null
           created_at?: string
@@ -74613,6 +75687,7 @@ export type Database = {
           relationship_strength: number | null
           relationship_types: Json | null
         }
+        ComputedFields: never
         Insert: {
           balance_range?: string | null
           client_id: string
@@ -74659,10 +75734,11 @@ export type Database = {
           payload_hash: string
           processed_at: string | null
           provider: string
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           received_at: string
           signature_valid: boolean
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           client_id?: string | null
@@ -74676,7 +75752,7 @@ export type Database = {
           payload_hash: string
           processed_at?: string | null
           provider: string
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           received_at?: string
           signature_valid?: boolean
         }
@@ -74693,7 +75769,7 @@ export type Database = {
           payload_hash?: string
           processed_at?: string | null
           provider?: string
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           received_at?: string
           signature_valid?: boolean
         }
@@ -74714,6 +75790,7 @@ export type Database = {
           setting_value: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           setting_key: string
@@ -74744,6 +75821,7 @@ export type Database = {
           updated_at: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           address?: string | null
@@ -74803,6 +75881,7 @@ export type Database = {
           sent_date: string | null
           tracking_number: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           cost?: number | null
@@ -74874,6 +75953,7 @@ export type Database = {
           reminders_due_today: number | null
           total_active_clients: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           alerts?: Json | null
@@ -74923,6 +76003,7 @@ export type Database = {
           last4: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available_balance?: number
           billing_threshold?: number | null
@@ -74961,6 +76042,7 @@ export type Database = {
           item_id: string
           last_synced_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           account_id?: string | null
@@ -75004,6 +76086,7 @@ export type Database = {
           merchant_name: string | null
           transaction_date: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -75051,6 +76134,7 @@ export type Database = {
           status: string
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           claimed_at?: string | null
@@ -75105,6 +76189,7 @@ export type Database = {
           step_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           funding_lane?: string | null
@@ -75171,6 +76256,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           client_id: string
@@ -75241,12 +76327,13 @@ export type Database = {
           description: string | null
           due_date: string | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           priority: string
           status: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           client_id?: string | null
@@ -75256,7 +76343,7 @@ export type Database = {
           description?: string | null
           due_date?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           priority?: string
           status?: string
           title: string
@@ -75271,7 +76358,7 @@ export type Database = {
           description?: string | null
           due_date?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           priority?: string
           status?: string
           title?: string
@@ -75308,6 +76395,7 @@ export type Database = {
           utilization_pct: number | null
           vendor_name: string
         }
+        ComputedFields: never
         Insert: {
           account_opened_date?: string | null
           account_type?: string | null
@@ -75379,6 +76467,7 @@ export type Database = {
           statement_close_date: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_age_months?: number | null
           available_au_slots?: number | null
@@ -75439,6 +76528,7 @@ export type Database = {
           updated_at: string
           vault_card_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_reporting_date?: string | null
           au_added_date?: string | null
@@ -75507,6 +76597,7 @@ export type Database = {
           status: string | null
           total_stops: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_end_at?: string | null
           actual_start_at?: string | null
@@ -75559,6 +76650,7 @@ export type Database = {
           tubes_level: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bags_level?: string | null
           business_id?: string | null
@@ -75721,6 +76813,7 @@ export type Database = {
           urgency: string | null
           visit_duration_minutes: number | null
         }
+        ComputedFields: never
         Insert: {
           conditions?: Json | null
           created_at?: string | null
@@ -75782,6 +76875,7 @@ export type Database = {
           urgency: string | null
           visit_duration_minutes: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_recommendation?: string | null
@@ -75869,6 +76963,7 @@ export type Database = {
           thumbnail_url: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_type: string
           brand?: string | null
@@ -76037,6 +77132,7 @@ export type Database = {
           updated_at: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           borough?: string | null
           city?: string | null
@@ -76095,6 +77191,7 @@ export type Database = {
           id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           booking_id: string
@@ -76130,6 +77227,7 @@ export type Database = {
           song_choice: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -76163,6 +77261,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           booking_id: string
@@ -76197,6 +77296,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           channel?: string | null
@@ -76239,6 +77339,7 @@ export type Database = {
           lead_id: string
           occurred_at: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           content?: string | null
@@ -76279,7 +77380,7 @@ export type Database = {
           last_name: string | null
           lead_score: number
           lead_source: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           notes: string | null
           phone: string | null
           portfolio_url: string | null
@@ -76290,6 +77391,7 @@ export type Database = {
           updated_at: string
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           city?: string | null
@@ -76301,7 +77403,7 @@ export type Database = {
           last_name?: string | null
           lead_score?: number
           lead_source?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           notes?: string | null
           phone?: string | null
           portfolio_url?: string | null
@@ -76323,7 +77425,7 @@ export type Database = {
           last_name?: string | null
           lead_score?: number
           lead_source?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           notes?: string | null
           phone?: string | null
           portfolio_url?: string | null
@@ -76346,6 +77448,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -76384,6 +77487,7 @@ export type Database = {
           promoted_prospect_id: string | null
           scan_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category?: string | null
@@ -76562,6 +77666,7 @@ export type Database = {
           status: string
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -76621,6 +77726,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           completed_at?: string | null
@@ -76672,6 +77778,7 @@ export type Database = {
           phone: string | null
           region: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -76705,6 +77812,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           checklist?: Json | null
@@ -76758,6 +77866,7 @@ export type Database = {
           submitted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_narrative?: string | null
           business_profile_id?: string | null
@@ -76865,6 +77974,7 @@ export type Database = {
           uben_source_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_draft?: string | null
           amount_awarded?: number | null
@@ -77035,6 +78145,7 @@ export type Database = {
           website: string | null
           years_in_business: number | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_county?: string | null
@@ -77265,6 +78376,7 @@ export type Database = {
           storage_path: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           created_at?: string | null
@@ -77318,6 +78430,7 @@ export type Database = {
           submitted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_action_plan?: string | null
           ai_recommendation?: string | null
@@ -77393,6 +78506,7 @@ export type Database = {
           outcome: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           funder_id?: string | null
@@ -77451,6 +78565,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_unsolicited?: boolean | null
           application_deadline_typical?: string | null
@@ -77540,6 +78655,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           amount_max?: number | null
@@ -77620,6 +78736,7 @@ export type Database = {
           updated_at: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -77670,6 +78787,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           assigned_to?: string | null
@@ -77716,6 +78834,7 @@ export type Database = {
           rejected_reason: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           email_provided?: string | null
@@ -77754,6 +78873,7 @@ export type Database = {
           requester_phone: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           created_at?: string | null
@@ -77809,6 +78929,7 @@ export type Database = {
           reply: string | null
           reviewer_name: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -77846,6 +78967,7 @@ export type Database = {
           last_message: string | null
           last_status: string | null
         }
+        ComputedFields: never
         Insert: {
           check_key: string
           last_alert_at?: string
@@ -77864,16 +78986,17 @@ export type Database = {
         Row: {
           check_key: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           duration_ms: number | null
           id: string
           message: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           check_key: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_ms?: number | null
           id?: string
           message?: string | null
@@ -77882,7 +79005,7 @@ export type Database = {
         Update: {
           check_key?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_ms?: number | null
           id?: string
           message?: string | null
@@ -77895,9 +79018,9 @@ export type Database = {
           business: string
           cadence_expected_minutes: number | null
           check_key: string
-          config: Json
+          config: NonNullable<Json>
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           enabled: boolean
           floor: string | null
           id: string
@@ -77909,13 +79032,14 @@ export type Database = {
           last_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business?: string
           cadence_expected_minutes?: number | null
           check_key: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           enabled?: boolean
           floor?: string | null
           id?: string
@@ -77931,9 +79055,9 @@ export type Database = {
           business?: string
           cadence_expected_minutes?: number | null
           check_key?: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           enabled?: boolean
           floor?: string | null
           id?: string
@@ -77959,6 +79083,7 @@ export type Database = {
           status: string | null
           suggested_time: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -78002,6 +79127,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           availability_notes?: string | null
           city?: string | null
@@ -78039,6 +79165,7 @@ export type Database = {
           unit_count: number | null
           unit_type: string
         }
+        ComputedFields: never
         Insert: {
           attribution_method?: string | null
           confidence_level?: string | null
@@ -78137,6 +79264,7 @@ export type Database = {
           repair_type: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_level?: string | null
           created_at?: string
@@ -78220,6 +79348,7 @@ export type Database = {
           platform: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           cleaning_fee?: number | null
@@ -78286,6 +79415,7 @@ export type Database = {
           updated_at: string | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_pipeline_id?: string | null
           address: string
@@ -78294,7 +79424,7 @@ export type Database = {
           closing_costs?: number
           created_at?: string | null
           current_value?: number
-          equity?: number | null
+          equity?: never
           hold_strategy?: string
           id?: string
           market?: string | null
@@ -78303,7 +79433,7 @@ export type Database = {
           rehab_costs?: number
           state: string
           status?: string
-          total_basis?: number | null
+          total_basis?: never
           updated_at?: string | null
           zip_code: string
         }
@@ -78315,7 +79445,7 @@ export type Database = {
           closing_costs?: number
           created_at?: string | null
           current_value?: number
-          equity?: number | null
+          equity?: never
           hold_strategy?: string
           id?: string
           market?: string | null
@@ -78324,7 +79454,7 @@ export type Database = {
           rehab_costs?: number
           state?: string
           status?: string
-          total_basis?: number | null
+          total_basis?: never
           updated_at?: string | null
           zip_code?: string
         }
@@ -78350,6 +79480,7 @@ export type Database = {
           recurrence_rule: string | null
           recurring: boolean | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           asset_id: string
@@ -78397,6 +79528,7 @@ export type Database = {
           total_equity: number | null
           total_units_owned: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_cap_rate?: number | null
           avg_dscr?: number | null
@@ -78447,6 +79579,7 @@ export type Database = {
           total_monthly_payment: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amortization_years?: number | null
           asset_id: string
@@ -78463,7 +79596,7 @@ export type Database = {
           next_rate_change_date?: string | null
           original_balance: number
           status?: string
-          total_monthly_payment?: number | null
+          total_monthly_payment?: never
           updated_at?: string | null
         }
         Update: {
@@ -78482,7 +79615,7 @@ export type Database = {
           next_rate_change_date?: string | null
           original_balance?: number
           status?: string
-          total_monthly_payment?: number | null
+          total_monthly_payment?: never
           updated_at?: string | null
         }
         Relationships: [
@@ -78506,6 +79639,7 @@ export type Database = {
           reference: string | null
           source_type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           asset_id: string
@@ -78552,6 +79686,7 @@ export type Database = {
           unit_identifier: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           created_at?: string | null
@@ -78602,6 +79737,7 @@ export type Database = {
           timeline_months: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           equity_target: number
@@ -78647,6 +79783,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_screening_score?: number | null
           ai_screening_summary?: string | null
@@ -78731,6 +79868,7 @@ export type Database = {
           signed_at: string | null
           staff_id: string | null
         }
+        ComputedFields: never
         Insert: {
           contract_id?: string | null
           created_at?: string | null
@@ -78780,6 +79918,7 @@ export type Database = {
           updated_at: string | null
           variables: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -78816,6 +79955,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           applicant_id?: string | null
           created_at?: string | null
@@ -78886,6 +80026,7 @@ export type Database = {
           source_id: string
           source_table: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           employee_id: string
@@ -78931,6 +80072,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -78981,17 +80123,18 @@ export type Database = {
         Row: {
           id: string
           run_at: string
-          stats: Json
+          stats: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           run_at?: string
-          stats?: Json
+          stats?: NonNullable<Json>
         }
         Update: {
           id?: string
           run_at?: string
-          stats?: Json
+          stats?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -79005,6 +80148,7 @@ export type Database = {
           result: string | null
           scheduled_for: string | null
         }
+        ComputedFields: never
         Insert: {
           applicant_id?: string | null
           created_at?: string | null
@@ -79053,6 +80197,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           entity_id?: string | null
@@ -79097,6 +80242,7 @@ export type Database = {
           status: string | null
           task: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -79136,6 +80282,7 @@ export type Database = {
           pay_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           employee_id?: string | null
@@ -79184,6 +80331,7 @@ export type Database = {
           user_id: string | null
           xp_total: number | null
         }
+        ComputedFields: never
         Insert: {
           applicant_id?: string | null
           city?: string | null
@@ -79250,6 +80398,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string | null
@@ -79294,6 +80443,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           completed_at?: string | null
@@ -79349,6 +80499,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           call_sid: string
           campaign_id?: string | null
@@ -79388,6 +80539,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           busy_since?: string | null
@@ -79430,7 +80582,7 @@ export type Database = {
           caller_phone: string | null
           campaign_id: string | null
           confidence_at_escalation: number | null
-          context_snapshot: Json
+          context_snapshot: NonNullable<Json>
           created_at: string
           declined_reason: string | null
           escalated_at: string
@@ -79447,6 +80599,7 @@ export type Database = {
           transcript_at_escalation: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -79458,7 +80611,7 @@ export type Database = {
           caller_phone?: string | null
           campaign_id?: string | null
           confidence_at_escalation?: number | null
-          context_snapshot?: Json
+          context_snapshot?: NonNullable<Json>
           created_at?: string
           declined_reason?: string | null
           escalated_at?: string
@@ -79486,7 +80639,7 @@ export type Database = {
           caller_phone?: string | null
           campaign_id?: string | null
           confidence_at_escalation?: number | null
-          context_snapshot?: Json
+          context_snapshot?: NonNullable<Json>
           created_at?: string
           declined_reason?: string | null
           escalated_at?: string
@@ -79535,6 +80688,7 @@ export type Database = {
           long: number
           matched_address: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           lat: number
@@ -79564,6 +80718,7 @@ export type Database = {
           stage: string
           team_member: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_method?: string | null
           contacted_at?: string
@@ -79620,6 +80775,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           already_delivers?: boolean
@@ -79676,6 +80832,7 @@ export type Database = {
           stage_id: string | null
           team_member: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           created_at?: string
@@ -79725,6 +80882,7 @@ export type Database = {
           name: string
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           auth_user_id: string
@@ -79780,6 +80938,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_summary?: string | null
           category_groups?: string[] | null
@@ -79866,6 +81025,7 @@ export type Database = {
           job_id: string | null
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -79906,6 +81066,7 @@ export type Database = {
           source: string | null
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           completed_at?: string | null
@@ -79958,6 +81119,7 @@ export type Database = {
           sub_service: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_worker_id?: string | null
@@ -80035,6 +81197,7 @@ export type Database = {
           updated_at: string
           website_social: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category_groups?: string[]
@@ -80135,6 +81298,7 @@ export type Database = {
           updated_at: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           abbreviation?: string | null
           biohazard_license_required_notes?: string | null
@@ -80195,6 +81359,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -80223,6 +81388,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           availability?: string | null
@@ -80265,6 +81431,7 @@ export type Database = {
           note: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           author_name?: string | null
@@ -80296,7 +81463,7 @@ export type Database = {
       idea_submissions: {
         Row: {
           assigned_to: string | null
-          attachments: Json
+          attachments: NonNullable<Json>
           body: string
           business_id: string | null
           category: string
@@ -80320,9 +81487,10 @@ export type Database = {
           user_agent: string | null
           viewport: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           body: string
           business_id?: string | null
           category?: string
@@ -80348,7 +81516,7 @@ export type Database = {
         }
         Update: {
           assigned_to?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           body?: string
           business_id?: string | null
           category?: string
@@ -80383,13 +81551,14 @@ export type Database = {
           import_batch_id: string
           match_status: string
           matched_id: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision: string | null
           reviewer_decision_at: string | null
           reviewer_id: string | null
           source_file: string | null
           source_row_num: number | null
         }
+        ComputedFields: never
         Insert: {
           candidate_ids?: string[] | null
           created_at?: string
@@ -80398,7 +81567,7 @@ export type Database = {
           import_batch_id: string
           match_status?: string
           matched_id?: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80413,7 +81582,7 @@ export type Database = {
           import_batch_id?: string
           match_status?: string
           matched_id?: string | null
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80432,13 +81601,14 @@ export type Database = {
           import_batch_id: string
           match_status: string
           matched_id: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision: string | null
           reviewer_decision_at: string | null
           reviewer_id: string | null
           source_file: string | null
           source_row_num: number | null
         }
+        ComputedFields: never
         Insert: {
           candidate_ids?: string[] | null
           composite_hash?: string | null
@@ -80448,7 +81618,7 @@ export type Database = {
           import_batch_id: string
           match_status?: string
           matched_id?: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80464,7 +81634,7 @@ export type Database = {
           import_batch_id?: string
           match_status?: string
           matched_id?: string | null
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80482,13 +81652,14 @@ export type Database = {
           import_batch_id: string
           match_status: string
           matched_id: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision: string | null
           reviewer_decision_at: string | null
           reviewer_id: string | null
           source_file: string | null
           source_row_num: number | null
         }
+        ComputedFields: never
         Insert: {
           candidate_ids?: string[] | null
           created_at?: string
@@ -80497,7 +81668,7 @@ export type Database = {
           import_batch_id: string
           match_status?: string
           matched_id?: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80512,7 +81683,7 @@ export type Database = {
           import_batch_id?: string
           match_status?: string
           matched_id?: string | null
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80530,13 +81701,14 @@ export type Database = {
           import_batch_id: string
           match_status: string
           matched_id: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision: string | null
           reviewer_decision_at: string | null
           reviewer_id: string | null
           source_file: string | null
           source_row_num: number | null
         }
+        ComputedFields: never
         Insert: {
           candidate_ids?: string[] | null
           created_at?: string
@@ -80545,7 +81717,7 @@ export type Database = {
           import_batch_id: string
           match_status?: string
           matched_id?: string | null
-          raw_payload: Json
+          raw_payload: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80560,7 +81732,7 @@ export type Database = {
           import_batch_id?: string
           match_status?: string
           matched_id?: string | null
-          raw_payload?: Json
+          raw_payload?: NonNullable<Json>
           reviewer_decision?: string | null
           reviewer_decision_at?: string | null
           reviewer_id?: string | null
@@ -80579,7 +81751,7 @@ export type Database = {
           created_at: string
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
           reason_category: string | null
           requested_action: string | null
           store_id: string | null
@@ -80588,6 +81760,7 @@ export type Database = {
           urgency: string | null
           va_company_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_resolved?: boolean | null
           call_sid: string
@@ -80597,7 +81770,7 @@ export type Database = {
           created_at?: string
           id?: string
           kind: string
-          payload?: Json
+          payload?: NonNullable<Json>
           reason_category?: string | null
           requested_action?: string | null
           store_id?: string | null
@@ -80615,7 +81788,7 @@ export type Database = {
           created_at?: string
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           reason_category?: string | null
           requested_action?: string | null
           store_id?: string | null
@@ -80661,6 +81834,7 @@ export type Database = {
           route_type: Database["public"]["Enums"]["inbound_route_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -80713,9 +81887,10 @@ export type Database = {
           store_id: string | null
           store_name: string | null
           to_number: string | null
-          transcript: Json
+          transcript: NonNullable<Json>
           va_company_id: string | null
         }
+        ComputedFields: never
         Insert: {
           call_sid: string
           contact_name?: string | null
@@ -80726,7 +81901,7 @@ export type Database = {
           store_id?: string | null
           store_name?: string | null
           to_number?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
           va_company_id?: string | null
         }
         Update: {
@@ -80739,7 +81914,7 @@ export type Database = {
           store_id?: string | null
           store_name?: string | null
           to_number?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
           va_company_id?: string | null
         }
         Relationships: [
@@ -80780,6 +81955,7 @@ export type Database = {
           updated_at: string | null
           va_company_id: string
         }
+        ComputedFields: never
         Insert: {
           after_hours_ai_only?: boolean | null
           ai_agent_id?: string | null
@@ -80821,6 +81997,7 @@ export type Database = {
           user_id: string | null
           va_company_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -80870,6 +82047,7 @@ export type Database = {
           latency_metrics: Json | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_outcomes?: Json | null
           ai_stopped_correctly?: boolean | null
@@ -80940,6 +82118,7 @@ export type Database = {
           simulation_id: string | null
           timestamp_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -81005,6 +82184,7 @@ export type Database = {
           status: string | null
           synthetic_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           audit_trail?: Json | null
           business_id?: string | null
@@ -81072,6 +82252,7 @@ export type Database = {
           severity: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -81123,6 +82304,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -81162,6 +82344,7 @@ export type Database = {
           unassigned_at: string | null
           unassigned_by: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           ambassador_id: string
@@ -81259,6 +82442,7 @@ export type Database = {
           status: string
           tracking_link: string | null
         }
+        ComputedFields: never
         Insert: {
           agreed_rate?: number | null
           campaign_id: string
@@ -81313,6 +82497,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           created_at?: string
@@ -81351,6 +82536,7 @@ export type Database = {
           value: number | null
           wholesale_hub_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           conversion_type: string
@@ -81454,6 +82640,7 @@ export type Database = {
           total_views: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_engagement_rate?: number | null
           created_at?: string | null
@@ -81523,6 +82710,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -81587,6 +82775,7 @@ export type Database = {
           shares: number | null
           views: number | null
         }
+        ComputedFields: never
         Insert: {
           comments?: number | null
           created_at?: string | null
@@ -81641,6 +82830,7 @@ export type Database = {
           sentiment: string | null
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           campaign_id: string
@@ -81704,6 +82894,7 @@ export type Database = {
           total_revenue: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           code: string
@@ -81767,6 +82958,7 @@ export type Database = {
           updated_at: string | null
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           access_token_encrypted?: string | null
           connection_status?: string | null
@@ -81824,6 +83016,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           clicks?: number | null
@@ -81916,6 +83109,7 @@ export type Database = {
           username: string
           youtube_handle: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           city?: string | null
@@ -82072,6 +83266,7 @@ export type Database = {
           suggested_contact_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_level?: string | null
           exposed_at?: string
@@ -82114,13 +83309,14 @@ export type Database = {
           intent_type: string
           origin_action_ids: string[]
           portal_type: string
-          proposed_effect: Json
+          proposed_effect: NonNullable<Json>
           received_at: string | null
           shift_id: string | null
           status: string
           supporting_evidence: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           autonomy_envelope_id?: string | null
@@ -82136,7 +83332,7 @@ export type Database = {
           intent_type: string
           origin_action_ids?: string[]
           portal_type: string
-          proposed_effect: Json
+          proposed_effect: NonNullable<Json>
           received_at?: string | null
           shift_id?: string | null
           status?: string
@@ -82158,7 +83354,7 @@ export type Database = {
           intent_type?: string
           origin_action_ids?: string[]
           portal_type?: string
-          proposed_effect?: Json
+          proposed_effect?: NonNullable<Json>
           received_at?: string | null
           shift_id?: string | null
           status?: string
@@ -82200,6 +83396,7 @@ export type Database = {
           suggestions: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_intents?: string[] | null
           confidence_score?: number | null
@@ -82265,6 +83462,7 @@ export type Database = {
           updated_at: string
           urgency_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           blockers?: string[] | null
@@ -82345,6 +83543,7 @@ export type Database = {
           was_auto_resolved: boolean | null
           why_this_intent_won: string | null
         }
+        ComputedFields: never
         Insert: {
           competing_intent_ids?: string[] | null
           confidence_score?: number | null
@@ -82415,6 +83614,7 @@ export type Database = {
           status: string | null
           suggested_action: string | null
         }
+        ComputedFields: never
         Insert: {
           amended_effect?: Json | null
           assigned_to?: string | null
@@ -82466,6 +83666,7 @@ export type Database = {
           original_value: Json | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           corrected_value?: Json | null
           created_at?: string
@@ -82508,6 +83709,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id?: string | null
@@ -82549,6 +83751,7 @@ export type Database = {
           product_id: string | null
           quantity: number | null
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           id?: string
@@ -82580,6 +83783,7 @@ export type Database = {
           store_id: string | null
           urgency_score: number
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string | null
@@ -82675,6 +83879,7 @@ export type Database = {
           store_inventory_id: string | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           change_reason?: string | null
           changed_by?: string | null
@@ -82868,6 +84073,7 @@ export type Database = {
           units_consumed: number
           units_in: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -82924,6 +84130,7 @@ export type Database = {
           store_id: string | null
           units_changed: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -83024,6 +84231,7 @@ export type Database = {
           suggestion: string | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_daily_usage?: number | null
           business_id?: string | null
@@ -83100,6 +84308,7 @@ export type Database = {
           reorder_point: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hub_id: string
@@ -83169,6 +84378,7 @@ export type Database = {
           to_type: string | null
           to_warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -83253,6 +84463,7 @@ export type Database = {
           track_by: string
           units_delta: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -83335,6 +84546,7 @@ export type Database = {
           severity: string
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -83403,6 +84615,7 @@ export type Database = {
           total_units: number | null
           total_value: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -83446,6 +84659,7 @@ export type Database = {
           updated_at: string | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bin_id?: string | null
           business_id?: string | null
@@ -83520,6 +84734,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consumption_rate_per_day?: number | null
           created_at?: string
@@ -83629,6 +84844,7 @@ export type Database = {
           target_zip_codes: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           arv_criteria?: Json | null
           contact_email?: string | null
@@ -83689,6 +84905,7 @@ export type Database = {
           response_type: string | null
           sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string | null
           deal_sheet_id?: string | null
@@ -83740,6 +84957,7 @@ export type Database = {
           offer_amount: number | null
           total_interactions: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           deal_sheet_id?: string | null
@@ -83791,6 +85009,7 @@ export type Database = {
           status: string | null
           viewed: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -83845,6 +85064,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -83896,10 +85116,11 @@ export type Database = {
           sent_to_email: string | null
           sent_to_phone: string | null
           status: string
-          target_link: Json
+          target_link: NonNullable<Json>
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_user_id?: string | null
@@ -83916,7 +85137,7 @@ export type Database = {
           sent_to_email?: string | null
           sent_to_phone?: string | null
           status?: string
-          target_link?: Json
+          target_link?: NonNullable<Json>
           token?: string
           updated_at?: string
         }
@@ -83936,7 +85157,7 @@ export type Database = {
           sent_to_email?: string | null
           sent_to_phone?: string | null
           status?: string
-          target_link?: Json
+          target_link?: NonNullable<Json>
           token?: string
           updated_at?: string
         }
@@ -83953,6 +85174,7 @@ export type Database = {
           lines_snapshot: Json | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -83988,6 +85210,7 @@ export type Database = {
           source_note: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           invoice_id: string
           new_status?: string | null
@@ -84030,6 +85253,7 @@ export type Database = {
           store_id: string | null
           tier: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           created_at?: string
@@ -84077,6 +85301,7 @@ export type Database = {
           run_id: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           created_at?: string
@@ -84163,6 +85388,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           business_date?: string | null
           invoice_id: string
@@ -84208,6 +85434,7 @@ export type Database = {
           run_id: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_a?: number | null
           amount_at_risk?: number | null
@@ -84375,6 +85602,7 @@ export type Database = {
           unit_type: string
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -84565,6 +85793,7 @@ export type Database = {
           units_per_box: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_from_note?: boolean
           business_date?: string | null
@@ -84671,6 +85900,7 @@ export type Database = {
           run_id: string
           staging_id: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           committed_line_item_id?: string | null
@@ -84728,6 +85958,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           business_date?: string | null
           gap_days?: number | null
@@ -84772,6 +86003,7 @@ export type Database = {
           sent_reason: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -84979,6 +86211,7 @@ export type Database = {
           run_label: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           band_cleared_count?: number
           created_at?: string
@@ -85013,17 +86246,18 @@ export type Database = {
       }
       invoice_repair_log: {
         Row: {
-          after_state: Json
-          before_state: Json
+          after_state: NonNullable<Json>
+          before_state: NonNullable<Json>
           id: string
           invoice_id: string
           repair_reason: string
           repaired_at: string
           repaired_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          after_state: Json
-          before_state: Json
+          after_state: NonNullable<Json>
+          before_state: NonNullable<Json>
           id?: string
           invoice_id: string
           repair_reason: string
@@ -85031,8 +86265,8 @@ export type Database = {
           repaired_by?: string | null
         }
         Update: {
-          after_state?: Json
-          before_state?: Json
+          after_state?: NonNullable<Json>
+          before_state?: NonNullable<Json>
           id?: string
           invoice_id?: string
           repair_reason?: string
@@ -85051,6 +86285,7 @@ export type Database = {
           to_name: string | null
           to_store: string | null
         }
+        ComputedFields: never
         Insert: {
           from_name?: string | null
           from_store?: string | null
@@ -85084,6 +86319,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           business_date?: string | null
@@ -85179,6 +86415,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           amount_source?: string | null
@@ -85392,6 +86629,7 @@ export type Database = {
           notes: string | null
           old_value: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -85441,6 +86679,7 @@ export type Database = {
           sla_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -85488,6 +86727,7 @@ export type Database = {
           total_synced: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           api_endpoint?: string | null
           config?: Json | null
@@ -85530,6 +86770,7 @@ export type Database = {
           quantity: number | null
           vendor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bundle_id: string
           component_cost?: number | null
@@ -85595,6 +86836,7 @@ export type Database = {
           total_sold: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_cost?: number | null
           bundle_name: string
@@ -85602,7 +86844,7 @@ export type Database = {
           city?: string | null
           created_at?: string | null
           description?: string | null
-          final_price?: number | null
+          final_price?: never
           id?: string
           image_url?: string | null
           is_ai_generated?: boolean | null
@@ -85620,7 +86862,7 @@ export type Database = {
           city?: string | null
           created_at?: string | null
           description?: string | null
-          final_price?: number | null
+          final_price?: never
           id?: string
           image_url?: string | null
           is_ai_generated?: boolean | null
@@ -85651,6 +86893,7 @@ export type Database = {
           updated_at: string | null
           vip_status: boolean | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -85706,6 +86949,7 @@ export type Database = {
           status: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           city?: string | null
@@ -85771,6 +87015,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -85842,6 +87087,7 @@ export type Database = {
           triggered_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           business_unit_key?: string | null
@@ -85906,6 +87152,7 @@ export type Database = {
           updated_at: string
           visible_roles: string[] | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -85968,6 +87215,7 @@ export type Database = {
           updated_at: string
           visible_roles: string[] | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           category_id?: string | null
@@ -86041,6 +87289,7 @@ export type Database = {
           task_id: string | null
           worker_user_id: string
         }
+        ComputedFields: never
         Insert: {
           anomaly_type: string
           created_at?: string
@@ -86086,6 +87335,7 @@ export type Database = {
           total_units_completed: number
           worker_user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_minutes_per_1000: number
           compensation_mode?:
@@ -86139,6 +87389,7 @@ export type Database = {
           zip_code: string
           zoning: string | null
         }
+        ComputedFields: never
         Insert: {
           acres?: number | null
           address: string
@@ -86187,6 +87438,7 @@ export type Database = {
           is_default: boolean | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -86215,6 +87467,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           basis?: string | null
           new_value?: string | null
@@ -86251,6 +87504,7 @@ export type Database = {
           started_at: string
           updated_count: number
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           companies?: string[]
@@ -86304,6 +87558,7 @@ export type Database = {
           overall_score: number | null
           scored_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           assignment_potential?: number | null
@@ -86380,8 +87635,9 @@ export type Database = {
           website: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
-          addr_key?: string | null
+          addr_key?: never
           address_line: string
           assigned_to?: string | null
           business?: string | null
@@ -86422,7 +87678,7 @@ export type Database = {
           zip?: string | null
         }
         Update: {
-          addr_key?: string | null
+          addr_key?: never
           address_line?: string
           assigned_to?: string | null
           business?: string | null
@@ -86598,6 +87854,7 @@ export type Database = {
           year_built: number | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           bathrooms?: number | null
@@ -86663,6 +87920,7 @@ export type Database = {
           run_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           invoice_id: string
@@ -86689,6 +87947,7 @@ export type Database = {
           note_written: boolean | null
           run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           imported_at?: string | null
@@ -86715,6 +87974,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amount?: number | null
@@ -86748,6 +88008,7 @@ export type Database = {
           total_amount: number
           unit_type: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_level: string
           created_at?: string
@@ -86785,6 +88046,7 @@ export type Database = {
           run_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           legacy_date?: string | null
@@ -86836,6 +88098,7 @@ export type Database = {
           underwriter_notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           arv?: number | null
@@ -86949,6 +88212,7 @@ export type Database = {
           submission_method: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           adapter_key?: string
@@ -87020,6 +88284,7 @@ export type Database = {
           tolerance_seconds: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -87068,6 +88333,7 @@ export type Database = {
           typical_terms: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_types?: string[] | null
           contact_name?: string | null
@@ -87128,6 +88394,7 @@ export type Database = {
           run_id: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           committed?: number | null
           created_at?: string | null
@@ -87182,6 +88449,7 @@ export type Database = {
           transcript_json: Json | null
           twilio_call_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_revenue?: number | null
           best_call_time?: string | null
@@ -87422,6 +88690,7 @@ export type Database = {
           speaker: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           call_sid: string
           created_at?: string
@@ -87474,6 +88743,7 @@ export type Database = {
           updated_at: string
           voice_provider: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_type?: string
           answered_at?: string | null
@@ -87659,6 +88929,7 @@ export type Database = {
           recommended_strategy: string | null
           rehab_budget: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: string | null
           arv?: number | null
@@ -87718,6 +88989,7 @@ export type Database = {
           uploaded_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           doc_name: string
@@ -87770,6 +89042,7 @@ export type Database = {
           term_months: number
           total_interest_paid: number | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           created_at?: string
@@ -87833,6 +89106,7 @@ export type Database = {
           states_available: string[] | null
           term_months: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cross_collateral_ok?: boolean | null
@@ -87911,6 +89185,7 @@ export type Database = {
           title_clear: boolean | null
           underwriter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           appraisal_value?: number | null
@@ -87977,6 +89252,7 @@ export type Database = {
           store_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           distance_from_store_meters?: number | null
@@ -88060,6 +89336,7 @@ export type Database = {
           updated_at: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address_line1?: string | null
           business_id: string
@@ -88111,6 +89388,7 @@ export type Database = {
           reason: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -88242,6 +89520,7 @@ export type Database = {
           source: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           matched_address?: string | null
           new_lat?: number | null
@@ -88280,6 +89559,7 @@ export type Database = {
           updated_at: string
           venue_confirmed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_confirmed_at?: string | null
           booking_status?: string
@@ -88346,6 +89626,7 @@ export type Database = {
           serviced_by: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -88388,6 +89669,7 @@ export type Database = {
           status: string | null
           trigger_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -88435,6 +89717,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_stat_value?: number | null
           actual_winner?: string | null
@@ -88517,6 +89800,7 @@ export type Database = {
           to_number: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           caller_id?: string | null
@@ -88711,6 +89995,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_photographers_count?: number | null
           active_requests_count?: number | null
@@ -88771,6 +90056,7 @@ export type Database = {
           stat_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           event: string
@@ -88830,6 +90116,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           config?: Json | null
           created_at?: string | null
@@ -88864,6 +90151,7 @@ export type Database = {
           related_order_id: string | null
           related_vendor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           admin_user_id: string
@@ -88943,6 +90231,7 @@ export type Database = {
           wholesaler_id: string | null
           wholesaler_net: number
         }
+        ComputedFields: never
         Insert: {
           commission_amount?: number
           commission_rate?: number | null
@@ -89092,19 +90381,20 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -89125,6 +90415,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           carrier?: string | null
           created_at?: string | null
@@ -89200,6 +90491,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_low_stock_alert_at?: string | null
@@ -89298,6 +90590,7 @@ export type Database = {
           qty: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -89377,7 +90670,7 @@ export type Database = {
           id: string
           last_notification_type: string | null
           notes: string | null
-          notification_log: Json
+          notification_log: NonNullable<Json>
           order_type: string | null
           ordering_store_id: string | null
           paid_at: string | null
@@ -89397,6 +90690,7 @@ export type Database = {
           user_id: string
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_code?: string | null
           affiliate_id?: string | null
@@ -89426,7 +90720,7 @@ export type Database = {
           id?: string
           last_notification_type?: string | null
           notes?: string | null
-          notification_log?: Json
+          notification_log?: NonNullable<Json>
           order_type?: string | null
           ordering_store_id?: string | null
           paid_at?: string | null
@@ -89475,7 +90769,7 @@ export type Database = {
           id?: string
           last_notification_type?: string | null
           notes?: string | null
-          notification_log?: Json
+          notification_log?: NonNullable<Json>
           order_type?: string | null
           ordering_store_id?: string | null
           paid_at?: string | null
@@ -89614,6 +90908,7 @@ export type Database = {
           payout_id: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id: string
@@ -89657,6 +90952,7 @@ export type Database = {
           status: string
           target_count: number
         }
+        ComputedFields: never
         Insert: {
           accepted_count?: number
           campaign_name: string
@@ -89692,6 +90988,7 @@ export type Database = {
           input_data: Json | null
           output_data: Json | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string | null
@@ -89762,6 +91059,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           addon_amount?: number | null
           ai_price_used?: boolean | null
@@ -89878,6 +91176,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           addon_code: string
           addon_name: string
@@ -89931,6 +91230,7 @@ export type Database = {
           user_id: string | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string | null
@@ -89981,6 +91281,7 @@ export type Database = {
           start_time: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_mode?: string | null
           created_at?: string | null
@@ -90022,6 +91323,7 @@ export type Database = {
           reason: string | null
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90058,6 +91360,7 @@ export type Database = {
           total_earnings: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_rating?: number | null
           completed_jobs?: number | null
@@ -90093,6 +91396,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           creator_id: string
@@ -90127,6 +91431,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90169,6 +91474,7 @@ export type Database = {
           message: string
           priority: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90209,6 +91515,7 @@ export type Database = {
           related_offer_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -90269,6 +91576,7 @@ export type Database = {
           payout_sent_at: string | null
           payout_status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90322,6 +91630,7 @@ export type Database = {
           repeat_clients: number | null
           snapshot_date: string
         }
+        ComputedFields: never
         Insert: {
           accepted_jobs?: number | null
           avg_rating?: number | null
@@ -90374,6 +91683,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90424,6 +91734,7 @@ export type Database = {
           turnaround_hours: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           city?: string | null
@@ -90485,6 +91796,7 @@ export type Database = {
           overall_score: number | null
           ranking_tier: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -90527,6 +91839,7 @@ export type Database = {
           review_year: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           client_user_id: string
@@ -90584,6 +91897,7 @@ export type Database = {
           is_online: boolean
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           creator_id: string
           current_location_lat?: number | null
@@ -90630,6 +91944,7 @@ export type Database = {
           travel_enabled: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_accept_disabled?: boolean | null
           created_at?: string | null
@@ -90692,6 +92007,7 @@ export type Database = {
           tax_setup_complete: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string | null
           approved_at?: string | null
@@ -90805,6 +92121,7 @@ export type Database = {
           weekend_pricing_enabled: boolean | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           acceptance_rate?: number | null
           accepts_instant_bookings?: boolean | null
@@ -90954,6 +92271,7 @@ export type Database = {
           surge_multiplier: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_requests?: number | null
           available_creators?: number | null
@@ -90989,6 +92307,7 @@ export type Database = {
           status: string | null
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -91039,6 +92358,7 @@ export type Database = {
           id: string
           metadata: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           booking_id: string
@@ -91087,6 +92407,7 @@ export type Database = {
           status: string | null
           urgency_level: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           budget_range?: string | null
@@ -91134,6 +92455,7 @@ export type Database = {
           responded_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string | null
@@ -91190,6 +92512,7 @@ export type Database = {
           status: string
           urgency_multiplier: number | null
         }
+        ComputedFields: never
         Insert: {
           addon_summary?: string | null
           ai_match_score?: number | null
@@ -91261,6 +92584,7 @@ export type Database = {
           peak_hours: Json | null
           rush_fee: number
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string | null
@@ -91289,6 +92613,7 @@ export type Database = {
           interaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id?: string | null
@@ -91331,6 +92656,7 @@ export type Database = {
           sentiment_score: number | null
           tags: string[] | null
         }
+        ComputedFields: never
         Insert: {
           actor: string
           actor_name?: string | null
@@ -91388,6 +92714,7 @@ export type Database = {
           run_id: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           collided?: boolean
@@ -91430,6 +92757,7 @@ export type Database = {
           session_label: string | null
           was_finalized: boolean
         }
+        ComputedFields: never
         Insert: {
           duplicate_group_id?: number | null
           id?: number
@@ -91472,6 +92800,7 @@ export type Database = {
           id: string
           message_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string
@@ -91510,6 +92839,7 @@ export type Database = {
           total_recipients: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           audience_type?: string | null
           campaign_name?: string | null
@@ -91564,6 +92894,7 @@ export type Database = {
           store_name: string | null
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_name?: string | null
           created_at?: string | null
@@ -91615,19 +92946,20 @@ export type Database = {
           last_message: string | null
           last_message_at: string | null
           order_id: string | null
-          participants: Json
+          participants: NonNullable<Json>
           status: string | null
           subject: string | null
           thread_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           last_message?: string | null
           last_message_at?: string | null
           order_id?: string | null
-          participants?: Json
+          participants?: NonNullable<Json>
           status?: string | null
           subject?: string | null
           thread_type?: string
@@ -91639,7 +92971,7 @@ export type Database = {
           last_message?: string | null
           last_message_at?: string | null
           order_id?: string | null
-          participants?: Json
+          participants?: NonNullable<Json>
           status?: string | null
           subject?: string | null
           thread_type?: string
@@ -91664,6 +92996,7 @@ export type Database = {
           thread_id: string
           translated_text: Json | null
         }
+        ComputedFields: never
         Insert: {
           attachments?: Json | null
           created_at?: string
@@ -91715,6 +93048,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -91757,6 +93091,7 @@ export type Database = {
           total_targets: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_enabled?: boolean | null
           business_id?: string | null
@@ -91825,6 +93160,7 @@ export type Database = {
           suppression_check: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cooldown_minutes?: number
           cooldown_scope?: string
@@ -91864,6 +93200,7 @@ export type Database = {
           target_id: string | null
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           biztext_response?: Json | null
@@ -92021,6 +93358,7 @@ export type Database = {
           updated_at: string
           used: number
         }
+        ComputedFields: never
         Insert: {
           send_class: string
           send_date: string
@@ -92046,6 +93384,7 @@ export type Database = {
           id: string
           per_number_cooldown_minutes: number | null
         }
+        ComputedFields: never
         Insert: {
           allow_marketing_sms?: boolean | null
           created_at?: string | null
@@ -92085,6 +93424,7 @@ export type Database = {
           status: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           contact_id?: string | null
@@ -92244,6 +93584,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           completed_at?: string | null
@@ -92296,6 +93637,7 @@ export type Database = {
           reason: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           completed?: boolean | null
@@ -92391,6 +93733,7 @@ export type Database = {
           user_id: string
           xp_awarded: number
         }
+        ComputedFields: never
         Insert: {
           badge_awarded?: string | null
           created_at?: string
@@ -92445,6 +93788,7 @@ export type Database = {
           validity_days: number
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           cash_bonus?: number | null
           created_at?: string
@@ -92487,6 +93831,7 @@ export type Database = {
           triggered_by: string | null
           was_automatic: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -92540,6 +93885,7 @@ export type Database = {
           settled_at: string
           sport: string
         }
+        ComputedFields: never
         Insert: {
           actual_winner: string
           ai_predicted_winner?: string | null
@@ -92606,6 +93952,7 @@ export type Database = {
           unpaid_invoice_count: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -92666,6 +94013,7 @@ export type Database = {
           module: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           content_ar?: string | null
           content_en?: string | null
@@ -92706,6 +94054,7 @@ export type Database = {
           status: string | null
           winner: string | null
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           away_team: string
@@ -92773,6 +94122,7 @@ export type Database = {
           reasoning: string | null
           recommendation: string | null
         }
+        ComputedFields: never
         Insert: {
           away_back_to_back?: boolean | null
           away_def_rating?: number | null
@@ -92865,6 +94215,7 @@ export type Database = {
           turnovers: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assists?: number
           blocks?: number
@@ -92878,7 +94229,7 @@ export type Database = {
           player_id: string
           player_name: string
           points?: number
-          pra?: number | null
+          pra?: never
           rebounds?: number
           steals?: number
           team: string
@@ -92899,7 +94250,7 @@ export type Database = {
           player_id?: string
           player_name?: string
           points?: number
-          pra?: number | null
+          pra?: never
           rebounds?: number
           steals?: number
           team?: string
@@ -92943,6 +94294,7 @@ export type Database = {
           team: string
           usage_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -93042,6 +94394,7 @@ export type Database = {
           team: string
           volatility_score: string | null
         }
+        ComputedFields: never
         Insert: {
           back_to_back?: boolean | null
           break_even_probability?: number | null
@@ -93118,6 +94471,7 @@ export type Database = {
           status: string | null
           teams_updated: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -93163,6 +94517,7 @@ export type Database = {
           team_abbr: string
           team_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           def_rank_overall?: number | null
@@ -93211,6 +94566,7 @@ export type Database = {
           summary: Json | null
           transcript_path: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_agent_id?: string | null
           channel: string
@@ -93274,6 +94630,7 @@ export type Database = {
           started_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           baseline_have?: number | null
           baseline_total?: number | null
@@ -93309,6 +94666,7 @@ export type Database = {
           state: string | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           boro?: string | null
           city?: string | null
@@ -93343,6 +94701,7 @@ export type Database = {
           osm_area_id: number | null
           state: string | null
         }
+        ComputedFields: never
         Insert: {
           bbox?: Json | null
           borough_id: string
@@ -93396,12 +94755,13 @@ export type Database = {
           total_liabilities: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assets_breakdown?: Json | null
           created_at?: string
           id?: string
           liabilities_breakdown?: Json | null
-          net_worth?: number | null
+          net_worth?: never
           notes?: string | null
           snapshot_date?: string
           total_assets?: number | null
@@ -93413,7 +94773,7 @@ export type Database = {
           created_at?: string
           id?: string
           liabilities_breakdown?: Json | null
-          net_worth?: number | null
+          net_worth?: never
           notes?: string | null
           snapshot_date?: string
           total_assets?: number | null
@@ -93433,6 +94793,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_by?: string | null
           created_at?: string
@@ -93480,6 +94841,7 @@ export type Database = {
           user_id: string | null
           venues: string[] | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           city: string
@@ -93534,6 +94896,7 @@ export type Database = {
           user_name: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_promoter_id?: string | null
           city: string
@@ -93596,6 +94959,7 @@ export type Database = {
           status: string
           total_records: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -93636,6 +95000,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           cleaned_by?: string | null
@@ -93789,6 +95154,7 @@ export type Database = {
           run_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           kept_note_id?: string | null
           note_id: string
@@ -93820,6 +95186,7 @@ export type Database = {
           store_id: string
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           applied?: boolean | null
@@ -93863,6 +95230,7 @@ export type Database = {
           sent_status: Database["public"]["Enums"]["notification_sent_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -93953,7 +95321,7 @@ export type Database = {
           created_at: string
           error: string | null
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           provider: string
           queued_at: string
           recipient: string
@@ -93964,12 +95332,13 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
           error?: string | null
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           provider: string
           queued_at?: string
           recipient: string
@@ -93985,7 +95354,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           provider?: string
           queued_at?: string
           recipient?: string
@@ -94012,6 +95381,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_url?: string | null
           created_at?: string | null
@@ -94063,6 +95433,7 @@ export type Database = {
           terms: Json | null
           viewed: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           document_type: string
@@ -94144,6 +95515,7 @@ export type Database = {
           value_prop_text: string | null
           value_prop_word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           campaign_id?: string | null
@@ -94254,6 +95626,7 @@ export type Database = {
           trend: string | null
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           computation_method: string
           computed_at?: string | null
@@ -94295,6 +95668,7 @@ export type Database = {
           metadata: Json | null
           thread_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -94331,6 +95705,7 @@ export type Database = {
           sender_user_id: string | null
           thread_id: string
         }
+        ComputedFields: never
         Insert: {
           attachments?: Json | null
           body: string
@@ -94371,6 +95746,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           delivered_at?: string
@@ -94419,6 +95795,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           closed_at?: string | null
@@ -94461,6 +95838,7 @@ export type Database = {
           previous_status: Database["public"]["Enums"]["ops_task_status"] | null
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           created_at?: string
@@ -94510,6 +95888,7 @@ export type Database = {
           thread_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           completed_by?: string | null
@@ -94561,10 +95940,11 @@ export type Database = {
           reason: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number: string
           reason?: string | null
           source?: string | null
@@ -94572,7 +95952,7 @@ export type Database = {
         Update: {
           created_at?: string | null
           id?: string
-          phone_last10?: string | null
+          phone_last10?: never
           phone_number?: string
           reason?: string | null
           source?: string | null
@@ -94593,6 +95973,7 @@ export type Database = {
           sender_user_id: string
           vendor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           created_at?: string
@@ -94675,6 +96056,7 @@ export type Database = {
           status: string | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_biker_id?: string | null
@@ -94821,6 +96203,7 @@ export type Database = {
           updated_by: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address_snapshot?: Json | null
           affiliate_id?: string | null
@@ -95044,6 +96427,7 @@ export type Database = {
           org_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           created_at?: string | null
@@ -95087,6 +96471,7 @@ export type Database = {
           invited_role: Database["public"]["Enums"]["org_role"]
           org_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted?: boolean | null
           accepted_at?: string | null
@@ -95133,6 +96518,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -95178,6 +96564,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           billing_email?: string | null
           created_at?: string | null
@@ -95216,6 +96603,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amount?: number | null
@@ -95293,6 +96681,7 @@ export type Database = {
           voicemail_left: boolean | null
           wrap_up_completed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: Json | null
           answered_at?: string | null
@@ -95566,6 +96955,7 @@ export type Database = {
           opt_outs: number | null
           orders_placed: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_call_duration_seconds?: number | null
           avg_confidence?: number | null
@@ -95660,6 +97050,7 @@ export type Database = {
           target_id: string
           vendor_playbook_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_disclosed_identity?: boolean | null
           avg_confidence?: number | null
@@ -95789,6 +97180,7 @@ export type Database = {
           targeting_reason: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           campaign_id: string
@@ -95863,6 +97255,7 @@ export type Database = {
           type_code: string
           type_name: string
         }
+        ComputedFields: never
         Insert: {
           allowed_outcomes?: string[]
           created_at?: string
@@ -95956,6 +97349,7 @@ export type Database = {
           updated_at: string | null
           vendor_playbook_id: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_business_types?: string[] | null
           allowed_playbooks?: string[] | null
@@ -96122,6 +97516,7 @@ export type Database = {
           sms: number | null
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           answered?: number | null
           avg_sentiment?: number | null
@@ -96175,6 +97570,7 @@ export type Database = {
           store_id: string | null
           to_number: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           created_at?: string | null
@@ -96187,7 +97583,7 @@ export type Database = {
           message_body: string
           message_hash?: string | null
           metadata?: Json | null
-          phone_last10?: string | null
+          phone_last10?: never
           provider: Database["public"]["Enums"]["sms_provider"]
           provider_message_id?: string | null
           send_class?: string | null
@@ -96209,7 +97605,7 @@ export type Database = {
           message_body?: string
           message_hash?: string | null
           metadata?: Json | null
-          phone_last10?: string | null
+          phone_last10?: never
           provider?: Database["public"]["Enums"]["sms_provider"]
           provider_message_id?: string | null
           send_class?: string | null
@@ -96236,6 +97632,7 @@ export type Database = {
           recorded_by: string | null
           recording_url: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           campaign_id?: string | null
@@ -96291,6 +97688,7 @@ export type Database = {
           script: Json | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           channel?: string | null
@@ -96435,6 +97833,7 @@ export type Database = {
           store_id: string | null
           text_reply_prob: number | null
         }
+        ComputedFields: never
         Insert: {
           answer_prob?: number | null
           best_time_window?: string | null
@@ -96598,6 +97997,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           campaign_id?: string | null
@@ -96751,6 +98151,7 @@ export type Database = {
           predicted_orders: number | null
           predicted_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           confidence_score?: number | null
@@ -96798,6 +98199,7 @@ export type Database = {
           triggering_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence_index?: number | null
           conversation_id: string
@@ -96853,6 +98255,7 @@ export type Database = {
           outcome: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           call_date?: string | null
           call_score?: number | null
@@ -96915,6 +98318,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           contact_name?: string | null
@@ -96971,6 +98375,7 @@ export type Database = {
           template_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           communication_log_id?: string | null
@@ -97078,6 +98483,7 @@ export type Database = {
           window_end: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -97235,6 +98641,7 @@ export type Database = {
           pitch: string | null
           version: string
         }
+        ComputedFields: never
         Insert: {
           arabic_variant_closing?: string | null
           arabic_variant_opening?: string | null
@@ -97280,6 +98687,7 @@ export type Database = {
           sent_at: string | null
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           call_id?: string | null
           delivered?: boolean | null
@@ -97343,6 +98751,7 @@ export type Database = {
           updated_at: string | null
           what_it_does: string
         }
+        ComputedFields: never
         Insert: {
           auto_disable_at?: string | null
           channel: string
@@ -97385,19 +98794,20 @@ export type Database = {
           cost_cents: number | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           mode: string
           prompt: string
           response: string | null
           scope: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           cost_cents?: number | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           mode?: string
           prompt: string
           response?: string | null
@@ -97409,7 +98819,7 @@ export type Database = {
           cost_cents?: number | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           mode?: string
           prompt?: string
           response?: string | null
@@ -97429,6 +98839,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           business_date?: string | null
           confirmed_at?: string | null
@@ -97462,6 +98873,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           business_date?: string | null
           confirmed_at?: string | null
@@ -97493,6 +98905,7 @@ export type Database = {
           mission_id: string
           performed_by: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -97554,6 +98967,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           ai_reasoning?: string | null
@@ -97636,17 +99050,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -97664,6 +99079,7 @@ export type Database = {
           status: Database["public"]["Enums"]["bet_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number | null
           created_at?: string | null
@@ -97701,6 +99117,7 @@ export type Database = {
           reason: string | null
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date: string
@@ -97738,6 +99155,7 @@ export type Database = {
           status: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           commission_taken?: number | null
@@ -97792,7 +99210,7 @@ export type Database = {
           dispatches_received_30d: number | null
           flags_received_30d: number | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           partner_id: string
           partner_name: string | null
           partner_ratings_avg_30d: number | null
@@ -97804,6 +99222,7 @@ export type Database = {
           snapshot_date: string
           tips_received_30d: number | null
         }
+        ComputedFields: never
         Insert: {
           acceptance_rate_30d?: number | null
           avg_response_time_minutes_30d?: number | null
@@ -97820,7 +99239,7 @@ export type Database = {
           dispatches_received_30d?: number | null
           flags_received_30d?: number | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           partner_id: string
           partner_name?: string | null
           partner_ratings_avg_30d?: number | null
@@ -97848,7 +99267,7 @@ export type Database = {
           dispatches_received_30d?: number | null
           flags_received_30d?: number | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           partner_id?: string
           partner_name?: string | null
           partner_ratings_avg_30d?: number | null
@@ -97878,6 +99297,7 @@ export type Database = {
           status: Database["public"]["Enums"]["promise_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           broken_at?: string | null
           cancelled_at?: string | null
@@ -97932,6 +99352,7 @@ export type Database = {
           store_had_no_sales: boolean | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           applied?: boolean | null
@@ -97972,6 +99393,7 @@ export type Database = {
           staged_at: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           applied?: boolean | null
@@ -98005,6 +99427,7 @@ export type Database = {
           set_at: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           basis?: string | null
           new_value?: string | null
@@ -98034,6 +99457,7 @@ export type Database = {
           provider_response: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempt_no?: number
           created_at?: string
@@ -98085,6 +99509,7 @@ export type Database = {
           provider_transfer_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           amount: number
@@ -98230,6 +99655,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adjustments_amount?: number
           ambassador_id: string
@@ -98315,6 +99741,7 @@ export type Database = {
           id: string
           payout_batch_item_id: string
         }
+        ComputedFields: never
         Insert: {
           commission_ledger_id: string
           id?: string
@@ -98392,6 +99819,7 @@ export type Database = {
           id: string
           payout_batch_id: string
         }
+        ComputedFields: never
         Insert: {
           commission_amount: number
           commission_ledger_id: string
@@ -98516,6 +99944,7 @@ export type Database = {
           payment_status: string | null
           payout_date: string | null
         }
+        ComputedFields: never
         Insert: {
           assignment_fee: number
           bonuses?: number | null
@@ -98591,6 +100020,7 @@ export type Database = {
           pay_period_start: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           base_pay?: number
           bonuses?: number | null
@@ -98647,17 +100077,18 @@ export type Database = {
           created_at: string | null
           deal_id: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           status: string
           store_id: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string | null
           deal_id: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           status?: string
           store_id: string
           total?: number
@@ -98667,7 +100098,7 @@ export type Database = {
           created_at?: string | null
           deal_id?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           status?: string
           store_id?: string
           total?: number
@@ -98822,6 +100253,7 @@ export type Database = {
           updated_at: string
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_payload?: Json | null
           approved_at?: string | null
@@ -98921,6 +100353,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_state?: string | null
@@ -99043,6 +100476,7 @@ export type Database = {
           permission_key: string
           permission_name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           description?: string | null
@@ -99070,6 +100504,7 @@ export type Database = {
           person_id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_by?: string | null
@@ -99108,6 +100543,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -99144,6 +100580,7 @@ export type Database = {
           receipt_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category: string
@@ -99186,6 +100623,7 @@ export type Database = {
           transaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_categorized?: boolean | null
           amount?: number
@@ -99235,6 +100673,7 @@ export type Database = {
           name: string
           slang_level: string | null
         }
+        ComputedFields: never
         Insert: {
           base_tone?: string
           business_id?: string | null
@@ -99289,6 +100728,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_date?: string | null
@@ -99326,6 +100766,7 @@ export type Database = {
           phase5_recommendation: string
           recommendation_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agreed: boolean
           created_at?: string
@@ -99369,15 +100810,16 @@ export type Database = {
           actor_id: string | null
           actor_type: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           actor_id?: string | null
           actor_type?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
         }
         Update: {
@@ -99385,7 +100827,7 @@ export type Database = {
           actor_id?: string | null
           actor_type?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
         }
         Relationships: []
@@ -99398,9 +100840,10 @@ export type Database = {
           last_observed_at: string
           notes: string | null
           observation_count: number
-          pattern_signature: Json
+          pattern_signature: NonNullable<Json>
           pattern_type: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           first_observed_at?: string
@@ -99408,7 +100851,7 @@ export type Database = {
           last_observed_at?: string
           notes?: string | null
           observation_count?: number
-          pattern_signature: Json
+          pattern_signature: NonNullable<Json>
           pattern_type: string
         }
         Update: {
@@ -99418,7 +100861,7 @@ export type Database = {
           last_observed_at?: string
           notes?: string | null
           observation_count?: number
-          pattern_signature?: Json
+          pattern_signature?: NonNullable<Json>
           pattern_type?: string
         }
         Relationships: []
@@ -99434,10 +100877,11 @@ export type Database = {
           processing_time_ms: number | null
           reasoning: string
           recommendation_type: string
-          recommended_action: Json
+          recommended_action: NonNullable<Json>
           resolved_at: string | null
           supporting_evidence: Json | null
         }
+        ComputedFields: never
         Insert: {
           actual_outcome?: string | null
           confidence_score: number
@@ -99448,7 +100892,7 @@ export type Database = {
           processing_time_ms?: number | null
           reasoning: string
           recommendation_type: string
-          recommended_action?: Json
+          recommended_action?: NonNullable<Json>
           resolved_at?: string | null
           supporting_evidence?: Json | null
         }
@@ -99462,7 +100906,7 @@ export type Database = {
           processing_time_ms?: number | null
           reasoning?: string
           recommendation_type?: string
-          recommended_action?: Json
+          recommended_action?: NonNullable<Json>
           resolved_at?: string | null
           supporting_evidence?: Json | null
         }
@@ -99494,6 +100938,7 @@ export type Database = {
           twilio_status: string | null
           who_answered: string | null
         }
+        ComputedFields: never
         Insert: {
           bucket?: string | null
           call_status?: string | null
@@ -99564,6 +101009,7 @@ export type Database = {
           weekend_available: boolean | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           application_status?: string
           approved_photographer_id?: string | null
@@ -99679,6 +101125,7 @@ export type Database = {
           tour_url: string | null
           venue_approved_quote_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           adjustment_amount?: number | null
@@ -99801,6 +101248,7 @@ export type Database = {
           tax_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           charges_enabled?: boolean | null
           created_at?: string
@@ -99851,6 +101299,7 @@ export type Database = {
           payout_id: string | null
           photographer_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           actor_user_id?: string | null
@@ -99901,6 +101350,7 @@ export type Database = {
           photographer_payout_amount: number
           platform_fee: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           gross_job_amount?: number
@@ -99959,6 +101409,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -100032,6 +101483,7 @@ export type Database = {
           quality_score: number | null
           repeat_assignment_score: number | null
         }
+        ComputedFields: never
         Insert: {
           acceptance_rate?: number | null
           avg_rating?: number | null
@@ -100087,6 +101539,7 @@ export type Database = {
           state: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -100159,6 +101612,7 @@ export type Database = {
           travel_fee_base: number | null
           verification_status: string | null
         }
+        ComputedFields: never
         Insert: {
           application_source?: string | null
           average_turnaround_hours?: number | null
@@ -100256,6 +101710,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_result_value?: number | null
           created_at?: string
@@ -100334,6 +101789,7 @@ export type Database = {
           unpinned_at: string | null
           unpinned_by: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_id?: string | null
           id?: string
@@ -100527,6 +101983,7 @@ export type Database = {
           steps: Json | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           alert_sent?: boolean | null
           auto_heal_count?: number | null
@@ -100563,6 +102020,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           cleared_at?: string | null
           prior_city?: string | null
@@ -100587,6 +102045,7 @@ export type Database = {
           platform_name: string
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -100610,6 +102069,7 @@ export type Database = {
           platform_name: string
           platform_type: string
         }
+        ComputedFields: never
         Insert: {
           is_active?: boolean
           platform_key: string
@@ -100641,6 +102101,7 @@ export type Database = {
           status: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_label: string
           action_type: string
@@ -100714,6 +102175,7 @@ export type Database = {
           trigger_data: Json | null
           triggered_by: string | null
         }
+        ComputedFields: never
         Insert: {
           actions_executed?: Json | null
           actions_failed?: Json | null
@@ -100770,6 +102232,7 @@ export type Database = {
           update_content: string
           wins_analyzed: number | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           agent_name?: string | null
@@ -100812,6 +102275,7 @@ export type Database = {
           state_authority_approved: boolean
           style_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string | null
@@ -100892,6 +102356,7 @@ export type Database = {
           track_by_snapshot: string | null
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           computed_units_total: number
           created_at?: string | null
@@ -100968,6 +102433,7 @@ export type Database = {
           received_at: string
           received_by: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           notes?: string | null
@@ -101006,6 +102472,7 @@ export type Database = {
           id: string
           metadata: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -101039,6 +102506,7 @@ export type Database = {
           updated_at: string | null
           variations_created: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_description?: string | null
           approval_user_id?: string | null
@@ -101086,6 +102554,7 @@ export type Database = {
           platform_name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           api_key?: string | null
           connection_status?: string | null
@@ -101115,6 +102584,7 @@ export type Database = {
           sale_price: number | null
           sku: string | null
         }
+        ComputedFields: never
         Insert: {
           buyer_geo?: string | null
           design_id?: string | null
@@ -101156,6 +102626,7 @@ export type Database = {
           platform_ready_versions: Json | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_script_used?: string | null
           ai_voice_used?: string | null
@@ -101196,8 +102667,9 @@ export type Database = {
           policy_id: string
           prev_signature_hash: string | null
           signature_hash: string
-          signature_payload: Json
+          signature_payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id: string
@@ -101207,7 +102679,7 @@ export type Database = {
           policy_id: string
           prev_signature_hash?: string | null
           signature_hash: string
-          signature_payload: Json
+          signature_payload: NonNullable<Json>
         }
         Update: {
           action?: string
@@ -101218,7 +102690,7 @@ export type Database = {
           policy_id?: string
           prev_signature_hash?: string | null
           signature_hash?: string
-          signature_payload?: Json
+          signature_payload?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -101250,6 +102722,7 @@ export type Database = {
           severity: string
           violation_type: string
         }
+        ComputedFields: never
         Insert: {
           affected_entity_id?: string | null
           affected_entity_type?: string | null
@@ -101323,7 +102796,7 @@ export type Database = {
           failure_reason: string
           id: string
           last_error: string | null
-          payload: Json
+          payload: NonNullable<Json>
           payload_hash: string
           portal_type: string
           resolution_notes: string | null
@@ -101334,6 +102807,7 @@ export type Database = {
           signature: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_id: string
           action_type: string
@@ -101344,7 +102818,7 @@ export type Database = {
           failure_reason: string
           id?: string
           last_error?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           payload_hash: string
           portal_type: string
           resolution_notes?: string | null
@@ -101365,7 +102839,7 @@ export type Database = {
           failure_reason?: string
           id?: string
           last_error?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           payload_hash?: string
           portal_type?: string
           resolution_notes?: string | null
@@ -101388,7 +102862,7 @@ export type Database = {
           device_id: string | null
           id: string
           ingested_at: string | null
-          payload: Json
+          payload: NonNullable<Json>
           payload_hash: string
           portal_type: string
           processed_at: string | null
@@ -101402,6 +102876,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_id: string
           action_type: string
@@ -101411,7 +102886,7 @@ export type Database = {
           device_id?: string | null
           id?: string
           ingested_at?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           payload_hash: string
           portal_type: string
           processed_at?: string | null
@@ -101434,7 +102909,7 @@ export type Database = {
           device_id?: string | null
           id?: string
           ingested_at?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           payload_hash?: string
           portal_type?: string
           processed_at?: string | null
@@ -101469,6 +102944,7 @@ export type Database = {
           rate_limit_per_minute: number | null
           requires_signature: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -101504,6 +102980,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -101538,6 +103015,7 @@ export type Database = {
           last_sequence_number: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           id?: string
@@ -101597,6 +103075,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           browser?: string | null
@@ -101687,6 +103166,7 @@ export type Database = {
           token_hash: string
           uses: number
         }
+        ComputedFields: never
         Insert: {
           consumed_at?: string | null
           consumed_by?: string | null
@@ -101841,6 +103321,7 @@ export type Database = {
           request_count: number | null
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           endpoint_name: string
@@ -101887,6 +103368,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           assignment_id?: string | null
@@ -101964,6 +103446,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -102035,6 +103518,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_expires_at?: string
           access_token_hash?: string | null
@@ -102091,6 +103575,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           force_logout_at?: string | null
@@ -102141,6 +103626,7 @@ export type Database = {
           prediction_id: string | null
           sport: string
         }
+        ComputedFields: never
         Insert: {
           ai_predicted_winner: string
           ai_result: string
@@ -102206,6 +103692,7 @@ export type Database = {
           recommended_content: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           ai_reason?: string | null
@@ -102358,6 +103845,7 @@ export type Database = {
           result: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_id?: string | null
           action_taken: string
@@ -102512,6 +104000,7 @@ export type Database = {
           opportunity_threshold: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_recovery_enabled?: boolean
           auto_upsell_enabled?: boolean
@@ -102555,6 +104044,7 @@ export type Database = {
           predicted_product_interest: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           business_id?: string | null
@@ -102701,6 +104191,7 @@ export type Database = {
           risk_factors: Json | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           business_id?: string | null
@@ -102845,6 +104336,7 @@ export type Database = {
           product_id: string | null
           tier: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -102926,6 +104418,7 @@ export type Database = {
           store_id: string | null
           trigger_reason: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           channel?: string | null
@@ -103085,6 +104578,7 @@ export type Database = {
           raw_safe_lbs: number
           recommended_lbs_to_produce: number
         }
+        ComputedFields: never
         Insert: {
           auto_draft_blocked?: boolean
           brand: string
@@ -103132,6 +104626,7 @@ export type Database = {
           unit_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_unit?: string
           base_units_per_unit?: number
@@ -103177,6 +104672,7 @@ export type Database = {
           target_segment: string | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           campaign_id?: string | null
@@ -103252,6 +104748,7 @@ export type Database = {
           target_store_profile: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_pricing_language?: string[] | null
           approved_at?: string | null
@@ -103317,6 +104814,7 @@ export type Database = {
           product_name: string
           units_per_box: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           effective_from: string
@@ -103364,6 +104862,7 @@ export type Database = {
           units_sold_90d: number | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_order_quantity?: number | null
           business_id?: string | null
@@ -103431,6 +104930,7 @@ export type Database = {
           product_id: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -103576,15 +105076,16 @@ export type Database = {
           attribute_name: string
           display_type: string
           id: string
-          options: Json
+          options: NonNullable<Json>
           product_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           attribute_name: string
           display_type?: string
           id?: string
-          options?: Json
+          options?: NonNullable<Json>
           product_id: string
           sort_order?: number
         }
@@ -103592,7 +105093,7 @@ export type Database = {
           attribute_name?: string
           display_type?: string
           id?: string
-          options?: Json
+          options?: NonNullable<Json>
           product_id?: string
           sort_order?: number
         }
@@ -103650,7 +105151,7 @@ export type Database = {
       }
       product_variants: {
         Row: {
-          attributes: Json
+          attributes: NonNullable<Json>
           created_at: string
           id: string
           inventory_qty: number
@@ -103665,8 +105166,9 @@ export type Database = {
           variant_name: string
           weight_oz: number | null
         }
+        ComputedFields: never
         Insert: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           id?: string
           inventory_qty?: number
@@ -103682,7 +105184,7 @@ export type Database = {
           weight_oz?: number | null
         }
         Update: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           id?: string
           inventory_qty?: number
@@ -103756,6 +105258,7 @@ export type Database = {
           last_updated_at: string
           office_id: string | null
         }
+        ComputedFields: never
         Insert: {
           baseline_ratio?: number
           id?: string
@@ -103787,6 +105290,7 @@ export type Database = {
           user_id: string | null
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103866,6 +105370,7 @@ export type Database = {
           user_id: string
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           attempted_action: string
           attempted_resource: string
@@ -103910,12 +105415,13 @@ export type Database = {
           updated_at: string
           wholesale_price_per_box: number | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           created_at?: string
           created_by?: string | null
           id?: string
-          labor_cost?: number | null
+          labor_cost?: never
           labor_hours?: number | null
           labor_rate_per_hour?: number | null
           material_bags_cost?: number | null
@@ -103927,7 +105433,7 @@ export type Database = {
           notes?: string | null
           overhead_pct?: number | null
           retail_price_per_box?: number | null
-          total_material_cost?: number | null
+          total_material_cost?: never
           updated_at?: string
           wholesale_price_per_box?: number | null
         }
@@ -103936,7 +105442,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
-          labor_cost?: number | null
+          labor_cost?: never
           labor_hours?: number | null
           labor_rate_per_hour?: number | null
           material_bags_cost?: number | null
@@ -103948,7 +105454,7 @@ export type Database = {
           notes?: string | null
           overhead_pct?: number | null
           retail_price_per_box?: number | null
-          total_material_cost?: number | null
+          total_material_cost?: never
           updated_at?: string
           wholesale_price_per_box?: number | null
         }
@@ -104014,6 +105520,7 @@ export type Database = {
           variance_stickers: number | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           boxes_completed?: number | null
@@ -104195,14 +105702,15 @@ export type Database = {
           worker_count: number | null
           workers_present: string[] | null
         }
+        ComputedFields: never
         Insert: {
           actual_completion_minutes?: number | null
           avg_sticker_apply_seconds?: number | null
           avg_tube_fill_seconds?: number | null
           bag_weight_grams?: number | null
           batch_date?: string | null
-          boxes_equivalent?: number | null
-          boxes_full?: number | null
+          boxes_equivalent?: never
+          boxes_full?: never
           boxes_produced?: number | null
           brand: string
           changeover_minutes?: number | null
@@ -104231,7 +105739,7 @@ export type Database = {
           labor_per_box_rate_snapshot?: number | null
           locked_at?: string | null
           locked_by?: string | null
-          net_production_minutes?: number | null
+          net_production_minutes?: never
           notes?: string | null
           office_id?: string | null
           produced_by?: string | null
@@ -104261,7 +105769,7 @@ export type Database = {
           total_tubes_used?: number | null
           tube_size?: string | null
           tubes_total?: number | null
-          units_remainder?: number | null
+          units_remainder?: never
           updated_at?: string | null
           variance_notes?: string | null
           variance_tubes?: number | null
@@ -104276,8 +105784,8 @@ export type Database = {
           avg_tube_fill_seconds?: number | null
           bag_weight_grams?: number | null
           batch_date?: string | null
-          boxes_equivalent?: number | null
-          boxes_full?: number | null
+          boxes_equivalent?: never
+          boxes_full?: never
           boxes_produced?: number | null
           brand?: string
           changeover_minutes?: number | null
@@ -104306,7 +105814,7 @@ export type Database = {
           labor_per_box_rate_snapshot?: number | null
           locked_at?: string | null
           locked_by?: string | null
-          net_production_minutes?: number | null
+          net_production_minutes?: never
           notes?: string | null
           office_id?: string | null
           produced_by?: string | null
@@ -104336,7 +105844,7 @@ export type Database = {
           total_tubes_used?: number | null
           tube_size?: string | null
           tubes_total?: number | null
-          units_remainder?: number | null
+          units_remainder?: never
           updated_at?: string | null
           variance_notes?: string | null
           variance_tubes?: number | null
@@ -104380,6 +105888,7 @@ export type Database = {
           updated_at: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           channel: string
@@ -104481,6 +105990,7 @@ export type Database = {
           product_type: string
           shift_label: string | null
         }
+        ComputedFields: never
         Insert: {
           baseline_boxes_per_lb?: number
           baseline_lbs_per_box?: number
@@ -104535,10 +106045,11 @@ export type Database = {
           quantity_produced: number
           total_cost: number
         }
+        ComputedFields: never
         Insert: {
           batch_number?: string | null
           brand?: string | null
-          cost_per_unit?: number | null
+          cost_per_unit?: never
           created_at?: string
           id?: string
           labor_cost?: number | null
@@ -104553,7 +106064,7 @@ export type Database = {
         Update: {
           batch_number?: string | null
           brand?: string | null
-          cost_per_unit?: number | null
+          cost_per_unit?: never
           created_at?: string
           id?: string
           labor_cost?: number | null
@@ -104583,6 +106094,7 @@ export type Database = {
           updated_at: string
           variance_threshold_pct: number
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -104633,6 +106145,7 @@ export type Database = {
           unlocked_by: string | null
           variance_summary: Json | null
         }
+        ComputedFields: never
         Insert: {
           close_date: string
           closed_at?: string | null
@@ -104690,6 +106203,7 @@ export type Database = {
           override_reason: string
           recommended_lbs: number
         }
+        ComputedFields: never
         Insert: {
           acknowledged_by?: string | null
           actual_lbs: number
@@ -104765,6 +106279,7 @@ export type Database = {
           office_id: string
           unassigned_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_to_user_id?: string | null
@@ -104801,6 +106316,7 @@ export type Database = {
           office_id: string | null
           performed_by: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           created_at?: string | null
@@ -104875,6 +106391,7 @@ export type Database = {
           to_state: string
           transitioned_by: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           created_at?: string
@@ -104942,6 +106459,7 @@ export type Database = {
           sample_count: number
           task_type: Database["public"]["Enums"]["worker_task_type"]
         }
+        ComputedFields: never
         Insert: {
           baseline_minutes_per_1000?: number
           id?: string
@@ -104982,6 +106500,7 @@ export type Database = {
           production_date: string | null
           tubes_produced: number | null
         }
+        ComputedFields: never
         Insert: {
           boxes_packed?: number | null
           brand_id?: string | null
@@ -105030,6 +106549,7 @@ export type Database = {
           unit_of_measure: string
           usage_date: string
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           created_at?: string
@@ -105063,6 +106583,7 @@ export type Database = {
           office_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_by?: string | null
@@ -105112,6 +106633,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -105181,6 +106703,7 @@ export type Database = {
           unit_cost: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -105232,6 +106755,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -105281,6 +106805,7 @@ export type Database = {
           tool_type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -105332,6 +106857,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           assigned_at?: string | null
@@ -105382,6 +106908,7 @@ export type Database = {
           updated_at: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           address_line_1?: string | null
@@ -105430,6 +106957,7 @@ export type Database = {
           updated_at: string
           utilities_monthly: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -105481,6 +107009,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -105522,6 +107051,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           batch_number?: string | null
           cost_per_unit?: number | null
@@ -105582,6 +107112,7 @@ export type Database = {
           status: string | null
           worker_count: number | null
         }
+        ComputedFields: never
         Insert: {
           batch_date?: string
           duration_ms?: number | null
@@ -105632,6 +107163,7 @@ export type Database = {
           supplier_name: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cost_per_unit?: number | null
           created_at?: string
@@ -105685,6 +107217,7 @@ export type Database = {
           recommended_reorder_date: string | null
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           confidence_score?: number | null
@@ -105746,6 +107279,7 @@ export type Database = {
           tool_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -105816,6 +107350,7 @@ export type Database = {
           returned_at: string | null
           tool_name: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           issued_at?: string | null
@@ -105856,6 +107391,7 @@ export type Database = {
           started_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           batch_id?: string | null
@@ -105906,6 +107442,7 @@ export type Database = {
           shift_label: string | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           attendance_date?: string | null
           batch_id?: string | null
@@ -106014,6 +107551,7 @@ export type Database = {
           updated_at: string
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -106130,6 +107668,7 @@ export type Database = {
           total_amount: number
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           covered_earnings?: string[]
@@ -106195,6 +107734,7 @@ export type Database = {
           tubes_filled: number | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_sticker_apply_seconds?: number | null
           avg_tube_fill_seconds?: number | null
@@ -106285,6 +107825,7 @@ export type Database = {
           updated_at: string | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           attendance_rate_30d?: number | null
           attendance_rate_7d?: number | null
@@ -106399,6 +107940,7 @@ export type Database = {
           waste_lbs: number | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_rule_applied?: string | null
           bags_cleaned?: number
@@ -106509,6 +108051,7 @@ export type Database = {
           payload_json: Json | null
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           event_at?: string
@@ -106559,6 +108102,7 @@ export type Database = {
           worker_display_name: string | null
           worker_user_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_units_completed?: number
           batch_id?: string | null
@@ -106671,6 +108215,7 @@ export type Database = {
           updated_at: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -106798,6 +108343,7 @@ export type Database = {
           weight_per_unit: number | null
           wholesale_price: number | null
         }
+        ComputedFields: never
         Insert: {
           age_restricted?: boolean | null
           ai_notes?: string | null
@@ -106857,7 +108403,7 @@ export type Database = {
           taxable?: boolean | null
           track_by?: string
           track_inventory?: boolean | null
-          tube_count?: number | null
+          tube_count?: never
           type: string
           unit_type: string
           units_per_box?: number | null
@@ -106926,7 +108472,7 @@ export type Database = {
           taxable?: boolean | null
           track_by?: string
           track_inventory?: boolean | null
-          tube_count?: number | null
+          tube_count?: never
           type?: string
           unit_type?: string
           units_per_box?: number | null
@@ -107087,6 +108633,7 @@ export type Database = {
           wholesaler_id: string | null
           width_in: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_description?: string | null
           ai_description_short?: string | null
@@ -107105,7 +108652,7 @@ export type Database = {
           description?: string | null
           description_generated_at?: string | null
           dimensions?: Json | null
-          dtc_margin_pct?: number | null
+          dtc_margin_pct?: never
           dtc_price_b?: number | null
           flavor_or_variant?: string | null
           geo_blocked_states?: string[] | null
@@ -107162,7 +108709,7 @@ export type Database = {
           specs_verified_by?: string | null
           stackable?: boolean | null
           status?: string | null
-          store_margin_pct?: number | null
+          store_margin_pct?: never
           store_price?: number | null
           store_price_a?: number | null
           store_price_cents?: number | null
@@ -107203,7 +108750,7 @@ export type Database = {
           description?: string | null
           description_generated_at?: string | null
           dimensions?: Json | null
-          dtc_margin_pct?: number | null
+          dtc_margin_pct?: never
           dtc_price_b?: number | null
           flavor_or_variant?: string | null
           geo_blocked_states?: string[] | null
@@ -107260,7 +108807,7 @@ export type Database = {
           specs_verified_by?: string | null
           stackable?: boolean | null
           status?: string | null
-          store_margin_pct?: number | null
+          store_margin_pct?: never
           store_price?: number | null
           store_price_a?: number | null
           store_price_cents?: number | null
@@ -107349,6 +108896,7 @@ export type Database = {
           shirt_size: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -107394,6 +108942,7 @@ export type Database = {
           snapshot_created_at: string
           tube_size: string | null
         }
+        ComputedFields: never
         Insert: {
           bag_weight_grams?: number | null
           batch_id?: string | null
@@ -107466,7 +109015,7 @@ export type Database = {
       }
       promotion_approvals: {
         Row: {
-          approval_payload: Json
+          approval_payload: NonNullable<Json>
           approval_reason: string
           approver_email: string
           approver_id: string
@@ -107475,7 +109024,7 @@ export type Database = {
           id: string
           is_revoked: boolean | null
           is_time_bounded: boolean | null
-          permission_scope: Json
+          permission_scope: NonNullable<Json>
           proposal_id: string
           revocation_reason: string | null
           revoked_at: string | null
@@ -107488,8 +109037,9 @@ export type Database = {
           valid_from: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
-          approval_payload: Json
+          approval_payload: NonNullable<Json>
           approval_reason: string
           approver_email: string
           approver_id: string
@@ -107498,7 +109048,7 @@ export type Database = {
           id?: string
           is_revoked?: boolean | null
           is_time_bounded?: boolean | null
-          permission_scope?: Json
+          permission_scope?: NonNullable<Json>
           proposal_id: string
           revocation_reason?: string | null
           revoked_at?: string | null
@@ -107512,7 +109062,7 @@ export type Database = {
           valid_until?: string | null
         }
         Update: {
-          approval_payload?: Json
+          approval_payload?: NonNullable<Json>
           approval_reason?: string
           approver_email?: string
           approver_id?: string
@@ -107521,7 +109071,7 @@ export type Database = {
           id?: string
           is_revoked?: boolean | null
           is_time_bounded?: boolean | null
-          permission_scope?: Json
+          permission_scope?: NonNullable<Json>
           proposal_id?: string
           revocation_reason?: string | null
           revoked_at?: string | null
@@ -107546,7 +109096,7 @@ export type Database = {
       }
       promotion_sandbox_runs: {
         Row: {
-          baseline_metrics: Json
+          baseline_metrics: NonNullable<Json>
           completed_at: string | null
           compliance_issues: string[] | null
           confidence_variance: number | null
@@ -107558,7 +109108,7 @@ export type Database = {
           improvement_pct: number | null
           outcome_delta: Json | null
           proposal_id: string
-          proposed_metrics: Json
+          proposed_metrics: NonNullable<Json>
           regression_detected: boolean | null
           run_hash: string | null
           safety_violations: number | null
@@ -107567,8 +109117,9 @@ export type Database = {
           status: string
           test_cases_count: number
         }
+        ComputedFields: never
         Insert: {
-          baseline_metrics: Json
+          baseline_metrics: NonNullable<Json>
           completed_at?: string | null
           compliance_issues?: string[] | null
           confidence_variance?: number | null
@@ -107580,7 +109131,7 @@ export type Database = {
           improvement_pct?: number | null
           outcome_delta?: Json | null
           proposal_id: string
-          proposed_metrics: Json
+          proposed_metrics: NonNullable<Json>
           regression_detected?: boolean | null
           run_hash?: string | null
           safety_violations?: number | null
@@ -107590,7 +109141,7 @@ export type Database = {
           test_cases_count?: number
         }
         Update: {
-          baseline_metrics?: Json
+          baseline_metrics?: NonNullable<Json>
           completed_at?: string | null
           compliance_issues?: string[] | null
           confidence_variance?: number | null
@@ -107602,7 +109153,7 @@ export type Database = {
           improvement_pct?: number | null
           outcome_delta?: Json | null
           proposal_id?: string
-          proposed_metrics?: Json
+          proposed_metrics?: NonNullable<Json>
           regression_detected?: boolean | null
           run_hash?: string | null
           safety_violations?: number | null
@@ -107629,11 +109180,12 @@ export type Database = {
           drift_detected: boolean | null
           event_type: string
           id: string
-          metrics_snapshot: Json
+          metrics_snapshot: NonNullable<Json>
           promotion_id: string
           severity: string
           triggered_rollback: boolean | null
         }
+        ComputedFields: never
         Insert: {
           action_taken?: string | null
           anomaly_score?: number | null
@@ -107641,7 +109193,7 @@ export type Database = {
           drift_detected?: boolean | null
           event_type: string
           id?: string
-          metrics_snapshot?: Json
+          metrics_snapshot?: NonNullable<Json>
           promotion_id: string
           severity?: string
           triggered_rollback?: boolean | null
@@ -107653,7 +109205,7 @@ export type Database = {
           drift_detected?: boolean | null
           event_type?: string
           id?: string
-          metrics_snapshot?: Json
+          metrics_snapshot?: NonNullable<Json>
           promotion_id?: string
           severity?: string
           triggered_rollback?: boolean | null
@@ -107680,6 +109232,7 @@ export type Database = {
           related_type: string
           text_note: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           captured_at?: string
@@ -107743,6 +109296,7 @@ export type Database = {
           stat_type: string
           team: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_predicted_side?: string | null
           confidence_score?: number | null
@@ -107815,6 +109369,7 @@ export type Database = {
           stat_type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           box_score_id?: string | null
           comparison_result: string
@@ -107916,6 +109471,7 @@ export type Database = {
           upload_group_id: string | null
           value_score: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_result?: number | null
           batch_id?: string | null
@@ -108025,6 +109581,7 @@ export type Database = {
           start_time: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_of_week: number
@@ -108067,6 +109624,7 @@ export type Database = {
           provider_id: string
           provider_type: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -108104,6 +109662,7 @@ export type Database = {
           tags: string[] | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           before_after_pair_id?: string | null
           caption?: string | null
@@ -108150,6 +109709,7 @@ export type Database = {
           provider_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -108191,6 +109751,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -108232,6 +109793,7 @@ export type Database = {
           service_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_price: number
           category?: string | null
@@ -108282,6 +109844,7 @@ export type Database = {
           provider_id: string
           service_name: string
         }
+        ComputedFields: never
         Insert: {
           allows_custom_quotes?: boolean
           created_at?: string
@@ -108325,6 +109888,7 @@ export type Database = {
           updated_at: string
           view_name: string
         }
+        ComputedFields: never
         Insert: {
           allowed_privileges?: string[]
           created_at?: string
@@ -108350,21 +109914,22 @@ export type Database = {
       public_view_security_probes: {
         Row: {
           created_at: string
-          grant_violations: Json
+          grant_violations: NonNullable<Json>
           id: string
           message: string | null
-          probe_results: Json
+          probe_results: NonNullable<Json>
           ran_at: string
           status: string
           updated_at: string
           views_checked: string[]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          grant_violations?: Json
+          grant_violations?: NonNullable<Json>
           id?: string
           message?: string | null
-          probe_results?: Json
+          probe_results?: NonNullable<Json>
           ran_at?: string
           status?: string
           updated_at?: string
@@ -108372,10 +109937,10 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          grant_violations?: Json
+          grant_violations?: NonNullable<Json>
           id?: string
           message?: string | null
-          probe_results?: Json
+          probe_results?: NonNullable<Json>
           ran_at?: string
           status?: string
           updated_at?: string
@@ -108401,6 +109966,7 @@ export type Database = {
           units_per_box_snapshot: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           computed_units_total?: number | null
           created_at?: string | null
@@ -108461,7 +110027,7 @@ export type Database = {
           id: string
           notes: string | null
           po_number: string | null
-          products: Json
+          products: NonNullable<Json>
           shipping_cost: number | null
           status: string | null
           supplier_id: string | null
@@ -108472,6 +110038,7 @@ export type Database = {
           updated_at: string
           warehouse_location: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -108480,7 +110047,7 @@ export type Database = {
           id?: string
           notes?: string | null
           po_number?: string | null
-          products?: Json
+          products?: NonNullable<Json>
           shipping_cost?: number | null
           status?: string | null
           supplier_id?: string | null
@@ -108499,7 +110066,7 @@ export type Database = {
           id?: string
           notes?: string | null
           po_number?: string | null
-          products?: Json
+          products?: NonNullable<Json>
           shipping_cost?: number | null
           status?: string | null
           supplier_id?: string | null
@@ -108541,6 +110108,7 @@ export type Database = {
           label: string
           result: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -108567,6 +110135,7 @@ export type Database = {
           status: string
           test_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actual: string
@@ -108609,6 +110178,7 @@ export type Database = {
           status: string | null
           what_they_are: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           became_store_id?: string | null
@@ -108656,6 +110226,7 @@ export type Database = {
           product_type: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -108697,6 +110268,7 @@ export type Database = {
           product_type: string
           reserved_lbs: number
         }
+        ComputedFields: never
         Insert: {
           auto_reserved_lbs?: number
           coverage_target_days?: number
@@ -108735,6 +110307,7 @@ export type Database = {
           office_id: string
           total_lbs_available: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_updated_at?: string
@@ -108780,13 +110353,14 @@ export type Database = {
           state: string
           surplus_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           balance_date?: string | null
           case_number?: string | null
           claim_deadline?: string | null
           claimant_name?: string | null
           county: string
-          dedupe_key?: string | null
+          dedupe_key?: never
           id?: never
           parcel_id?: string | null
           promoted_at?: string | null
@@ -108806,7 +110380,7 @@ export type Database = {
           claim_deadline?: string | null
           claimant_name?: string | null
           county?: string
-          dedupe_key?: string | null
+          dedupe_key?: never
           id?: never
           parcel_id?: string | null
           promoted_at?: string | null
@@ -108830,9 +110404,10 @@ export type Database = {
           reasons: string
           reviewed_at: string | null
           reviewer_decision: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
           source_id: string
         }
+        ComputedFields: never
         Insert: {
           flagged_at?: string
           id?: never
@@ -108840,7 +110415,7 @@ export type Database = {
           reasons: string
           reviewed_at?: string | null
           reviewer_decision?: string | null
-          snapshot: Json
+          snapshot: NonNullable<Json>
           source_id: string
         }
         Update: {
@@ -108850,7 +110425,7 @@ export type Database = {
           reasons?: string
           reviewed_at?: string | null
           reviewer_decision?: string | null
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           source_id?: string
         }
         Relationships: []
@@ -108864,11 +110439,12 @@ export type Database = {
           pdf_hash: string | null
           rejected_at: string
           row_index: number | null
-          row_payload: Json
+          row_payload: NonNullable<Json>
           source_id: string
           source_url: string | null
           state: string | null
         }
+        ComputedFields: never
         Insert: {
           county?: string | null
           error_code?: string | null
@@ -108877,7 +110453,7 @@ export type Database = {
           pdf_hash?: string | null
           rejected_at?: string
           row_index?: number | null
-          row_payload: Json
+          row_payload: NonNullable<Json>
           source_id: string
           source_url?: string | null
           state?: string | null
@@ -108890,7 +110466,7 @@ export type Database = {
           pdf_hash?: string | null
           rejected_at?: string
           row_index?: number | null
-          row_payload?: Json
+          row_payload?: NonNullable<Json>
           source_id?: string
           source_url?: string | null
           state?: string | null
@@ -108913,6 +110489,7 @@ export type Database = {
           states: string[] | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           automation_type: string
           completed_at?: string | null
@@ -108955,6 +110532,7 @@ export type Database = {
           sent_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           buyer_id?: string | null
           channel?: string | null
@@ -109007,6 +110585,7 @@ export type Database = {
           property_types: string[] | null
           states: string[] | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           buyer_id?: string | null
@@ -109071,6 +110650,7 @@ export type Database = {
           states: string[] | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           arv_percentage?: number | null
           avg_close_days?: number | null
@@ -109141,6 +110721,7 @@ export type Database = {
           signed_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assignment_fee?: number | null
           buyer_name?: string | null
@@ -109228,6 +110809,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           arv: number
           assignment_fee_actual?: number | null
@@ -109344,7 +110926,7 @@ export type Database = {
           docusign_envelope_id: string | null
           email: string | null
           emails_all: string[] | null
-          emails_detail: Json
+          emails_detail: NonNullable<Json>
           equity_percentage: number | null
           estimated_repairs: number | null
           estimated_value: number | null
@@ -109372,7 +110954,7 @@ export type Database = {
           notes: string | null
           phone: string | null
           phones_all: string[] | null
-          phones_detail: Json
+          phones_detail: NonNullable<Json>
           property_address: string
           property_type: string | null
           raw_payload: Json | null
@@ -109388,6 +110970,7 @@ export type Database = {
           year_built: number | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           appointment_time?: string | null
@@ -109416,7 +110999,7 @@ export type Database = {
           docusign_envelope_id?: string | null
           email?: string | null
           emails_all?: string[] | null
-          emails_detail?: Json
+          emails_detail?: NonNullable<Json>
           equity_percentage?: number | null
           estimated_repairs?: number | null
           estimated_value?: number | null
@@ -109438,13 +111021,13 @@ export type Database = {
           mailing_city?: string | null
           mailing_state?: string | null
           mailing_zip?: string | null
-          mao?: number | null
+          mao?: never
           market_zone?: string | null
           motivation?: string | null
           notes?: string | null
           phone?: string | null
           phones_all?: string[] | null
-          phones_detail?: Json
+          phones_detail?: NonNullable<Json>
           property_address: string
           property_type?: string | null
           raw_payload?: Json | null
@@ -109488,7 +111071,7 @@ export type Database = {
           docusign_envelope_id?: string | null
           email?: string | null
           emails_all?: string[] | null
-          emails_detail?: Json
+          emails_detail?: NonNullable<Json>
           equity_percentage?: number | null
           estimated_repairs?: number | null
           estimated_value?: number | null
@@ -109510,13 +111093,13 @@ export type Database = {
           mailing_city?: string | null
           mailing_state?: string | null
           mailing_zip?: string | null
-          mao?: number | null
+          mao?: never
           market_zone?: string | null
           motivation?: string | null
           notes?: string | null
           phone?: string | null
           phones_all?: string[] | null
-          phones_detail?: Json
+          phones_detail?: NonNullable<Json>
           property_address?: string
           property_type?: string | null
           raw_payload?: Json | null
@@ -109555,6 +111138,7 @@ export type Database = {
           sent_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assignment_fee?: number | null
           buyer_id?: string | null
@@ -109625,6 +111209,7 @@ export type Database = {
           zillow_url: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           arv_estimate?: number | null
@@ -109705,6 +111290,7 @@ export type Database = {
           revenue_mtd: number | null
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_markets?: string[] | null
           calls_today?: number | null
@@ -109749,6 +111335,7 @@ export type Database = {
           task_type: string | null
           va_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -109818,6 +111405,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_url?: string | null
           created_at?: string
@@ -109866,6 +111454,7 @@ export type Database = {
           specialization: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -109904,6 +111493,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consent_rule: string
           contested?: boolean
@@ -109949,6 +111539,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           availability_summary?: string | null
@@ -109957,7 +111548,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           email?: string | null
-          email_norm?: string | null
+          email_norm?: never
           experience_summary?: string | null
           full_name: string
           id?: string
@@ -109967,7 +111558,7 @@ export type Database = {
           notes?: string | null
           onboarding_status?: string
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           qualifications?: string | null
           review_status?: string
           state?: string | null
@@ -109981,7 +111572,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           email?: string | null
-          email_norm?: string | null
+          email_norm?: never
           experience_summary?: string | null
           full_name?: string
           id?: string
@@ -109991,7 +111582,7 @@ export type Database = {
           notes?: string | null
           onboarding_status?: string
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           qualifications?: string | null
           review_status?: string
           state?: string | null
@@ -110019,6 +111610,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applicant_id: string
           application_status?: string
@@ -110112,6 +111704,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_slug?: string | null
           category_id?: string | null
@@ -110172,6 +111765,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -110202,6 +111796,7 @@ export type Database = {
           ip_hash: string
           outcome: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_norm?: string | null
@@ -110231,6 +111826,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -110280,6 +111876,7 @@ export type Database = {
           status: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_suggestion?: string | null
           amount?: number
@@ -110447,6 +112044,7 @@ export type Database = {
           notes: string | null
           recommended_personality_id: string | null
         }
+        ComputedFields: never
         Insert: {
           boro?: string | null
           created_at?: string
@@ -110492,6 +112090,7 @@ export type Database = {
           store_count: number | null
           weekly_volume_estimated: number | null
         }
+        ComputedFields: never
         Insert: {
           active_store_count?: number | null
           avg_driver_health?: number | null
@@ -110551,6 +112150,7 @@ export type Database = {
           target_store_count: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city_cluster?: string[] | null
           code?: string | null
@@ -110601,7 +112201,7 @@ export type Database = {
           is_certified: boolean | null
           json_url: string | null
           log_hashes: string[] | null
-          pack_data: Json
+          pack_data: NonNullable<Json>
           pack_type: string
           pdf_url: string | null
           policy_version: string | null
@@ -110609,6 +112209,7 @@ export type Database = {
           session_ids: string[] | null
           system_mode_at_generation: string | null
         }
+        ComputedFields: never
         Insert: {
           approver_signatures?: Json | null
           business_id?: string | null
@@ -110624,7 +112225,7 @@ export type Database = {
           is_certified?: boolean | null
           json_url?: string | null
           log_hashes?: string[] | null
-          pack_data: Json
+          pack_data: NonNullable<Json>
           pack_type: string
           pdf_url?: string | null
           policy_version?: string | null
@@ -110647,7 +112248,7 @@ export type Database = {
           is_certified?: boolean | null
           json_url?: string | null
           log_hashes?: string[] | null
-          pack_data?: Json
+          pack_data?: NonNullable<Json>
           pack_type?: string
           pdf_url?: string | null
           policy_version?: string | null
@@ -110678,6 +112279,7 @@ export type Database = {
           pii_redacted: boolean | null
           requested_by: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -110732,6 +112334,7 @@ export type Database = {
           task_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           ai_suggested_message?: string | null
@@ -110793,6 +112396,7 @@ export type Database = {
           store_id: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           completed_at?: string | null
@@ -110885,6 +112489,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           category?: string | null
@@ -110911,6 +112516,7 @@ export type Database = {
           price_at_booking: number | null
           quantity: number | null
         }
+        ComputedFields: never
         Insert: {
           addon_id: string
           booking_id: string
@@ -110959,6 +112565,7 @@ export type Database = {
           user_id: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           commission_amount?: number | null
@@ -111018,7 +112625,7 @@ export type Database = {
           geo_lat: number | null
           geo_lng: number | null
           id: string
-          mirror_extra: Json
+          mirror_extra: NonNullable<Json>
           owner_name: string
           phone: string | null
           rating: number | null
@@ -111031,6 +112638,7 @@ export type Database = {
           ut_listing_id: string | null
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           city?: string | null
@@ -111040,7 +112648,7 @@ export type Database = {
           geo_lat?: number | null
           geo_lng?: number | null
           id?: string
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           owner_name: string
           phone?: string | null
           rating?: number | null
@@ -111062,7 +112670,7 @@ export type Database = {
           geo_lat?: number | null
           geo_lng?: number | null
           id?: string
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           owner_name?: string
           phone?: string | null
           rating?: number | null
@@ -111095,6 +112703,7 @@ export type Database = {
           vehicle_type: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean | null
           availability_status?: string | null
@@ -111153,6 +112762,7 @@ export type Database = {
           use_auto_calculation: boolean | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -111225,6 +112835,7 @@ export type Database = {
           weekly_enabled: boolean | null
           weekly_time: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           daily_enabled?: boolean | null
@@ -111267,6 +112878,7 @@ export type Database = {
           projected_out_date: string | null
           recommended_reorder_units: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_units?: number | null
@@ -111300,6 +112912,7 @@ export type Database = {
           revenue_group: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           category_name: string
           created_at?: string
@@ -111328,6 +112941,7 @@ export type Database = {
           metadata: Json | null
           source_system: string
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           created_at?: string
@@ -111356,6 +112970,7 @@ export type Database = {
           source_hash: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           generated_at?: string
           product_id: string
@@ -111427,6 +113042,7 @@ export type Database = {
           enqueued_at: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           enqueued_at?: string
           product_id: string
@@ -111500,6 +113116,7 @@ export type Database = {
           user_id: string
           verified_purchase: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -111540,6 +113157,7 @@ export type Database = {
           resolved_by: string | null
           severity: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string | null
@@ -111591,6 +113209,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           blocked_by?: string | null
           detail?: string | null
@@ -111628,6 +113247,7 @@ export type Database = {
           permission: string
           role_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -111659,7 +113279,7 @@ export type Database = {
           is_active: boolean
           is_first_day: boolean
           role: string
-          screenshots: Json
+          screenshots: NonNullable<Json>
           step_order: number
           title: string
           title_es: string | null
@@ -111667,6 +113287,7 @@ export type Database = {
           version: number
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           content_md?: string
           content_md_es?: string | null
@@ -111675,7 +113296,7 @@ export type Database = {
           is_active?: boolean
           is_first_day?: boolean
           role: string
-          screenshots?: Json
+          screenshots?: NonNullable<Json>
           step_order?: number
           title: string
           title_es?: string | null
@@ -111691,7 +113312,7 @@ export type Database = {
           is_active?: boolean
           is_first_day?: boolean
           role?: string
-          screenshots?: Json
+          screenshots?: NonNullable<Json>
           step_order?: number
           title?: string
           title_es?: string | null
@@ -111712,6 +113333,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_module_ids?: string[]
           created_at?: string
@@ -111741,6 +113363,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -111787,6 +113410,7 @@ export type Database = {
           total_exceptions: number | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_distance_km?: number | null
           actual_duration_minutes?: number | null
@@ -111887,6 +113511,7 @@ export type Database = {
           route_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           checkin_time?: string
           completed?: boolean | null
@@ -111972,6 +113597,7 @@ export type Database = {
           src_id: string | null
           src_table: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           payload?: Json | null
@@ -112002,6 +113628,7 @@ export type Database = {
           updated_at: string
           visit_success_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           average_arrival_delay_minutes?: number | null
           average_service_time_minutes?: number | null
@@ -112088,6 +113715,7 @@ export type Database = {
           total_routes: number | null
           total_stops: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_distance_km?: number | null
           avg_route_duration_minutes?: number | null
@@ -112151,6 +113779,7 @@ export type Database = {
           unpaid_amount: number
           worker_type: string
         }
+        ComputedFields: never
         Insert: {
           completed_stops?: number
           created_at?: string
@@ -112214,6 +113843,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amount?: number | null
@@ -112252,6 +113882,7 @@ export type Database = {
           store_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           client_id: string
@@ -112323,6 +113954,7 @@ export type Database = {
           window_start: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_arrival?: string | null
           actual_departure?: string | null
@@ -112456,6 +114088,7 @@ export type Database = {
           route_suggestion_id: string
           stop_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estimated_minutes?: number | null
@@ -112619,6 +114252,7 @@ export type Database = {
           summary: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           algorithm_version?: string | null
           boro_filter?: string | null
@@ -112683,6 +114317,7 @@ export type Database = {
           store_id: string
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_order?: number
@@ -112720,6 +114355,7 @@ export type Database = {
           updated_at: string
           worker_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -112787,6 +114423,7 @@ export type Database = {
           type: string
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_distance_km?: number | null
           actual_duration_minutes?: number | null
@@ -112897,9 +114534,10 @@ export type Database = {
           id: string
           optimization_score: number | null
           status: string | null
-          stops: Json
+          stops: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           created_at?: string
@@ -112912,7 +114550,7 @@ export type Database = {
           id?: string
           optimization_score?: number | null
           status?: string | null
-          stops?: Json
+          stops?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -112927,7 +114565,7 @@ export type Database = {
           id?: string
           optimization_score?: number | null
           status?: string | null
-          stops?: Json
+          stops?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -112958,6 +114596,7 @@ export type Database = {
           what_to_improve: string | null
           what_went_well: string | null
         }
+        ComputedFields: never
         Insert: {
           call_sid?: string | null
           close_score?: number | null
@@ -113005,6 +114644,7 @@ export type Database = {
           priority: number | null
           trigger_keyword: string
         }
+        ComputedFields: never
         Insert: {
           coaching_card_body: string
           coaching_card_title: string
@@ -113042,6 +114682,7 @@ export type Database = {
           va_id: string | null
           va_name: string
         }
+        ComputedFields: never
         Insert: {
           calls_made?: number | null
           contacts_reached?: number | null
@@ -113084,6 +114725,7 @@ export type Database = {
           updated_at: string | null
           win_count: number | null
         }
+        ComputedFields: never
         Insert: {
           best_response: string
           category?: string | null
@@ -113125,12 +114767,13 @@ export type Database = {
           is_default: boolean | null
           max_duration_seconds: number | null
           name: string
-          structure: Json
+          structure: NonNullable<Json>
           target_intents: string[]
           times_used: number | null
           trigger_keywords: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_tactics?: string[]
           avg_outcome_score?: number | null
@@ -113147,7 +114790,7 @@ export type Database = {
           is_default?: boolean | null
           max_duration_seconds?: number | null
           name: string
-          structure?: Json
+          structure?: NonNullable<Json>
           target_intents?: string[]
           times_used?: number | null
           trigger_keywords?: string[] | null
@@ -113169,7 +114812,7 @@ export type Database = {
           is_default?: boolean | null
           max_duration_seconds?: number | null
           name?: string
-          structure?: Json
+          structure?: NonNullable<Json>
           target_intents?: string[]
           times_used?: number | null
           trigger_keywords?: string[] | null
@@ -113215,6 +114858,7 @@ export type Database = {
           updated_at: string
           zipcode: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_score?: number | null
@@ -113375,6 +115019,7 @@ export type Database = {
           max_order_value_without_approval: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allow_ai_refunds?: boolean | null
           allow_ai_refunds_up_to?: number | null
@@ -113425,7 +115070,7 @@ export type Database = {
           created_by: string | null
           description: string | null
           energy: number | null
-          forbidden_patterns: Json
+          forbidden_patterns: NonNullable<Json>
           formality: number | null
           id: string
           is_active: boolean | null
@@ -113441,6 +115086,7 @@ export type Database = {
           vocabulary_level: string | null
           warmth: number | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -113452,7 +115098,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           energy?: number | null
-          forbidden_patterns?: Json
+          forbidden_patterns?: NonNullable<Json>
           formality?: number | null
           id?: string
           is_active?: boolean | null
@@ -113479,7 +115125,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           energy?: number | null
-          forbidden_patterns?: Json
+          forbidden_patterns?: NonNullable<Json>
           formality?: number | null
           id?: string
           is_active?: boolean | null
@@ -113525,6 +115171,7 @@ export type Database = {
           task_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -113579,6 +115226,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -113632,6 +115280,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -113677,6 +115326,7 @@ export type Database = {
           sport_key: string | null
           total_predictions: number | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_pct?: number | null
           by_tier?: Json | null
@@ -113727,6 +115377,7 @@ export type Database = {
           stake_usd: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_payout?: number | null
           bet_date?: string
@@ -113804,6 +115455,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -113843,6 +115495,7 @@ export type Database = {
           provider: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_threshold_pct?: number | null
           current_month_spend_cents?: number | null
@@ -113878,6 +115531,7 @@ export type Database = {
           response_status: string | null
           run_date: string
         }
+        ComputedFields: never
         Insert: {
           api_calls_made?: number | null
           api_provider: string
@@ -113927,6 +115581,7 @@ export type Database = {
           window_closed_at: string | null
           window_open_at: string | null
         }
+        ComputedFields: never
         Insert: {
           arb_percentage?: number | null
           bet_type?: string | null
@@ -113983,6 +115638,7 @@ export type Database = {
           status: string | null
           steps: Json | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -114025,6 +115681,7 @@ export type Database = {
           unmatched_count: number
           wins: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -114094,6 +115751,7 @@ export type Database = {
           win_count: number | null
           win_rate_pct: number | null
         }
+        ComputedFields: never
         Insert: {
           biggest_loss?: number | null
           biggest_win?: number | null
@@ -114170,6 +115828,7 @@ export type Database = {
           strategy: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_placed?: boolean | null
           composite_score?: number | null
@@ -114240,6 +115899,7 @@ export type Database = {
           user_id: string
           wins: number
         }
+        ComputedFields: never
         Insert: {
           auto_bet_enabled?: boolean
           bankroll?: number
@@ -114295,6 +115955,7 @@ export type Database = {
           updated_at: string | null
           weakest_bet_type: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_clv?: number | null
           best_confidence_tier?: string | null
@@ -114344,6 +116005,7 @@ export type Database = {
           last_updated: string | null
           total_picks: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_accuracy?: number | null
           calibration_score?: number | null
@@ -114375,6 +116037,7 @@ export type Database = {
           normalized_alias: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           alias: string
           capper_id: string
@@ -114425,6 +116088,7 @@ export type Database = {
           win_rate: number | null
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_odds?: number | null
           capper_id: string
@@ -114534,6 +116198,7 @@ export type Database = {
           unsupported: boolean
           unsupported_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_value?: number | null
           alignment_score?: number | null
@@ -114672,6 +116337,7 @@ export type Database = {
           prev_unsupported: boolean | null
           prev_unsupported_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           id: string
@@ -114700,6 +116366,7 @@ export type Database = {
           original_unsupported_reason: string | null
           repointed_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           original_game_date: string
@@ -114734,6 +116401,7 @@ export type Database = {
           wins: number | null
           worst_streak: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_odds?: number | null
           best_streak?: number | null
@@ -114810,6 +116478,7 @@ export type Database = {
           updated_at: string
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           best_market?: string | null
           best_sport?: string | null
@@ -114896,12 +116565,13 @@ export type Database = {
           id: string
           lo_bucket_n: number
           lo_bucket_rate: number | null
-          notes: Json
+          notes: NonNullable<Json>
           sport: string
           win_rate: number
           window_days: number
           wins: number
         }
+        ComputedFields: never
         Insert: {
           all_gates_pass?: boolean
           blocking_gates?: string[]
@@ -114923,7 +116593,7 @@ export type Database = {
           id?: string
           lo_bucket_n?: number
           lo_bucket_rate?: number | null
-          notes?: Json
+          notes?: NonNullable<Json>
           sport: string
           win_rate?: number
           window_days?: number
@@ -114950,7 +116620,7 @@ export type Database = {
           id?: string
           lo_bucket_n?: number
           lo_bucket_rate?: number | null
-          notes?: Json
+          notes?: NonNullable<Json>
           sport?: string
           win_rate?: number
           window_days?: number
@@ -114971,6 +116641,7 @@ export type Database = {
           recorded_at: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           closing_odds?: string | null
           clv_percentage?: number | null
@@ -115025,6 +116696,7 @@ export type Database = {
           top_moneylines: Json | null
           top_props: Json | null
         }
+        ComputedFields: never
         Insert: {
           best_parlay_confidence?: number | null
           briefing_date: string
@@ -115081,6 +116753,7 @@ export type Database = {
           total_capital_required: number | null
           total_stakes: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_profit?: number | null
           bets?: Json | null
@@ -115131,6 +116804,7 @@ export type Database = {
           user_id: string
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           bankroll_end?: number | null
           bankroll_start?: number | null
@@ -115184,6 +116858,7 @@ export type Database = {
           total_records_synced: number | null
           trigger_time: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           duration_seconds?: number | null
@@ -115238,6 +116913,7 @@ export type Database = {
           sample_size: number | null
           trigger_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           adjustments_applied?: Json | null
           ai_weight_after?: number | null
@@ -115293,6 +116969,7 @@ export type Database = {
           team_name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assists_allowed_avg?: number | null
           fantasy_points_allowed?: number | null
@@ -115338,6 +117015,7 @@ export type Database = {
           updated_at: string
           weights_locked: boolean
         }
+        ComputedFields: never
         Insert: {
           ai_weight?: number
           alignment_bonus?: number
@@ -115379,6 +117057,7 @@ export type Database = {
           pick_id: string | null
           result: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           external_result_id?: string | null
@@ -115443,6 +117122,7 @@ export type Database = {
           verified: boolean | null
           winner: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_value?: number | null
           api_provider?: string | null
@@ -115511,6 +117191,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           duration_ms?: number | null
@@ -115563,6 +117244,7 @@ export type Database = {
           rest_days_away: number | null
           rest_days_home: number | null
         }
+        ComputedFields: never
         Insert: {
           ats_record_away?: string | null
           ats_record_home?: string | null
@@ -115627,6 +117309,7 @@ export type Database = {
           updated_at: string | null
           winner: string | null
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           away_team: string
@@ -115687,6 +117370,7 @@ export type Database = {
           updated_at: string | null
           worst_case_loss: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_profit?: number | null
           best_case_profit?: number | null
@@ -115759,6 +117443,7 @@ export type Database = {
           team: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           body_part?: string | null
           expected_return?: string | null
@@ -115816,6 +117501,7 @@ export type Database = {
           signal_tier: string | null
           sport: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           alignment?: string | null
@@ -115891,6 +117577,7 @@ export type Database = {
           steam_move: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_implied_prob?: number | null
@@ -115972,6 +117659,7 @@ export type Database = {
           momentum_indicator: string | null
           quarter: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_live_analysis?: string | null
           ai_live_confidence?: number | null
@@ -116023,6 +117711,7 @@ export type Database = {
           win_rate: number | null
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           auto_weight_enabled?: boolean | null
           avg_odds?: number | null
@@ -116066,7 +117755,7 @@ export type Database = {
           accuracy_pct: number | null
           avg_accuracy_achieved: number | null
           avg_confidence_given: number | null
-          brain_config: Json
+          brain_config: NonNullable<Json>
           calibration_score: number | null
           context_weight: number | null
           correct_predictions: number | null
@@ -116085,11 +117774,12 @@ export type Database = {
           total_predictions: number | null
           weak_accuracy: number | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_pct?: number | null
           avg_accuracy_achieved?: number | null
           avg_confidence_given?: number | null
-          brain_config: Json
+          brain_config: NonNullable<Json>
           calibration_score?: number | null
           context_weight?: number | null
           correct_predictions?: number | null
@@ -116112,7 +117802,7 @@ export type Database = {
           accuracy_pct?: number | null
           avg_accuracy_achieved?: number | null
           avg_confidence_given?: number | null
-          brain_config?: Json
+          brain_config?: NonNullable<Json>
           calibration_score?: number | null
           context_weight?: number | null
           correct_predictions?: number | null
@@ -116150,6 +117840,7 @@ export type Database = {
           total_line: number | null
           under_odds: number | null
         }
+        ComputedFields: never
         Insert: {
           away_odds?: number | null
           away_spread?: number | null
@@ -116216,6 +117907,7 @@ export type Database = {
           sportsdata_prob: number | null
           value_direction: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_sportsbook_prob?: number | null
           betmgm_prob?: number | null
@@ -116304,6 +117996,7 @@ export type Database = {
           variation_number: number | null
           win_probability: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_payout?: number | null
           ai_analysis?: string | null
@@ -116373,6 +118066,7 @@ export type Database = {
           verdict_note: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_value?: number | null
           confidence?: number | null
@@ -116426,7 +118120,7 @@ export type Database = {
           created_at: string | null
           expected_value_10: number | null
           id: string
-          leg_details: Json
+          leg_details: NonNullable<Json>
           legs_count: number
           parlay_multiplier: number | null
           payout_10: number | null
@@ -116437,13 +118131,14 @@ export type Database = {
           payout_50: number | null
           win_probability_pct: number | null
         }
+        ComputedFields: never
         Insert: {
           briefing_id?: string | null
           combined_odds?: number | null
           created_at?: string | null
           expected_value_10?: number | null
           id?: string
-          leg_details: Json
+          leg_details: NonNullable<Json>
           legs_count: number
           parlay_multiplier?: number | null
           payout_10?: number | null
@@ -116460,7 +118155,7 @@ export type Database = {
           created_at?: string | null
           expected_value_10?: number | null
           id?: string
-          leg_details?: Json
+          leg_details?: NonNullable<Json>
           legs_count?: number
           parlay_multiplier?: number | null
           payout_10?: number | null
@@ -116489,7 +118184,7 @@ export type Database = {
           expected_value: number | null
           game_date: string | null
           id: string
-          legs: Json
+          legs: NonNullable<Json>
           legs_lost: number | null
           legs_won: number | null
           name: string | null
@@ -116506,6 +118201,7 @@ export type Database = {
           updated_at: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_payout?: number | null
           combined_confidence?: number | null
@@ -116513,7 +118209,7 @@ export type Database = {
           expected_value?: number | null
           game_date?: string | null
           id?: string
-          legs?: Json
+          legs?: NonNullable<Json>
           legs_lost?: number | null
           legs_won?: number | null
           name?: string | null
@@ -116537,7 +118233,7 @@ export type Database = {
           expected_value?: number | null
           game_date?: string | null
           id?: string
-          legs?: Json
+          legs?: NonNullable<Json>
           legs_lost?: number | null
           legs_won?: number | null
           name?: string | null
@@ -116574,6 +118270,7 @@ export type Database = {
           source: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string
@@ -116638,6 +118335,7 @@ export type Database = {
           turnovers: number | null
           win: boolean | null
         }
+        ComputedFields: never
         Insert: {
           assists?: number | null
           blocks?: number | null
@@ -116707,10 +118405,11 @@ export type Database = {
           player_name: string
           source: string
           sport: string
-          stat_line: Json
+          stat_line: NonNullable<Json>
           team: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_date: string
@@ -116719,11 +118418,11 @@ export type Database = {
           is_home?: boolean | null
           opponent?: string | null
           player_id?: string | null
-          player_key?: string | null
+          player_key?: never
           player_name: string
           source?: string
           sport: string
-          stat_line?: Json
+          stat_line?: NonNullable<Json>
           team?: string | null
           updated_at?: string
         }
@@ -116735,11 +118434,11 @@ export type Database = {
           is_home?: boolean | null
           opponent?: string | null
           player_id?: string | null
-          player_key?: string | null
+          player_key?: never
           player_name?: string
           source?: string
           sport?: string
-          stat_line?: Json
+          stat_line?: NonNullable<Json>
           team?: string | null
           updated_at?: string
         }
@@ -116767,6 +118466,7 @@ export type Database = {
           team: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           draftkings_salary?: number | null
           fanduel_salary?: number | null
@@ -116835,6 +118535,7 @@ export type Database = {
           verified: boolean | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_value?: number | null
           created_at?: string | null
@@ -116893,58 +118594,59 @@ export type Database = {
       }
       sbo_player_season_splits: {
         Row: {
-          away_averages: Json
+          away_averages: NonNullable<Json>
           computed_at: string
           created_at: string
           games_played: number
-          home_averages: Json
+          home_averages: NonNullable<Json>
           id: string
-          last_10_averages: Json
-          last_5_averages: Json
+          last_10_averages: NonNullable<Json>
+          last_5_averages: NonNullable<Json>
           last_game_date: string | null
           player_id: string | null
           player_key: string | null
           player_name: string
           season: string
-          season_averages: Json
+          season_averages: NonNullable<Json>
           sport: string
           team: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          away_averages?: Json
+          away_averages?: NonNullable<Json>
           computed_at?: string
           created_at?: string
           games_played?: number
-          home_averages?: Json
+          home_averages?: NonNullable<Json>
           id?: string
-          last_10_averages?: Json
-          last_5_averages?: Json
+          last_10_averages?: NonNullable<Json>
+          last_5_averages?: NonNullable<Json>
           last_game_date?: string | null
           player_id?: string | null
-          player_key?: string | null
+          player_key?: never
           player_name: string
           season: string
-          season_averages?: Json
+          season_averages?: NonNullable<Json>
           sport: string
           team?: string | null
           updated_at?: string
         }
         Update: {
-          away_averages?: Json
+          away_averages?: NonNullable<Json>
           computed_at?: string
           created_at?: string
           games_played?: number
-          home_averages?: Json
+          home_averages?: NonNullable<Json>
           id?: string
-          last_10_averages?: Json
-          last_5_averages?: Json
+          last_10_averages?: NonNullable<Json>
+          last_5_averages?: NonNullable<Json>
           last_game_date?: string | null
           player_id?: string | null
-          player_key?: string | null
+          player_key?: never
           player_name?: string
           season?: string
-          season_averages?: Json
+          season_averages?: NonNullable<Json>
           sport?: string
           team?: string | null
           updated_at?: string
@@ -116977,6 +118679,7 @@ export type Database = {
           updated_at: string | null
           usage_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           assists_avg?: number | null
           blocks_avg?: number | null
@@ -117039,6 +118742,7 @@ export type Database = {
           status: string
           wallet_address: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -117072,6 +118776,7 @@ export type Database = {
           side: string | null
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           delta?: number | null
           event_time?: string
@@ -117117,6 +118822,7 @@ export type Database = {
           size: number | null
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           condition_id?: string | null
           first_seen_at?: string
@@ -117156,6 +118862,7 @@ export type Database = {
           total_events: number
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_activity?: string | null
@@ -117191,6 +118898,7 @@ export type Database = {
           snapshot_time: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           raw_activity_json?: Json | null
@@ -117238,6 +118946,7 @@ export type Database = {
           updated_at: string | null
           volume_usd: number | null
         }
+        ComputedFields: never
         Insert: {
           away_team_price?: number | null
           category?: string | null
@@ -117325,6 +119034,7 @@ export type Database = {
           volume_24h: number | null
           volume_total: number | null
         }
+        ComputedFields: never
         Insert: {
           away_team?: string | null
           category?: string | null
@@ -117418,6 +119128,7 @@ export type Database = {
           signal_strength: number | null
           volume_used: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -117484,6 +119195,7 @@ export type Database = {
           was_correct: boolean | null
           weights_used: Json | null
         }
+        ComputedFields: never
         Insert: {
           actual_outcome?: string | null
           brain_count?: number | null
@@ -117593,6 +119305,7 @@ export type Database = {
           weak_correct: number | null
           weak_total: number | null
         }
+        ComputedFields: never
         Insert: {
           best_line_max?: number | null
           best_line_min?: number | null
@@ -117648,6 +119361,7 @@ export type Database = {
           prop_b_id: string | null
           reasoning: string | null
         }
+        ComputedFields: never
         Insert: {
           correlation_score?: number | null
           correlation_type?: string | null
@@ -117699,6 +119413,7 @@ export type Database = {
           sport: string | null
           team: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_value?: number | null
           capper_confirmation?: boolean | null
@@ -117775,6 +119490,7 @@ export type Database = {
           stat_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string
@@ -117842,6 +119558,7 @@ export type Database = {
           vs_opponent_games: number | null
           vs_opponent_values: Json | null
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number | null
           created_at?: string | null
@@ -117933,6 +119650,7 @@ export type Database = {
           verified_at: string | null
           was_correct: boolean | null
         }
+        ComputedFields: never
         Insert: {
           actual_result?: string | null
           actual_value?: number | null
@@ -117998,6 +119716,7 @@ export type Database = {
           started_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -118047,6 +119766,7 @@ export type Database = {
           sport: string | null
           stake: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: string | null
           confidence?: number | null
@@ -118103,6 +119823,7 @@ export type Database = {
           updated_at: string | null
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           bet_type?: string | null
           created_at?: string | null
@@ -118151,6 +119872,7 @@ export type Database = {
           top_cappers_count: number
           wallet_alignment_count: number
         }
+        ComputedFields: never
         Insert: {
           capper_alignment_count?: number
           conflict_count?: number
@@ -118193,6 +119915,7 @@ export type Database = {
           stat_type: string | null
           value_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           capper_confidence?: number | null
@@ -118256,6 +119979,7 @@ export type Database = {
           signal_grade: string | null
           sport: string | null
         }
+        ComputedFields: never
         Insert: {
           away_team?: string | null
           combined_confidence?: number | null
@@ -118333,6 +120057,7 @@ export type Database = {
           stake: number
           win_probability: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           expected_value: number
@@ -118383,6 +120108,7 @@ export type Database = {
           related_bet_id: string | null
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           briefing_id?: string | null
           created_at?: string | null
@@ -118436,6 +120162,7 @@ export type Database = {
           phone_number: string
           total_sends: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           auto_send?: boolean | null
@@ -118475,6 +120202,7 @@ export type Database = {
           sent_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           error_message?: string | null
           id?: string
@@ -118528,6 +120256,7 @@ export type Database = {
           total_wins: number | null
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           ai_notes?: string | null
           created_at?: string | null
@@ -118610,6 +120339,7 @@ export type Database = {
           total_predictions: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_rate?: number | null
           context_weight?: number | null
@@ -118663,6 +120393,7 @@ export type Database = {
           user_id: string
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           current_weight?: number | null
           id?: string
@@ -118699,6 +120430,7 @@ export type Database = {
           records_synced: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
@@ -118744,6 +120476,7 @@ export type Database = {
           updated_at: string | null
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           assists_per_game?: number | null
           away_losses?: number | null
@@ -118816,6 +120549,7 @@ export type Database = {
           received_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capper_name?: string | null
           channel_id: string
@@ -118876,6 +120610,7 @@ export type Database = {
           signal_sources: Json | null
           sport: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string | null
@@ -118924,6 +120659,7 @@ export type Database = {
           wallet_address: string
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -118979,6 +120715,7 @@ export type Database = {
           team: string | null
           under_odds: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_direction?: string | null
@@ -119052,6 +120789,7 @@ export type Database = {
           result: string | null
           units_wagered: number | null
         }
+        ComputedFields: never
         Insert: {
           actual_stake?: number | null
           bankroll_after?: number | null
@@ -119086,6 +120824,7 @@ export type Database = {
           is_active: boolean | null
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           account_balance?: number | null
           added_at?: string | null
@@ -119116,6 +120855,7 @@ export type Database = {
           props_entered: number | null
           session_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           entered_by?: string | null
@@ -119150,6 +120890,7 @@ export type Database = {
           tx_hash: string | null
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detected_at?: string
@@ -119201,6 +120942,7 @@ export type Database = {
           units_won: number | null
           worst_pick: string | null
         }
+        ComputedFields: never
         Insert: {
           best_pick?: string | null
           created_at?: string | null
@@ -119252,6 +120994,7 @@ export type Database = {
           week_start: string | null
           worst_sport: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_narrative?: string | null
           best_capper?: string | null
@@ -119314,6 +121057,7 @@ export type Database = {
           stats_weight_after: number | null
           stats_weight_before: number | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_after_projected?: number | null
           accuracy_before?: number | null
@@ -119368,6 +121112,7 @@ export type Database = {
           sbo_component: number
           wallet_component: number
         }
+        ComputedFields: never
         Insert: {
           capper_component?: number
           conflict_penalty?: number
@@ -119410,6 +121155,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -119459,6 +121205,7 @@ export type Database = {
           table_name: string
           version_number: number
         }
+        ComputedFields: never
         Insert: {
           change_description?: string | null
           change_type: string
@@ -119495,6 +121242,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           error_message?: string | null
           finished_at?: string | null
@@ -119529,6 +121277,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consecutive_failures?: number
           county?: string | null
@@ -119573,6 +121322,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category?: string | null
@@ -119633,6 +121383,7 @@ export type Database = {
           verified: boolean | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           armed?: boolean | null
           availability?: Json | null
@@ -119680,6 +121431,7 @@ export type Database = {
           detail: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           at?: string
@@ -119709,6 +121461,7 @@ export type Database = {
           user_id: string | null
           was_denied: boolean | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -119745,6 +121498,7 @@ export type Database = {
           table_name: string
           taken_at: string
         }
+        ComputedFields: never
         Insert: {
           row_count: number
           table_name: string
@@ -119777,6 +121531,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           client_email?: string | null
@@ -119837,6 +121592,7 @@ export type Database = {
           license_type: string
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string | null
@@ -119878,6 +121634,7 @@ export type Database = {
           type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           caption?: string | null
@@ -119907,21 +121664,22 @@ export type Database = {
       sell_through_analytics_events: {
         Row: {
           ambassador_id: string
-          attributes: Json
+          attributes: NonNullable<Json>
           created_at: string
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           event_type: string
           id?: string
         }
         Update: {
           ambassador_id?: string
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: string
           event_type?: string
           id?: string
@@ -119936,6 +121694,7 @@ export type Database = {
           page_context: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string
@@ -119969,6 +121728,7 @@ export type Database = {
           updated_at: string | null
           willingness_to_sell: number | null
         }
+        ComputedFields: never
         Insert: {
           best_time_to_contact?: string | null
           created_at?: string | null
@@ -120022,6 +121782,7 @@ export type Database = {
           score: number
           sentiment: string
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           business_id?: string | null
@@ -120078,6 +121839,7 @@ export type Database = {
           sentinel_status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           approval_note?: string | null
           approved_at?: string | null
@@ -120157,6 +121919,7 @@ export type Database = {
           restored_by: string | null
           severity_at_action: string
         }
+        ComputedFields: never
         Insert: {
           action_hash?: string | null
           action_reason: string
@@ -120252,6 +122015,7 @@ export type Database = {
           thresholds_checked: Json | null
           trigger_event: string | null
         }
+        ComputedFields: never
         Insert: {
           baseline_id?: string | null
           business_id?: string | null
@@ -120321,7 +122085,7 @@ export type Database = {
           active_containments: number
           baseline_stable_hours: number | null
           created_at: string
-          evaluation_snapshot: Json
+          evaluation_snapshot: NonNullable<Json>
           gate_passed: boolean
           id: string
           proposal_id: string
@@ -120330,11 +122094,12 @@ export type Database = {
           sentinel_status: string
           unresolved_drifts: number
         }
+        ComputedFields: never
         Insert: {
           active_containments?: number
           baseline_stable_hours?: number | null
           created_at?: string
-          evaluation_snapshot: Json
+          evaluation_snapshot: NonNullable<Json>
           gate_passed: boolean
           id?: string
           proposal_id: string
@@ -120347,7 +122112,7 @@ export type Database = {
           active_containments?: number
           baseline_stable_hours?: number | null
           created_at?: string
-          evaluation_snapshot?: Json
+          evaluation_snapshot?: NonNullable<Json>
           gate_passed?: boolean
           id?: string
           proposal_id?: string
@@ -120390,6 +122155,7 @@ export type Database = {
           time_since_last_clean_ms: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_baseline_id?: string | null
           active_critical_count?: number | null
@@ -120473,6 +122239,7 @@ export type Database = {
           verification_source: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           admitted_on?: string | null
           attorney_id: string
@@ -120519,6 +122286,7 @@ export type Database = {
           status: string
           task_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           due_at?: string | null
@@ -120559,6 +122327,7 @@ export type Database = {
           pool: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           lead_source: string
@@ -120585,7 +122354,7 @@ export type Database = {
           jurisdiction: string
           next_action: string | null
           notes: string | null
-          outreach_log: Json
+          outreach_log: NonNullable<Json>
           phone: string | null
           priority_tier: string | null
           source: string | null
@@ -120593,6 +122362,7 @@ export type Database = {
           stage: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attorney_name: string
           created_at?: string
@@ -120602,7 +122372,7 @@ export type Database = {
           jurisdiction: string
           next_action?: string | null
           notes?: string | null
-          outreach_log?: Json
+          outreach_log?: NonNullable<Json>
           phone?: string | null
           priority_tier?: string | null
           source?: string | null
@@ -120619,7 +122389,7 @@ export type Database = {
           jurisdiction?: string
           next_action?: string | null
           notes?: string | null
-          outreach_log?: Json
+          outreach_log?: NonNullable<Json>
           phone?: string | null
           priority_tier?: string | null
           source?: string | null
@@ -120640,6 +122410,7 @@ export type Database = {
           signed_at: string | null
           template_version: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_by?: string | null
           artifact_url?: string | null
@@ -120689,6 +122460,7 @@ export type Database = {
           trade_lines_count: number | null
           vendor_purchased_from: string | null
         }
+        ComputedFields: never
         Insert: {
           activation_step_current?: number | null
           annual_reports_current?: boolean | null
@@ -120746,6 +122518,7 @@ export type Database = {
           verified: boolean | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           corp_age_years_available?: string | null
           cost_efficiency_score?: number | null
@@ -120794,6 +122567,7 @@ export type Database = {
           label_id: string
           meta_json: Json | null
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           created_at?: string
@@ -120864,6 +122638,7 @@ export type Database = {
           tracking_number: string | null
           tracking_url: string | null
         }
+        ComputedFields: never
         Insert: {
           carrier?: string | null
           created_at?: string | null
@@ -120933,6 +122708,7 @@ export type Database = {
           quote_id: string | null
           request_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -120983,7 +122759,7 @@ export type Database = {
         Row: {
           click_count: number
           code: string
-          context: Json
+          context: NonNullable<Json>
           created_at: string
           created_by: string | null
           expires_at: string | null
@@ -120995,10 +122771,11 @@ export type Database = {
           session_id: string | null
           target_url: string
         }
+        ComputedFields: never
         Insert: {
           click_count?: number
           code: string
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           expires_at?: string | null
@@ -121013,7 +122790,7 @@ export type Database = {
         Update: {
           click_count?: number
           code?: string
-          context?: Json
+          context?: NonNullable<Json>
           created_at?: string
           created_by?: string | null
           expires_at?: string | null
@@ -121041,6 +122818,7 @@ export type Database = {
           scenario_id: string | null
           simulation_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_outcome?: Json | null
           created_at?: string
@@ -121103,6 +122881,7 @@ export type Database = {
           user_id: string | null
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -121146,6 +122925,7 @@ export type Database = {
           updated_at: string | null
           wins: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           drawdown?: number | null
@@ -121210,6 +122990,7 @@ export type Database = {
           trust_impact_score: number | null
           warnings: string[] | null
         }
+        ComputedFields: never
         Insert: {
           confidence_level?: number | null
           created_at?: string
@@ -121279,6 +123060,7 @@ export type Database = {
           result: string
           test_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           details?: Json | null
@@ -121312,6 +123094,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           close_rate?: number | null
           created_at?: string | null
@@ -121355,6 +123138,7 @@ export type Database = {
           scheduled_time: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           created_at?: string
@@ -121415,6 +123199,7 @@ export type Database = {
           total_contacts: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_name: string
           business_id?: string | null
@@ -121480,6 +123265,7 @@ export type Database = {
           priority_score: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           batch_id?: string | null
@@ -121539,6 +123325,7 @@ export type Database = {
           session_type: string
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_recommendations?: Json | null
           closing_stage?: string | null
@@ -121588,6 +123375,7 @@ export type Database = {
           stage: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           commission_amount?: number | null
@@ -121648,6 +123436,7 @@ export type Database = {
           sent_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempt_number?: number
           channel?: string
@@ -121699,6 +123488,7 @@ export type Database = {
           summary: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           created_at?: string | null
@@ -121764,6 +123554,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_agent_id?: string | null
@@ -121835,6 +123626,7 @@ export type Database = {
           seen: boolean | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -121870,6 +123662,7 @@ export type Database = {
           success_rate: number | null
           trigger_keywords: string[] | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_updated?: string | null
@@ -121905,6 +123698,7 @@ export type Database = {
           state: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           call_attempts?: number | null
@@ -121952,6 +123746,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_amount?: number | null
           created_at?: string | null
@@ -121961,7 +123756,7 @@ export type Database = {
           lead_id?: string | null
           partner_id: string
           payout_status?: string | null
-          status?: string | null
+          status?: never
           updated_at?: string | null
         }
         Update: {
@@ -121973,7 +123768,7 @@ export type Database = {
           lead_id?: string | null
           partner_id?: string
           payout_status?: string | null
-          status?: string | null
+          status?: never
           updated_at?: string | null
         }
         Relationships: [
@@ -122004,6 +123799,7 @@ export type Database = {
           response: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           follow_up_date?: string | null
@@ -122049,6 +123845,7 @@ export type Database = {
           partner_id: string
           revenue_generated: number | null
         }
+        ComputedFields: never
         Insert: {
           appointments_set?: number | null
           avg_deal_value?: number | null
@@ -122097,6 +123894,7 @@ export type Database = {
           tier: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           partner_id: string
@@ -122153,6 +123951,7 @@ export type Database = {
           webhook_endpoint: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_close_rate?: number | null
           avg_deal_size?: number | null
@@ -122224,6 +124023,7 @@ export type Database = {
           roof_estimated_sqft: number | null
           sunlight_score: number | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           confidence_score?: number | null
@@ -122290,6 +124090,7 @@ export type Database = {
           uses_questions: boolean | null
           uses_stories: boolean | null
         }
+        ComputedFields: never
         Insert: {
           avg_caller_satisfaction?: number | null
           business_id?: string | null
@@ -122372,6 +124173,7 @@ export type Database = {
           updated_at: string
           words_spoken: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_phase?: string | null
@@ -122429,6 +124231,7 @@ export type Database = {
           max_words_before_permission: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -122486,6 +124289,7 @@ export type Database = {
           worst_line: number | null
           worst_platform: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_projected_value?: number | null
@@ -122563,6 +124367,7 @@ export type Database = {
           total_under_odds: number | null
           under_odds: number | null
         }
+        ComputedFields: never
         Insert: {
           away_odds?: number | null
           away_team: string
@@ -122652,6 +124457,7 @@ export type Database = {
           uploaded_by: string | null
           validation_notes: string | null
         }
+        ComputedFields: never
         Insert: {
           game_date: string
           id?: string
@@ -122701,6 +124507,7 @@ export type Database = {
           platform_type: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           api_source?: string | null
           created_at?: string | null
@@ -122742,6 +124549,7 @@ export type Database = {
           staff_id: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           created_at?: string | null
@@ -122810,7 +124618,7 @@ export type Database = {
           languages_spoken: string[] | null
           latitude: number | null
           longitude: number | null
-          mirror_extra: Json
+          mirror_extra: NonNullable<Json>
           phone: string | null
           portfolio_photos: string[] | null
           portfolio_videos: string[] | null
@@ -122838,6 +124646,7 @@ export type Database = {
           website: string | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           availability?: Json | null
           available_states?: string[] | null
@@ -122859,7 +124668,7 @@ export type Database = {
           languages_spoken?: string[] | null
           latitude?: number | null
           longitude?: number | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           phone?: string | null
           portfolio_photos?: string[] | null
           portfolio_videos?: string[] | null
@@ -122908,7 +124717,7 @@ export type Database = {
           languages_spoken?: string[] | null
           latitude?: number | null
           longitude?: number | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           phone?: string | null
           portfolio_photos?: string[] | null
           portfolio_videos?: string[] | null
@@ -122949,6 +124758,7 @@ export type Database = {
           reviewer_name: string
           staff_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -122982,10 +124792,10 @@ export type Database = {
       state_rules: {
         Row: {
           created_at: string
-          disabled_formats: Json
-          disabled_platforms: Json
-          enabled_formats: Json
-          enabled_platforms: Json
+          disabled_formats: NonNullable<Json>
+          disabled_platforms: NonNullable<Json>
+          enabled_formats: NonNullable<Json>
+          enabled_platforms: NonNullable<Json>
           id: string
           is_active: boolean
           state_code: string
@@ -122993,12 +124803,13 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          disabled_formats?: Json
-          disabled_platforms?: Json
-          enabled_formats?: Json
-          enabled_platforms?: Json
+          disabled_formats?: NonNullable<Json>
+          disabled_platforms?: NonNullable<Json>
+          enabled_formats?: NonNullable<Json>
+          enabled_platforms?: NonNullable<Json>
           id?: string
           is_active?: boolean
           state_code: string
@@ -123008,10 +124819,10 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          disabled_formats?: Json
-          disabled_platforms?: Json
-          enabled_formats?: Json
-          enabled_platforms?: Json
+          disabled_formats?: NonNullable<Json>
+          disabled_platforms?: NonNullable<Json>
+          enabled_formats?: NonNullable<Json>
+          enabled_platforms?: NonNullable<Json>
           id?: string
           is_active?: boolean
           state_code?: string
@@ -123039,6 +124850,7 @@ export type Database = {
           total_transactions: number | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           account_label?: string | null
           approved_at?: string | null
@@ -123090,6 +124902,7 @@ export type Database = {
           transaction_date: string
           vendor_match: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -123136,6 +124949,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           basis?: string | null
           new_status?: string | null
@@ -123189,6 +125003,7 @@ export type Database = {
           user_id: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ambassador_id?: string | null
@@ -123276,6 +125091,7 @@ export type Database = {
           stores_reported: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_id?: string | null
           created_at?: string
@@ -123368,6 +125184,7 @@ export type Database = {
           source_tubes: number | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           analyzed_at?: string
           analyzed_by?: string | null
@@ -123409,6 +125226,7 @@ export type Database = {
           insight_type: string
           store_master_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: Database["public"]["Enums"]["brand_type"] | null
           created_at?: string | null
@@ -123547,6 +125365,7 @@ export type Database = {
           notes: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_name: string
           ambassador_phone?: string | null
@@ -123556,7 +125375,7 @@ export type Database = {
           end_reason?: string | null
           ended_on?: string | null
           id?: string
-          is_active?: boolean | null
+          is_active?: never
           notes?: string | null
           store_id: string
         }
@@ -123569,7 +125388,7 @@ export type Database = {
           end_reason?: string | null
           ended_on?: string | null
           id?: string
-          is_active?: boolean | null
+          is_active?: never
           notes?: string | null
           store_id?: string
         }
@@ -123603,6 +125422,7 @@ export type Database = {
           updated_at: string | null
           voicemail_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           answer_rate?: number | null
           avg_call_duration?: number | null
@@ -123802,6 +125622,7 @@ export type Database = {
           website: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           applicant_user_id?: string | null
           business_name: string
@@ -123884,6 +125705,7 @@ export type Database = {
           store_id: string
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string | null
           created_at?: string
@@ -123927,6 +125749,7 @@ export type Database = {
           total_spent: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_status?: boolean | null
           brand: Database["public"]["Enums"]["brand_type"]
@@ -124080,6 +125903,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_activated_at?: string | null
           brand_id: string
@@ -124253,6 +126077,7 @@ export type Database = {
           telephone_number_sticker_put_on_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           authorized_retailer_sticker?: boolean | null
           authorized_retailer_sticker_last_seen_at?: string | null
@@ -124448,6 +126273,7 @@ export type Database = {
           text_first: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed_hours_end?: string
           allowed_hours_start?: string
@@ -124601,6 +126427,7 @@ export type Database = {
           total_connects: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           interest_score?: number | null
@@ -124750,6 +126577,7 @@ export type Database = {
           required: boolean | null
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           check_type: string
@@ -124795,6 +126623,7 @@ export type Database = {
           value_number: number | null
           value_text: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           field_key: string
@@ -124841,6 +126670,7 @@ export type Database = {
           summary_notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_biker_id?: string | null
           business_id: string
@@ -124926,6 +126756,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           call_opt_in?: boolean
@@ -125017,6 +126848,7 @@ export type Database = {
           verified_by: string | null
           verified_by_label: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_id: string
           created_at?: string
@@ -125181,6 +127013,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           cadence_status?: string | null
           cadence_updated_at?: string | null
@@ -125442,6 +127275,7 @@ export type Database = {
           reference_type: string | null
           transaction_type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -125482,6 +127316,7 @@ export type Database = {
           total_spent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -125556,6 +127391,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_to?: string | null
@@ -125720,6 +127556,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           extraction_confidence?: number | null
@@ -125754,8 +127591,8 @@ export type Database = {
         Row: {
           calculated_at: string
           created_at: string
-          dimension_explanations: Json
-          dimension_scores: Json
+          dimension_explanations: NonNullable<Json>
+          dimension_scores: NonNullable<Json>
           health_status: string
           id: string
           last_visit_date: string | null
@@ -125764,11 +127601,12 @@ export type Database = {
           total_visits_30d: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           calculated_at?: string
           created_at?: string
-          dimension_explanations?: Json
-          dimension_scores?: Json
+          dimension_explanations?: NonNullable<Json>
+          dimension_scores?: NonNullable<Json>
           health_status?: string
           id?: string
           last_visit_date?: string | null
@@ -125780,8 +127618,8 @@ export type Database = {
         Update: {
           calculated_at?: string
           created_at?: string
-          dimension_explanations?: Json
-          dimension_scores?: Json
+          dimension_explanations?: NonNullable<Json>
+          dimension_scores?: NonNullable<Json>
           health_status?: string
           id?: string
           last_visit_date?: string | null
@@ -125806,6 +127644,7 @@ export type Database = {
           store_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -125966,6 +127805,7 @@ export type Database = {
           store_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           created_at?: string
@@ -126139,6 +127979,7 @@ export type Database = {
           wholesale_status: string | null
           zip: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           assigned_ambassador_id?: string | null
@@ -126229,7 +128070,7 @@ export type Database = {
           personality_notes?: string | null
           personality_profile_id?: string | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_type?: string | null
           phone_verified_at?: string | null
           photo_url?: string | null
@@ -126377,7 +128218,7 @@ export type Database = {
           personality_notes?: string | null
           personality_profile_id?: string | null
           phone?: string | null
-          phone_last10?: string | null
+          phone_last10?: never
           phone_type?: string | null
           phone_verified_at?: string | null
           photo_url?: string | null
@@ -126600,6 +128441,7 @@ export type Database = {
           run_id: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string | null
           new_store_name?: string | null
@@ -126641,6 +128483,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           brand_scope?: string | null
@@ -126868,6 +128711,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assignee?: string | null
           business_id?: string
@@ -127072,6 +128916,7 @@ export type Database = {
           unit_price: number
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           cogs_total?: number | null
           cost_per_box_snapshot?: number | null
@@ -127143,16 +128988,17 @@ export type Database = {
         Row: {
           created_at: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           last_used_at: string | null
           name: string
           total_items: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           last_used_at?: string | null
           name: string
           total_items?: number | null
@@ -127161,7 +129007,7 @@ export type Database = {
         Update: {
           created_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           last_used_at?: string | null
           name?: string
           total_items?: number | null
@@ -127196,6 +129042,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivered_at?: string | null
@@ -127330,6 +129177,7 @@ export type Database = {
           payment_status: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id?: string | null
           created_at?: string | null
@@ -127467,6 +129315,7 @@ export type Database = {
           store_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_by?: string | null
@@ -127623,6 +129472,7 @@ export type Database = {
           store_id: string
           weekly_sales: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_recommendation?: string | null
           communication_score?: number | null
@@ -127704,6 +129554,7 @@ export type Database = {
           invite_id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -127751,6 +129602,7 @@ export type Database = {
           tags: string[] | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           buy_prob_30d?: number | null
@@ -127924,6 +129776,7 @@ export type Database = {
           urgency_score: number | null
           velocity_boxes_per_day: number | null
         }
+        ComputedFields: never
         Insert: {
           average_sellthrough_days?: number | null
           created_at?: string | null
@@ -128031,6 +129884,7 @@ export type Database = {
           store_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address_line1?: string | null
           address_line2?: string | null
@@ -128109,6 +129963,7 @@ export type Database = {
           west_indian_pct: number | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ambassador_action_note?: string | null
@@ -128207,6 +130062,7 @@ export type Database = {
           updated_at: string
           wholesalers_used: string[] | null
         }
+        ComputedFields: never
         Insert: {
           additional_items_wanted?: string | null
           clothing_size?: string | null
@@ -128368,6 +130224,7 @@ export type Database = {
           synced_to_followup: boolean | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string | null
@@ -128559,6 +130416,7 @@ export type Database = {
           tags: string[] | null
           vertical_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_order_value?: number | null
           business_id?: string | null
@@ -128743,6 +130601,7 @@ export type Database = {
           reviewed_by: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -128776,6 +130635,7 @@ export type Database = {
           total_points: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -128843,6 +130703,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           checked_at?: string
@@ -128881,6 +130742,7 @@ export type Database = {
           quantity: number
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -129018,6 +130880,7 @@ export type Database = {
           product_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -129093,6 +130956,7 @@ export type Database = {
           score: number
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -129135,6 +130999,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -129168,6 +131033,7 @@ export type Database = {
           id: string
           store_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -129312,6 +131178,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_renew?: boolean
           created_at?: string
@@ -129394,6 +131261,7 @@ export type Database = {
           transaction_type: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after: number
@@ -129531,6 +131399,7 @@ export type Database = {
           store_id: string
           tube_intel_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           changed_at?: string
@@ -129576,6 +131445,7 @@ export type Database = {
           product_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_by?: string | null
@@ -129685,6 +131555,7 @@ export type Database = {
           switch_quantity: number | null
           tubes_updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           brand_name: string
@@ -129879,6 +131750,7 @@ export type Database = {
           territory: string | null
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estimated_old_tube_quantity?: number
@@ -130023,6 +131895,7 @@ export type Database = {
           store_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -130157,6 +132030,7 @@ export type Database = {
           updated_at: string | null
           vertical_id: string
         }
+        ComputedFields: never
         Insert: {
           allowed_brands?: string[] | null
           can_receive_pitch?: boolean | null
@@ -130313,6 +132187,7 @@ export type Database = {
           visit_type: string
           visited_by: string
         }
+        ComputedFields: never
         Insert: {
           amount_collected?: number | null
           completed_at?: string | null
@@ -130475,6 +132350,7 @@ export type Database = {
           transcript: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           check_card?: Json | null
           confirmed_at?: string | null
@@ -130629,6 +132505,7 @@ export type Database = {
           total_spent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -130699,6 +132576,7 @@ export type Database = {
           store_id: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -130872,6 +132750,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -131100,6 +132979,7 @@ export type Database = {
           visit_risk_level: string | null
           wholesaler_name: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           address_city?: string | null
@@ -131339,6 +133219,7 @@ export type Database = {
           store_id: string
           synced_at: string | null
         }
+        ComputedFields: never
         Insert: {
           master_deleted_at?: string | null
           run_id?: string | null
@@ -131364,6 +133245,7 @@ export type Database = {
           rule_type: string
           violation_action: string | null
         }
+        ComputedFields: never
         Insert: {
           applies_to: string
           business_id?: string | null
@@ -131420,6 +133302,7 @@ export type Database = {
           updated_at: string
           was_rolled_back: boolean | null
         }
+        ComputedFields: never
         Insert: {
           ai_agent_id?: string | null
           ai_reasoning?: string | null
@@ -131503,6 +133386,7 @@ export type Database = {
           training_end_date: string | null
           training_start_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           human_coach_id?: string | null
@@ -131559,6 +133443,7 @@ export type Database = {
           service_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           auto_renew?: boolean | null
@@ -131593,7 +133478,7 @@ export type Database = {
       }
       subscription_plans: {
         Row: {
-          benefits: Json
+          benefits: NonNullable<Json>
           created_at: string
           id: string
           is_active: boolean
@@ -131602,8 +133487,9 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          benefits: Json
+          benefits: NonNullable<Json>
           created_at?: string
           id?: string
           is_active?: boolean
@@ -131613,7 +133499,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          benefits?: Json
+          benefits?: NonNullable<Json>
           created_at?: string
           id?: string
           is_active?: boolean
@@ -131644,6 +133530,7 @@ export type Database = {
           supervisor_user_id: string | null
           total_days: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_boxes_per_worker?: number | null
           composite_index?: number | null
@@ -131707,6 +133594,7 @@ export type Database = {
           supplier_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           applied_at?: string | null
@@ -131767,6 +133655,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           complaint_count?: number | null
           created_at?: string
@@ -131818,10 +133707,11 @@ export type Database = {
           source: string
           supplier_id: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
-          delta_cents?: number | null
+          delta_cents?: never
           id?: string
           new_cost_cents?: number | null
           old_cost_cents?: number | null
@@ -131833,7 +133723,7 @@ export type Database = {
         Update: {
           changed_by?: string | null
           created_at?: string
-          delta_cents?: number | null
+          delta_cents?: never
           id?: string
           new_cost_cents?: number | null
           old_cost_cents?: number | null
@@ -131910,6 +133800,7 @@ export type Database = {
           id: string
           order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           batch_id: string
@@ -131958,6 +133849,7 @@ export type Database = {
           supplier_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           batch_date?: string
           clawback_applied_cents?: number
@@ -132004,6 +133896,7 @@ export type Database = {
           supplier_id: string | null
           unit_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           bulk_cost?: number | null
           category?: string | null
@@ -132055,6 +133948,7 @@ export type Database = {
           resolved_at: string | null
           supplier_id: string
         }
+        ComputedFields: never
         Insert: {
           commission_id?: string | null
           created_at?: string
@@ -132095,6 +133989,7 @@ export type Database = {
           supplier_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_flag_at?: string | null
@@ -132133,6 +134028,7 @@ export type Database = {
           total_spend: number | null
           wechat: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_name?: string | null
@@ -132179,6 +134075,7 @@ export type Database = {
           receiving_notes: string | null
           units_in: number | null
         }
+        ComputedFields: never
         Insert: {
           cost_per_unit?: number | null
           id?: string
@@ -132227,6 +134124,7 @@ export type Database = {
           notes: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           assigned_at?: string | null
@@ -132305,6 +134203,7 @@ export type Database = {
           status: string | null
           years_practice: number | null
         }
+        ComputedFields: never
         Insert: {
           application_source?: string | null
           application_status?: string | null
@@ -132402,6 +134301,7 @@ export type Database = {
           surplus_amount: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agreement_signed_at?: string | null
           amount_received?: number | null
@@ -132422,7 +134322,7 @@ export type Database = {
           id?: string
           lead_id?: string | null
           notes?: string | null
-          our_expected_fee?: number | null
+          our_expected_fee?: never
           our_percentage?: number | null
           property_address?: string | null
           state?: string | null
@@ -132450,7 +134350,7 @@ export type Database = {
           id?: string
           lead_id?: string | null
           notes?: string | null
-          our_expected_fee?: number | null
+          our_expected_fee?: never
           our_percentage?: number | null
           property_address?: string | null
           state?: string | null
@@ -132497,6 +134397,7 @@ export type Database = {
           storage_path: string | null
           surplus_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           case_id?: string | null
@@ -132586,6 +134487,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string
           created_at?: string | null
@@ -132723,6 +134625,7 @@ export type Database = {
           website_sale_type: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_summary?: string | null
@@ -132917,6 +134820,7 @@ export type Database = {
           status: string | null
           total_surplus_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           attorney_fee_amount?: number | null
           business_id?: string
@@ -132991,6 +134895,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           channel?: string | null
@@ -133033,6 +134938,7 @@ export type Database = {
           lead_id: string
           occurred_at: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           content?: string | null
@@ -133073,7 +134979,7 @@ export type Database = {
           lead_score: number
           lead_source: string | null
           license_status: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           metro: string | null
           notes: string | null
           phone: string | null
@@ -133084,6 +134990,7 @@ export type Database = {
           updated_at: string
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           created_at?: string
@@ -133095,7 +135002,7 @@ export type Database = {
           lead_score?: number
           lead_source?: string | null
           license_status?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           metro?: string | null
           notes?: string | null
           phone?: string | null
@@ -133117,7 +135024,7 @@ export type Database = {
           lead_score?: number
           lead_source?: string | null
           license_status?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           metro?: string | null
           notes?: string | null
           phone?: string | null
@@ -133149,6 +135056,7 @@ export type Database = {
           status: string | null
           tier: number | null
         }
+        ComputedFields: never
         Insert: {
           after_dedupe?: number | null
           api_cost_usd?: number | null
@@ -133197,6 +135105,7 @@ export type Database = {
           system_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_phone?: string | null
           alerts_enabled?: boolean
@@ -133233,6 +135142,7 @@ export type Database = {
           severity: string
           throttle_key: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_date?: string
           alert_type: string
@@ -133275,6 +135185,7 @@ export type Database = {
           notes: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -133304,6 +135215,7 @@ export type Database = {
           success: boolean
           system_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: Json | null
@@ -133329,16 +135241,17 @@ export type Database = {
           last_changed_at: string
           last_changed_by: string | null
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           use_canonical_units: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           last_changed_at?: string
           last_changed_by?: string | null
           setting_key: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           use_canonical_units?: boolean | null
         }
         Update: {
@@ -133347,7 +135260,7 @@ export type Database = {
           last_changed_at?: string
           last_changed_by?: string | null
           setting_key?: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           use_canonical_units?: boolean | null
         }
         Relationships: []
@@ -133360,6 +135273,7 @@ export type Database = {
           id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
@@ -133400,6 +135314,7 @@ export type Database = {
           task_id: string | null
           task_type: string
         }
+        ComputedFields: never
         Insert: {
           confidence_at_decision?: number | null
           created_at?: string
@@ -133469,6 +135384,7 @@ export type Database = {
           validated_at: string | null
           validated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           adoption_success_rate?: number | null
           approval_notes?: string | null
@@ -133560,6 +135476,7 @@ export type Database = {
           run_id: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           prior_address?: string | null
           prior_health_status?: string | null
@@ -133604,6 +135521,7 @@ export type Database = {
           term_months: number
           term_sheet_number: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           application_id: string
@@ -133673,6 +135591,7 @@ export type Database = {
           notes: string | null
           territory_address_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           actor_id?: string | null
@@ -133730,6 +135649,7 @@ export type Database = {
           website: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address_type?: string
           city: string
@@ -133859,6 +135779,7 @@ export type Database = {
           reason: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           allowed?: boolean
@@ -133934,6 +135855,7 @@ export type Database = {
           previous_state: Json | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           changed_by: string
@@ -133985,6 +135907,7 @@ export type Database = {
           updated_at: string
           wholesaler_only_verification: boolean
         }
+        ComputedFields: never
         Insert: {
           ai_allowed?: boolean
           commitment_type: Database["public"]["Enums"]["territory_commitment_type"]
@@ -134070,6 +135993,7 @@ export type Database = {
           state: string
           total_found: number
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_by?: string | null
@@ -134107,6 +136031,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alias_label: string
           canonical_label: string
@@ -134137,9 +136062,10 @@ export type Database = {
           target_store_count: number
           total_address_count: number
         }
+        ComputedFields: never
         Insert: {
           city: string
-          completion_percentage?: number | null
+          completion_percentage?: never
           created_at?: string
           id?: string
           name: string
@@ -134150,7 +136076,7 @@ export type Database = {
         }
         Update: {
           city?: string
-          completion_percentage?: number | null
+          completion_percentage?: never
           created_at?: string
           id?: string
           name?: string
@@ -134175,6 +136101,7 @@ export type Database = {
           total_steps: number
           triggered_by: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           current_step?: number
@@ -134224,6 +136151,7 @@ export type Database = {
           playbook_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_by?: string | null
           conditions?: Json | null
@@ -134272,6 +136200,7 @@ export type Database = {
           revenue_impact_estimate: number | null
           tasks_completed: number | null
         }
+        ComputedFields: never
         Insert: {
           boro: string
           business_id?: string | null
@@ -134320,6 +136249,7 @@ export type Database = {
           store_name_guess: string | null
           territory_address_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -134373,6 +136303,7 @@ export type Database = {
           verified_sells_grabba: boolean | null
           verified_sells_tobacco: boolean | null
         }
+        ComputedFields: never
         Insert: {
           candidate_id?: string | null
           created_at?: string
@@ -134448,6 +136379,7 @@ export type Database = {
           territory_address_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to_id?: string | null
           assigned_to_type: string
@@ -134529,6 +136461,7 @@ export type Database = {
           id: string
           max_calls_per_day: number | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           calls_made?: number | null
@@ -134565,6 +136498,7 @@ export type Database = {
           label: string | null
           phone_number: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           business_id: string
@@ -134600,6 +136534,7 @@ export type Database = {
           payload: Json | null
           run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           deleted_at?: string | null
           id: string
@@ -134625,6 +136560,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_status?: string | null
           cart_id?: string | null
@@ -134676,6 +136612,7 @@ export type Database = {
           qty: number | null
           source_system: string
         }
+        ComputedFields: never
         Insert: {
           cart_id: string
           created_at?: string | null
@@ -134726,6 +136663,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -134767,6 +136705,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cart_id?: string | null
           created_at?: string | null
@@ -134807,6 +136746,7 @@ export type Database = {
           trace_mode: string
           trace_request_key: string
         }
+        ComputedFields: never
         Insert: {
           request_lead_id: string
           trace_mode: string
@@ -134829,6 +136769,7 @@ export type Database = {
           requirement_type: string | null
           requirement_value: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -134858,6 +136799,7 @@ export type Database = {
           time_spent_minutes: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           id?: string
@@ -134906,6 +136848,7 @@ export type Database = {
           video_url: string | null
           xp_reward: number | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           content?: string | null
@@ -134943,16 +136886,17 @@ export type Database = {
           explanation: string | null
           id: string
           module_id: string
-          options: Json
+          options: NonNullable<Json>
           question: string
         }
+        ComputedFields: never
         Insert: {
           correct_answer: string
           created_at?: string | null
           explanation?: string | null
           id?: string
           module_id: string
-          options: Json
+          options: NonNullable<Json>
           question: string
         }
         Update: {
@@ -134961,7 +136905,7 @@ export type Database = {
           explanation?: string | null
           id?: string
           module_id?: string
-          options?: Json
+          options?: NonNullable<Json>
           question?: string
         }
         Relationships: [
@@ -135005,6 +136949,7 @@ export type Database = {
           total_orders: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_reasoning?: string | null
           ai_score?: number | null
@@ -135092,6 +137037,7 @@ export type Database = {
           window_end: string | null
           window_start: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_would_have_been_better?: number | null
           ai_would_have_been_worse?: number | null
@@ -135160,6 +137106,7 @@ export type Database = {
           paid_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_id?: string | null
           amount: number
@@ -135214,6 +137161,7 @@ export type Database = {
           total_referrals: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           category?: string | null
@@ -135261,6 +137209,7 @@ export type Database = {
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           booking_id: string
@@ -135336,6 +137285,7 @@ export type Database = {
           vehicle_id: string | null
           vehicle_name: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_expires_at?: string | null
           booking_reference?: string | null
@@ -135479,6 +137429,7 @@ export type Database = {
           submitted_at: string
           vehicle_details: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           booking_id: string
@@ -135549,6 +137500,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           arrival_location?: string | null
           business_id?: string | null
@@ -135620,6 +137572,7 @@ export type Database = {
           responded_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -135671,6 +137624,7 @@ export type Database = {
           notes: string | null
           payment_terms: string | null
         }
+        ComputedFields: never
         Insert: {
           account_status?: string | null
           billing_email?: string | null
@@ -135720,6 +137674,7 @@ export type Database = {
           vehicle_id: string | null
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string | null
@@ -135807,6 +137762,7 @@ export type Database = {
           status: string | null
           total_price: number | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_partner_id?: string | null
@@ -135888,6 +137844,7 @@ export type Database = {
           partner_phone: string | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           declined_at?: string | null
@@ -135934,6 +137891,7 @@ export type Database = {
           status: string | null
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           booking_id?: string | null
@@ -135999,6 +137957,7 @@ export type Database = {
           notes: string | null
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           available_date: string
           created_at?: string | null
@@ -136064,6 +138023,7 @@ export type Database = {
           vehicle_model: string | null
           vehicle_year: number | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           assignment_status?: string
@@ -136073,7 +138033,7 @@ export type Database = {
           duty_status?: string
           email?: string | null
           first_name: string
-          full_name?: string | null
+          full_name?: never
           has_vehicle?: boolean | null
           hired_date?: string | null
           id?: string
@@ -136107,7 +138067,7 @@ export type Database = {
           duty_status?: string
           email?: string | null
           first_name?: string
-          full_name?: string | null
+          full_name?: never
           has_vehicle?: boolean | null
           hired_date?: string | null
           id?: string
@@ -136183,6 +138143,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           business_id?: string | null
@@ -136272,6 +138233,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -136328,6 +138290,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           addon_revenue?: number | null
           check_in: string
@@ -136422,6 +138385,7 @@ export type Database = {
           total_price: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bed_type?: string | null
           created_at?: string
@@ -136480,6 +138444,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_type?: string
           created_at?: string
@@ -136524,6 +138489,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amenities?: string[] | null
@@ -136593,6 +138559,7 @@ export type Database = {
           table_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           color?: string | null
@@ -136655,6 +138622,7 @@ export type Database = {
           status: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           channel: string
@@ -136714,6 +138682,7 @@ export type Database = {
           service_types: string[] | null
           total_jobs: number | null
         }
+        ComputedFields: never
         Insert: {
           asset_category: string
           asset_description?: string | null
@@ -136778,6 +138747,7 @@ export type Database = {
           partner_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           booking_id?: string | null
@@ -136834,7 +138804,7 @@ export type Database = {
           invited_at: string | null
           is_active: boolean
           last_active_at: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           name: string
           notes: string | null
           offers_red_carpet: boolean
@@ -136857,6 +138827,7 @@ export type Database = {
           user_id: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           application_id_external?: string | null
@@ -136877,7 +138848,7 @@ export type Database = {
           invited_at?: string | null
           is_active?: boolean
           last_active_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name: string
           notes?: string | null
           offers_red_carpet?: boolean
@@ -136920,7 +138891,7 @@ export type Database = {
           invited_at?: string | null
           is_active?: boolean
           last_active_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name?: string
           notes?: string | null
           offers_red_carpet?: boolean
@@ -136958,6 +138929,7 @@ export type Database = {
           vehicle_category: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           base_rate: number
           created_at?: string | null
@@ -137025,6 +138997,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string | null
           base_location?: string | null
@@ -137119,6 +139092,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_hold_window_minutes?: number
           created_at?: string
@@ -137171,6 +139145,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           changed_by?: string | null
@@ -137209,6 +139184,7 @@ export type Database = {
           vehicle_id: string | null
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           created_at?: string | null
@@ -137281,6 +139257,7 @@ export type Database = {
           vehicle_class: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           color?: string | null
@@ -137376,6 +139353,7 @@ export type Database = {
           text_hash: string | null
           was_fallback: boolean | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_session_id?: string | null
           business_id?: string | null
@@ -137436,6 +139414,7 @@ export type Database = {
           store_id: string
           tubes_left: number | null
         }
+        ComputedFields: never
         Insert: {
           adjusted_tubes?: number | null
           basis?: string | null
@@ -137478,6 +139457,7 @@ export type Database = {
           store_id: string | null
           tubes_delta: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -137532,6 +139512,7 @@ export type Database = {
           store_id: string | null
           tubes_delta: number
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -137754,6 +139735,7 @@ export type Database = {
           store_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           min_quantity?: number
@@ -137786,6 +139768,7 @@ export type Database = {
           status: string | null
           to_number: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           call_sid?: string | null
@@ -137833,6 +139816,7 @@ export type Database = {
           updated_at: string
           valid: boolean | null
         }
+        ComputedFields: never
         Insert: {
           carrier?: string | null
           checked_on?: string | null
@@ -137865,6 +139849,7 @@ export type Database = {
           entity_type: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           actor_name?: string | null
@@ -137903,6 +139888,7 @@ export type Database = {
           source: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           application_status?: string
           assigned_staff_id?: string | null
@@ -137957,6 +139943,7 @@ export type Database = {
           sale_amount: number
           sale_date: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           commission_amount?: number
@@ -138002,6 +139989,7 @@ export type Database = {
           total_earnings: number
           total_sales: number
         }
+        ComputedFields: never
         Insert: {
           business_unit?: string | null
           created_at?: string
@@ -138057,6 +140045,7 @@ export type Database = {
           program_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           dynasty_business_referred?: string | null
@@ -138099,6 +140088,7 @@ export type Database = {
           staff_override_rate: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_commission_rate?: number
           business_unit: string
@@ -138129,6 +140119,7 @@ export type Database = {
           staff_recruiter_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_commission?: number
           ambassador_id: string
@@ -138182,6 +140173,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -138212,6 +140204,7 @@ export type Database = {
           name: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -138246,6 +140239,7 @@ export type Database = {
           stripe_payment_intent_id: string | null
           stripe_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string | null
@@ -138297,6 +140291,7 @@ export type Database = {
           stripe_customer_id: string | null
           total_donated: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           donor_email?: string | null
@@ -138347,6 +140342,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_awarded?: number | null
           amount_requested?: number | null
@@ -138400,6 +140396,7 @@ export type Database = {
           participants: number
           program_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -138445,6 +140442,7 @@ export type Database = {
           people_count: number | null
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           company_name: string
@@ -138481,6 +140479,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -138519,6 +140518,7 @@ export type Database = {
           override_rate: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_unit: string
           created_at?: string
@@ -138545,6 +140545,7 @@ export type Database = {
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_key: string
           id?: number
@@ -138585,7 +140586,7 @@ export type Database = {
           last_insight_at: string | null
           last_payout_at: string | null
           last_reengagement_at: string | null
-          mirror_extra: Json
+          mirror_extra: NonNullable<Json>
           payout_status: string | null
           performance_tier: string
           phone: string | null
@@ -138614,6 +140615,7 @@ export type Database = {
           why_ambassador: string | null
           youtube_handle: string | null
         }
+        ComputedFields: never
         Insert: {
           active_referral_link?: string | null
           approved_at?: string | null
@@ -138641,7 +140643,7 @@ export type Database = {
           last_insight_at?: string | null
           last_payout_at?: string | null
           last_reengagement_at?: string | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           payout_status?: string | null
           performance_tier?: string
           phone?: string | null
@@ -138697,7 +140699,7 @@ export type Database = {
           last_insight_at?: string | null
           last_payout_at?: string | null
           last_reengagement_at?: string | null
-          mirror_extra?: Json
+          mirror_extra?: NonNullable<Json>
           payout_status?: string | null
           performance_tier?: string
           phone?: string | null
@@ -138737,6 +140739,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           business_id?: string | null
@@ -138765,6 +140768,7 @@ export type Database = {
           order_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           business_id?: string | null
@@ -138796,6 +140800,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           content?: string | null
@@ -138831,6 +140836,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           business_id: string
@@ -138872,6 +140878,7 @@ export type Database = {
           sender_phone: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence_score?: number | null
           ai_suggested_contact_id?: string | null
@@ -138939,6 +140946,7 @@ export type Database = {
           target_table: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_count?: number | null
@@ -138990,6 +140998,7 @@ export type Database = {
           savings_display: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bundle_name: string
           bundle_price: number
@@ -139035,6 +141044,7 @@ export type Database = {
           upsell_rule_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bundle_id?: string | null
           cart_id?: string | null
@@ -139101,6 +141111,7 @@ export type Database = {
           upsell_service_id: string
           upsell_type: string
         }
+        ComputedFields: never
         Insert: {
           conversion_rate?: number
           created_at?: string
@@ -139158,6 +141169,7 @@ export type Database = {
           name: string
           state: string
         }
+        ComputedFields: never
         Insert: {
           name: string
           state: string
@@ -139175,6 +141187,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_id: string
           earned_at?: string | null
@@ -139207,7 +141220,7 @@ export type Database = {
       user_behavior_profile: {
         Row: {
           avg_spend: number
-          booking_time_patterns: Json
+          booking_time_patterns: NonNullable<Json>
           created_at: string
           id: string
           location: string | null
@@ -139217,9 +141230,10 @@ export type Database = {
           user_id: string
           vip_status: boolean
         }
+        ComputedFields: never
         Insert: {
           avg_spend?: number
-          booking_time_patterns?: Json
+          booking_time_patterns?: NonNullable<Json>
           created_at?: string
           id?: string
           location?: string | null
@@ -139231,7 +141245,7 @@ export type Database = {
         }
         Update: {
           avg_spend?: number
-          booking_time_patterns?: Json
+          booking_time_patterns?: NonNullable<Json>
           created_at?: string
           id?: string
           location?: string | null
@@ -139250,6 +141264,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string | null
@@ -139292,6 +141307,7 @@ export type Database = {
           revoked_by: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_user_id?: string | null
@@ -139461,6 +141477,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -139502,6 +141519,7 @@ export type Database = {
           role_name: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -139544,6 +141562,7 @@ export type Database = {
           user_id: string
           user_state: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_state_update?: string
@@ -139569,6 +141588,7 @@ export type Database = {
           store_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -139697,6 +141717,7 @@ export type Database = {
           id: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string | null
@@ -139720,19 +141741,20 @@ export type Database = {
           confidence_score: number | null
           created_at: string
           data_type: string
-          extracted_data: Json
+          extracted_data: NonNullable<Json>
           id: string
           ingestion_job_id: string
           partner_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           applied_to_id?: string | null
           applied_to_table?: string | null
           confidence_score?: number | null
           created_at?: string
           data_type: string
-          extracted_data?: Json
+          extracted_data?: NonNullable<Json>
           id?: string
           ingestion_job_id: string
           partner_id: string
@@ -139744,7 +141766,7 @@ export type Database = {
           confidence_score?: number | null
           created_at?: string
           data_type?: string
-          extracted_data?: Json
+          extracted_data?: NonNullable<Json>
           id?: string
           ingestion_job_id?: string
           partner_id?: string
@@ -139784,6 +141806,7 @@ export type Database = {
           updated_at: string
           upsell_score: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_description?: string | null
           ai_highlights?: Json | null
@@ -139839,6 +141862,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -139885,6 +141909,7 @@ export type Database = {
           suggestion_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           action_data?: Json | null
           created_at?: string
@@ -139929,6 +141954,7 @@ export type Database = {
           priority: number | null
           severity: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           created_at?: string
@@ -139977,6 +142003,7 @@ export type Database = {
           payout_reference: string | null
           payout_status: string
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           business_slug?: string | null
@@ -140058,6 +142085,7 @@ export type Database = {
           updated_at: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           ai_dm_message?: string | null
           ai_email_message?: string | null
@@ -140158,6 +142186,7 @@ export type Database = {
           status: string
           visitor_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           business_slug?: string | null
@@ -140220,6 +142249,7 @@ export type Database = {
           updated_at: string
           warn_pct: number
         }
+        ComputedFields: never
         Insert: {
           auto_paused?: boolean
           auto_paused_at?: string | null
@@ -140276,6 +142306,7 @@ export type Database = {
           sku: string | null
           state: string | null
         }
+        ComputedFields: never
         Insert: {
           capped?: boolean | null
           category?: string | null
@@ -140331,6 +142362,7 @@ export type Database = {
           status: string | null
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -140379,6 +142411,7 @@ export type Database = {
           total_outreach_sent: number | null
           total_runs: number | null
         }
+        ComputedFields: never
         Insert: {
           api_connected?: boolean | null
           api_required?: string | null
@@ -140433,6 +142466,7 @@ export type Database = {
           vendor_id: string
           vendor_payout: number | null
         }
+        ComputedFields: never
         Insert: {
           cancellation_reason?: string | null
           created_at?: string | null
@@ -140511,6 +142545,7 @@ export type Database = {
           updated_at: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color_hex?: string | null
           active?: boolean | null
@@ -140587,6 +142622,7 @@ export type Database = {
           updated_at: string | null
           white_label_requested: boolean | null
         }
+        ComputedFields: never
         Insert: {
           approved_mockup_url?: string | null
           branding_fee?: number | null
@@ -140660,6 +142696,7 @@ export type Database = {
           phone: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           best_time?: string | null
           budget?: string | null
@@ -140699,6 +142736,7 @@ export type Database = {
           items: Json | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -140733,6 +142771,7 @@ export type Database = {
           status: string
           total_cost: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estimated_delivery_days?: number | null
@@ -140779,6 +142818,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -140817,6 +142857,7 @@ export type Database = {
           lead_id: string | null
           note: string
         }
+        ComputedFields: never
         Insert: {
           business?: string
           contact_kind: string
@@ -140930,6 +142971,7 @@ export type Database = {
           total_sent: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           audience_type: string
           channel: string
@@ -140986,9 +143028,10 @@ export type Database = {
           updated_at: string | null
           white_label_count: number | null
         }
+        ComputedFields: never
         Insert: {
           branded_count?: number | null
-          branding_adoption_pct?: number | null
+          branding_adoption_pct?: never
           category_id: string
           id?: string
           kit_names?: string[] | null
@@ -140999,7 +143042,7 @@ export type Database = {
         }
         Update: {
           branded_count?: number | null
-          branding_adoption_pct?: number | null
+          branding_adoption_pct?: never
           category_id?: string
           id?: string
           kit_names?: string[] | null
@@ -141030,6 +143073,7 @@ export type Database = {
           status: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           category_id: string
@@ -141075,6 +143119,7 @@ export type Database = {
           revenue: number | null
           supplier_performance_avg: number | null
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string | null
@@ -141125,6 +143170,7 @@ export type Database = {
           tier_retail_price: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_selling_price?: number | null
           avg_supplier_cost?: number | null
@@ -141132,7 +143178,7 @@ export type Database = {
           competitor_price_high?: number | null
           competitor_price_low?: number | null
           id?: string
-          margin_pct?: number | null
+          margin_pct?: never
           pricing_strategy?: string | null
           tier_bulk_price?: number | null
           tier_business_price?: number | null
@@ -141147,7 +143193,7 @@ export type Database = {
           competitor_price_high?: number | null
           competitor_price_low?: number | null
           id?: string
-          margin_pct?: number | null
+          margin_pct?: never
           pricing_strategy?: string | null
           tier_bulk_price?: number | null
           tier_business_price?: number | null
@@ -141189,6 +143235,7 @@ export type Database = {
           volume_commitment_period: string | null
           volume_commitment_units: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_unit_cost?: number | null
           category_id: string
@@ -141283,6 +143330,7 @@ export type Database = {
           staffing_included: boolean | null
           tasting_available: boolean | null
         }
+        ComputedFields: never
         Insert: {
           beverage_packages?: Json | null
           courses?: Json | null
@@ -141358,6 +143406,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -141398,6 +143447,7 @@ export type Database = {
           total_score: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           branding_potential?: number | null
           category_name: string
@@ -141410,7 +143460,7 @@ export type Database = {
           priority_level?: string | null
           repeat_frequency?: number | null
           status?: string | null
-          total_score?: number | null
+          total_score?: never
           updated_at?: string | null
         }
         Update: {
@@ -141425,7 +143475,7 @@ export type Database = {
           priority_level?: string | null
           repeat_frequency?: number | null
           status?: string | null
-          total_score?: number | null
+          total_score?: never
           updated_at?: string | null
         }
         Relationships: []
@@ -141460,6 +143510,7 @@ export type Database = {
           updated_at: string | null
           vendor_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_plan?: Json | null
           budget?: string | null
@@ -141534,6 +143585,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           city?: string | null
@@ -141581,6 +143633,7 @@ export type Database = {
           toptier_vehicle_class: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           created_at?: string | null
@@ -141642,6 +143695,7 @@ export type Database = {
           updated_at: string
           venue_preference: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_recommendations?: Json | null
           budget_max?: number | null
@@ -141714,6 +143768,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_check_in?: string | null
           actual_check_out?: string | null
@@ -141788,6 +143843,7 @@ export type Database = {
           venue_address: string | null
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           business_slug?: string
           client_email?: string | null
@@ -141852,6 +143908,7 @@ export type Database = {
           upgrades: Json | null
           vendor_ids: string[] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_request_id?: string | null
@@ -141915,6 +143972,7 @@ export type Database = {
           staff_found: number | null
           venues_found: number | null
         }
+        ComputedFields: never
         Insert: {
           ambassadors_found?: number | null
           business_owners_found?: number | null
@@ -141969,6 +144027,7 @@ export type Database = {
           reviewer_notes: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           change_details?: Json | null
           change_summary: string
@@ -142016,6 +144075,7 @@ export type Database = {
           trigger_type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           category_id?: string | null
@@ -142069,6 +144129,7 @@ export type Database = {
           total_paid: number | null
           tracking_number: string | null
         }
+        ComputedFields: never
         Insert: {
           branding_notes?: string | null
           branding_tier?: string | null
@@ -142111,6 +144172,7 @@ export type Database = {
           updated_at: string
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           confirmed_by_supplier?: boolean
           created_at?: string
@@ -142148,6 +144210,7 @@ export type Database = {
           status: string | null
           total_leads_pulled: number | null
         }
+        ComputedFields: never
         Insert: {
           api_key_configured?: boolean | null
           config?: Json | null
@@ -142206,6 +144269,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_outreach_message?: string | null
@@ -142284,6 +144348,7 @@ export type Database = {
           vendor_edits: Json | null
           wizard_step: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_classifications?: Json | null
           ai_draft?: Json | null
@@ -142362,6 +144427,7 @@ export type Database = {
           updated_at: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated_description?: string | null
           ai_quality_score?: number | null
@@ -142449,6 +144515,7 @@ export type Database = {
           phase: number
           state: string
         }
+        ComputedFields: never
         Insert: {
           latitude?: number | null
           longitude?: number | null
@@ -142488,6 +144555,7 @@ export type Database = {
           updated_at: string
           vendor_payout_status: string | null
         }
+        ComputedFields: never
         Insert: {
           balance_due?: number | null
           created_at?: string
@@ -142573,6 +144641,7 @@ export type Database = {
           to_number: string | null
           twilio_sid: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           channel: string
@@ -142635,6 +144704,7 @@ export type Database = {
           performed_by: string | null
           template_name: string | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -142745,6 +144815,7 @@ export type Database = {
           status: string | null
           step_number: number | null
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           clicked_at?: string | null
@@ -142799,6 +144870,7 @@ export type Database = {
           sort_order: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -142873,6 +144945,7 @@ export type Database = {
           revenue: number | null
           views: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_response_time_hours?: number | null
           bookings?: number | null
@@ -142919,6 +144992,7 @@ export type Database = {
           time_end: string | null
           time_start: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string | null
@@ -142975,6 +145049,7 @@ export type Database = {
           total: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           customer_email?: string | null
@@ -143056,6 +145131,7 @@ export type Database = {
           outreach_weight: number
           search_terms: string[]
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_group: string
@@ -143095,6 +145171,7 @@ export type Database = {
           theme_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           color_palette?: Json | null
@@ -143156,6 +145233,7 @@ export type Database = {
           thumbnail_url: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_tags?: Json | null
           album?: string | null
@@ -143225,6 +145303,7 @@ export type Database = {
           partner_id: string
           price_type: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           category?: string | null
@@ -143289,6 +145368,7 @@ export type Database = {
           partner_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -143348,6 +145428,7 @@ export type Database = {
           teardown_included: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creative_type?: string | null
@@ -143406,6 +145487,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
           created_at?: string | null
@@ -143457,6 +145539,7 @@ export type Database = {
           peak_pricing: boolean | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           available_date: string
           created_at?: string | null
@@ -143504,6 +145587,7 @@ export type Database = {
           thumbnail_url: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_tags?: Json | null
           caption?: string | null
@@ -143579,6 +145663,7 @@ export type Database = {
           travel_fee_rules: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           alcohol_provided?: boolean | null
           alcohol_service_capability?: boolean | null
@@ -143662,6 +145747,7 @@ export type Database = {
           title: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_classification?: string | null
           category?: string | null
@@ -143731,6 +145817,7 @@ export type Database = {
           spice_level: number | null
           upgrade_price: number | null
         }
+        ComputedFields: never
         Insert: {
           allergens?: string[] | null
           category?: string | null
@@ -143789,6 +145876,7 @@ export type Database = {
           service_style: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           created_at?: string | null
@@ -143849,6 +145937,7 @@ export type Database = {
           source_lead_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -143971,6 +146060,7 @@ export type Database = {
           price: number | null
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           add_ons?: Json | null
           compared_value?: number | null
@@ -144053,6 +146143,7 @@ export type Database = {
           user_id: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: Json | null
           business_name: string
@@ -144260,6 +146351,7 @@ export type Database = {
           rental_item_id: string
           thumbnail_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_tags?: Json | null
           created_at?: string | null
@@ -144322,6 +146414,7 @@ export type Database = {
           subcategory: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_tags?: Json | null
           category?: string | null
@@ -144404,6 +146497,7 @@ export type Database = {
           package_price: number | null
           partner_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -144461,6 +146555,7 @@ export type Database = {
           setup_policy: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name?: string
           created_at?: string | null
@@ -144522,6 +146617,7 @@ export type Database = {
           reserved_to: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string | null
@@ -144572,6 +146668,7 @@ export type Database = {
           updated_at: string | null
           upgrade_paths: Json | null
         }
+        ComputedFields: never
         Insert: {
           base_price?: number | null
           created_at?: string | null
@@ -144638,6 +146735,7 @@ export type Database = {
           service_name: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           add_ons?: Json | null
           base_price?: number | null
@@ -144694,6 +146792,7 @@ export type Database = {
           status: string | null
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           available_date: string
           created_at?: string | null
@@ -144749,6 +146848,7 @@ export type Database = {
           title: string | null
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_tags?: Json | null
           caption?: string | null
@@ -144811,6 +146911,7 @@ export type Database = {
           space_id: string | null
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           add_on_options?: Json | null
           created_at?: string | null
@@ -144901,6 +147002,7 @@ export type Database = {
           website: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_features?: Json | null
           alcohol_policy?: string | null
@@ -145017,6 +147119,7 @@ export type Database = {
           standing_capacity: number | null
           venue_id: string
         }
+        ComputedFields: never
         Insert: {
           amenities?: Json | null
           created_at?: string | null
@@ -145094,6 +147197,7 @@ export type Database = {
           website: string | null
           years_in_business: number | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_line1?: string | null
@@ -145174,6 +147278,7 @@ export type Database = {
           stripe_payment_intent_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string | null
@@ -145224,6 +147329,7 @@ export type Database = {
           shipping_reviewed: boolean | null
           supplier_id: string
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string | null
           approved_by?: string | null
@@ -145284,6 +147390,7 @@ export type Database = {
           slug: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean | null
@@ -145318,6 +147425,7 @@ export type Database = {
           suppliers_found: number | null
           target_unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -145392,6 +147500,7 @@ export type Database = {
           vendor_owner_id: string | null
           visual_appeal_score: number | null
         }
+        ComputedFields: never
         Insert: {
           auto_order_enabled?: boolean | null
           category: string
@@ -145511,6 +147620,7 @@ export type Database = {
           state: string | null
           user_type: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -145546,6 +147656,7 @@ export type Database = {
           promo_code: string | null
           start_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           discount_percent?: number | null
@@ -145580,6 +147691,7 @@ export type Database = {
           total_sales: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -145617,6 +147729,7 @@ export type Database = {
           state: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           city?: string | null
@@ -145653,6 +147766,7 @@ export type Database = {
           recipient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           booking_id?: string | null
@@ -145693,6 +147807,7 @@ export type Database = {
           ref_code: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id: string
           booking_id?: string | null
@@ -145739,6 +147854,7 @@ export type Database = {
           supply_preference: string | null
           wants_branding: string | null
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
           business_type?: string | null
@@ -145783,6 +147899,7 @@ export type Database = {
           status: string | null
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           created_at?: string | null
@@ -145858,6 +147975,7 @@ export type Database = {
           updated_at: string | null
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           ambassador_commission_amount?: number | null
@@ -145954,6 +148072,7 @@ export type Database = {
           signed_up_at: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           created_at?: string | null
@@ -146019,6 +148138,7 @@ export type Database = {
           tags: string[] | null
           variants: Json | null
         }
+        ComputedFields: never
         Insert: {
           bundle_eligible?: boolean | null
           category?: string | null
@@ -146106,6 +148226,7 @@ export type Database = {
           trigger_threshold: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_notify?: boolean | null
           category_id: string
@@ -146155,6 +148276,7 @@ export type Database = {
           total_gross: number | null
           vendor_payouts: number | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_payouts?: number | null
           created_at?: string | null
@@ -146192,6 +148314,7 @@ export type Database = {
           response: string | null
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           booking_id?: string | null
@@ -146246,6 +148369,7 @@ export type Database = {
           target_unit_price: number | null
           urgency: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           destination_zip?: string | null
@@ -146298,6 +148422,7 @@ export type Database = {
           total_landed_cost: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           branding_cost?: number | null
           created_at?: string | null
@@ -146356,6 +148481,7 @@ export type Database = {
           rfq_id: string | null
           supplier_id: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean | null
           branding_accuracy?: number | null
@@ -146426,6 +148552,7 @@ export type Database = {
           total_cost: number | null
           tracking_number: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_arrival?: string | null
           carrier?: string | null
@@ -146478,6 +148605,7 @@ export type Database = {
           rfq_id: string | null
           supplier_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           created_at?: string | null
@@ -146523,6 +148651,7 @@ export type Database = {
           service_level: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_fee?: number
@@ -146595,6 +148724,7 @@ export type Database = {
           user_id: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address_line_1?: string | null
           address_line_2?: string | null
@@ -146722,6 +148852,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_due?: number | null
           assignment_date: string
@@ -146782,6 +148913,7 @@ export type Database = {
           system_default: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_slug?: string
           created_at?: string
@@ -146820,6 +148952,7 @@ export type Database = {
           total_staff: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_shifts?: number
           business_slug: string
@@ -146874,6 +149007,7 @@ export type Database = {
           uploaded_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           business_slug?: string
           created_at?: string
@@ -146936,6 +149070,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           business_slug?: string
@@ -147011,6 +149146,7 @@ export type Database = {
           total_onboarded: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categories_searched?: number | null
           cities_covered?: number | null
@@ -147057,6 +149193,7 @@ export type Database = {
           rfq_id: string | null
           supplier_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           channel?: string
@@ -147119,6 +149256,7 @@ export type Database = {
           supplier_id: string | null
           supplier_name: string
         }
+        ComputedFields: never
         Insert: {
           branding_score?: number | null
           category_id?: string | null
@@ -147127,7 +149265,7 @@ export type Database = {
           id?: string
           notes?: string | null
           order_ref?: string | null
-          overall_score?: number | null
+          overall_score?: never
           quality_score?: number | null
           reviewed_by?: string | null
           speed_score?: number | null
@@ -147142,7 +149280,7 @@ export type Database = {
           id?: string
           notes?: string | null
           order_ref?: string | null
-          overall_score?: number | null
+          overall_score?: never
           quality_score?: number | null
           reviewed_by?: string | null
           speed_score?: number | null
@@ -147190,6 +149328,7 @@ export type Database = {
           supplier_whatsapp: string | null
           thread_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attachments?: Json | null
           body: string
@@ -147256,6 +149395,7 @@ export type Database = {
           total_savings: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_strategy_mode?: string | null
           best_offer_branding?: number | null
@@ -147342,12 +149482,13 @@ export type Database = {
           supplier_name: string
           unit_cost: number
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           id?: string
           negotiated_discount_pct?: number | null
           previous_cost?: number | null
-          price_change_pct?: number | null
+          price_change_pct?: never
           product_name?: string | null
           recorded_at?: string | null
           savings_amount?: number | null
@@ -147360,7 +149501,7 @@ export type Database = {
           id?: string
           negotiated_discount_pct?: number | null
           previous_cost?: number | null
-          price_change_pct?: number | null
+          price_change_pct?: never
           product_name?: string | null
           recorded_at?: string | null
           savings_amount?: number | null
@@ -147422,6 +149563,7 @@ export type Database = {
           supplier_id: string | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Insert: {
           branding_cost?: number | null
           confirmed_at?: string | null
@@ -147497,6 +149639,7 @@ export type Database = {
           risk_score: number | null
           supplier_id: string
         }
+        ComputedFields: never
         Insert: {
           communication_risk?: number | null
           created_at?: string | null
@@ -147559,6 +149702,7 @@ export type Database = {
           supplier_whatsapp: string | null
           unread_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -147606,6 +149750,7 @@ export type Database = {
           total_spend: number | null
           total_units: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_unit_cost?: number | null
           category_id?: string | null
@@ -147689,6 +149834,7 @@ export type Database = {
           verification_status: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           api_enabled?: boolean | null
           avg_lead_time_days?: number | null
@@ -147779,6 +149925,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           city: string
@@ -147826,6 +149973,7 @@ export type Database = {
           user_id: string
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -147865,6 +150013,7 @@ export type Database = {
           task_type: string | null
           va_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type?: string | null
           completed_at?: string | null
@@ -147978,6 +150127,7 @@ export type Database = {
           reason: string | null
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_date: string
           created_at?: string | null
@@ -148015,6 +150165,7 @@ export type Database = {
           vendor_name: string
           vendor_type: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_owed: number
           booking_id?: string | null
@@ -148062,18 +150213,19 @@ export type Database = {
           vendor_name: string
           vendor_type: string
         }
+        ComputedFields: never
         Insert: {
           base_cost: number
           city?: string | null
           created_at?: string | null
-          customer_price?: number | null
+          customer_price?: never
           id?: string
           is_active?: boolean | null
           markup_percent: number
           max_hours?: number | null
           min_hours?: number | null
           notes?: string | null
-          our_profit?: number | null
+          our_profit?: never
           service_name: string
           state?: string | null
           unit?: string | null
@@ -148086,14 +150238,14 @@ export type Database = {
           base_cost?: number
           city?: string | null
           created_at?: string | null
-          customer_price?: number | null
+          customer_price?: never
           id?: string
           is_active?: boolean | null
           markup_percent?: number
           max_hours?: number | null
           min_hours?: number | null
           notes?: string | null
-          our_profit?: number | null
+          our_profit?: never
           service_name?: string
           state?: string | null
           unit?: string | null
@@ -148133,6 +150285,7 @@ export type Database = {
           vendor_type: string
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           amenities?: string[] | null
           bookings_count?: number | null
@@ -148221,6 +150374,7 @@ export type Database = {
           virtual_tour_url: string | null
           wheelchair_accessible: boolean | null
         }
+        ComputedFields: never
         Insert: {
           amenities?: string[] | null
           capacity_seated?: number | null
@@ -148304,6 +150458,7 @@ export type Database = {
           status: string | null
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -148340,6 +150495,7 @@ export type Database = {
           time_spent_minutes: number | null
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answers?: Json | null
           completed_at?: string | null
@@ -148414,6 +150570,7 @@ export type Database = {
           voicemail_dropped: boolean | null
           wrap_up_completed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: Json | null
           call_sid?: string | null
@@ -148438,7 +150595,7 @@ export type Database = {
           recording_url?: string | null
           store_id?: string | null
           to_number?: string | null
-          to_number_last10?: string | null
+          to_number_last10?: never
           to_number_source?: string | null
           transcript?: string | null
           trend_analysis?: Json | null
@@ -148472,7 +150629,7 @@ export type Database = {
           recording_url?: string | null
           store_id?: string | null
           to_number?: string | null
-          to_number_last10?: string | null
+          to_number_last10?: never
           to_number_source?: string | null
           transcript?: string | null
           trend_analysis?: Json | null
@@ -148512,6 +150669,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aggressive_rebuttal?: string | null
           company_slug: string
@@ -148551,6 +150709,7 @@ export type Database = {
           updated_at: string
           va_says: string
         }
+        ComputedFields: never
         Insert: {
           coaching_tip?: string | null
           company_slug: string
@@ -148592,6 +150751,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_color?: string | null
           brands?: string[] | null
@@ -148641,6 +150801,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -148695,6 +150856,7 @@ export type Database = {
           set_by: string | null
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           calls_target?: number | null
           closes_target?: number | null
@@ -148735,15 +150897,16 @@ export type Database = {
           dial_pace_seconds: number
           id: string
           no_answer_timeout_seconds: number
-          queue_priority: Json
+          queue_priority: NonNullable<Json>
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           dial_pace_seconds?: number
           id?: string
           no_answer_timeout_seconds?: number
-          queue_priority?: Json
+          queue_priority?: NonNullable<Json>
           updated_at?: string | null
           updated_by?: string | null
         }
@@ -148751,7 +150914,7 @@ export type Database = {
           dial_pace_seconds?: number
           id?: string
           no_answer_timeout_seconds?: number
-          queue_priority?: Json
+          queue_priority?: NonNullable<Json>
           updated_at?: string | null
           updated_by?: string | null
         }
@@ -148786,6 +150949,7 @@ export type Database = {
           updated_at: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           accessed_at?: string | null
           business_name?: string | null
@@ -148836,8 +151000,9 @@ export type Database = {
           event_type: string
           id: string
           invite_id: string
-          metadata: Json
+          metadata: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           actor_user_id?: string | null
           channel?: string | null
@@ -148845,7 +151010,7 @@ export type Database = {
           event_type: string
           id?: string
           invite_id: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Update: {
           actor_user_id?: string | null
@@ -148854,7 +151019,7 @@ export type Database = {
           event_type?: string
           id?: string
           invite_id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -148884,6 +151049,7 @@ export type Database = {
           status: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -148950,6 +151116,7 @@ export type Database = {
           sent_to: string | null
           sent_via: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           invoice_id: string
@@ -148998,7 +151165,7 @@ export type Database = {
           invoice_number: string | null
           last_send_error: string | null
           lead_id: string | null
-          line_items: Json
+          line_items: NonNullable<Json>
           notes: string | null
           payment_link: string | null
           payment_type: string
@@ -149015,6 +151182,7 @@ export type Database = {
           total: number
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           created_at?: string | null
@@ -149038,7 +151206,7 @@ export type Database = {
           invoice_number?: string | null
           last_send_error?: string | null
           lead_id?: string | null
-          line_items?: Json
+          line_items?: NonNullable<Json>
           notes?: string | null
           payment_link?: string | null
           payment_type?: string
@@ -149078,7 +151246,7 @@ export type Database = {
           invoice_number?: string | null
           last_send_error?: string | null
           lead_id?: string | null
-          line_items?: Json
+          line_items?: NonNullable<Json>
           notes?: string | null
           payment_link?: string | null
           payment_type?: string
@@ -149124,6 +151292,7 @@ export type Database = {
           updated_at: string | null
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           calls_answered?: number | null
           calls_closed?: number | null
@@ -149172,6 +151341,7 @@ export type Database = {
           video_url: string | null
           xp_reward: number | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           content?: string | null
@@ -149220,6 +151390,7 @@ export type Database = {
           transcript_chunk: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           buyer_intent?: string | null
           call_log_id?: string | null
@@ -149269,6 +151440,7 @@ export type Database = {
           mode: string | null
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           call_log_id?: string | null
@@ -149316,6 +151488,7 @@ export type Database = {
           id: string
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_evaluation_score?: number | null
           appointments_set?: number | null
@@ -149361,6 +151534,7 @@ export type Database = {
           permissions_bundle: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -149390,6 +151564,7 @@ export type Database = {
           period_start: string | null
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -149434,6 +151609,7 @@ export type Database = {
           twilio_number_id: string
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           ended_at?: string | null
           id?: string
@@ -149486,6 +151662,7 @@ export type Database = {
           skill_type: string
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -149521,6 +151698,7 @@ export type Database = {
           sent_to: string | null
           va_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           lead_id?: string | null
@@ -149572,6 +151750,7 @@ export type Database = {
           updated_at: string | null
           va_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_instructions?: Json | null
           assigned_at?: string | null
@@ -149625,10 +151804,11 @@ export type Database = {
           target_lang: string
           translated_text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          source_hash?: string | null
+          source_hash?: never
           source_text: string
           target_lang: string
           translated_text: string
@@ -149636,7 +151816,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          source_hash?: string | null
+          source_hash?: never
           source_text?: string
           target_lang?: string
           translated_text?: string
@@ -149653,6 +151833,7 @@ export type Database = {
           language: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           created_at?: string | null
@@ -149697,6 +151878,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -149734,15 +151916,16 @@ export type Database = {
           created_at: string
           id: string
           secret_count: number
-          secrets: Json
+          secrets: NonNullable<Json>
           taken_at: string
           trigger_source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           secret_count?: number
-          secrets?: Json
+          secrets?: NonNullable<Json>
           taken_at?: string
           trigger_source?: string
         }
@@ -149750,7 +151933,7 @@ export type Database = {
           created_at?: string
           id?: string
           secret_count?: number
-          secrets?: Json
+          secrets?: NonNullable<Json>
           taken_at?: string
           trigger_source?: string
         }
@@ -149768,6 +151951,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_price?: number
           category: string
@@ -149803,6 +151987,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_price?: number
           created_at?: string
@@ -149837,6 +152022,7 @@ export type Database = {
           status: string
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -149920,6 +152106,7 @@ export type Database = {
           updated_at: string
           website_signup_explanation: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -150005,6 +152192,7 @@ export type Database = {
           updated_at: string | null
           website_signup_explanation: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -150071,6 +152259,7 @@ export type Database = {
           quote_id: string | null
           request_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_notes?: string | null
           action_type: string
@@ -150118,6 +152307,7 @@ export type Database = {
           revision_status: string
           revision_type: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_response?: string | null
           created_at?: string
@@ -150173,6 +152363,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -150230,6 +152421,7 @@ export type Database = {
           pitch_priority: number | null
           vertical_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           brand_name: string
@@ -150267,6 +152459,7 @@ export type Database = {
           severity: string | null
           vertical_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -150303,6 +152496,7 @@ export type Database = {
           priority: number | null
           vertical_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           guardrail_type: string
@@ -150355,6 +152549,7 @@ export type Database = {
           updated_at: string
           venue_type: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_price?: number
@@ -150434,6 +152629,7 @@ export type Database = {
           venue_revision_requested_at: string | null
           venue_viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           adjustment_amount?: number | null
           approved_at?: string | null
@@ -150546,6 +152742,7 @@ export type Database = {
           wants_matterport: boolean | null
           wants_video: boolean | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_photographer_id?: string | null
@@ -150671,6 +152868,7 @@ export type Database = {
           updated_at: string | null
           visit_objective: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           ai_model?: string | null
@@ -150765,6 +152963,7 @@ export type Database = {
           visit_datetime: string | null
           visit_type: Database["public"]["Enums"]["visit_type"]
         }
+        ComputedFields: never
         Insert: {
           cash_collected?: number | null
           created_at?: string | null
@@ -150860,6 +153059,7 @@ export type Database = {
           unit_type: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           created_at?: string
@@ -150959,6 +153159,7 @@ export type Database = {
           provider: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           characters_generated?: number
@@ -151018,6 +153219,7 @@ export type Database = {
           speaking_style: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           aws_voice_id?: string | null
@@ -151067,6 +153269,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           assigned_at?: string | null
@@ -151120,6 +153323,7 @@ export type Database = {
           use_for_ai_texts: boolean | null
           voice_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -151189,6 +153393,7 @@ export type Database = {
           voice_model_id: string | null
           voice_type: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -151243,6 +153448,7 @@ export type Database = {
           tts_cache_enabled: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aws_polly_region?: string | null
           aws_polly_voice_id?: string | null
@@ -151293,6 +153499,7 @@ export type Database = {
           processing_status: string | null
           voice_profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration?: number | null
@@ -151344,6 +153551,7 @@ export type Database = {
           voicemail_enabled: boolean
           voicemail_greeting: string
         }
+        ComputedFields: never
         Insert: {
           ai_agent_timeout_seconds?: number
           business: string
@@ -151404,6 +153612,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business?: string
           created_at?: string
@@ -151461,6 +153670,7 @@ export type Database = {
           transcription_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_analyzed_at?: string | null
           ai_intent?: string | null
@@ -151595,6 +153805,7 @@ export type Database = {
           transaction_type: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -151640,6 +153851,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -151687,6 +153899,7 @@ export type Database = {
           warehouse_id: string | null
           zone_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aisle?: string | null
           bin_code: string
@@ -151737,6 +153950,7 @@ export type Database = {
           updated_at: string | null
           warehouse_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string | null
@@ -151783,6 +153997,7 @@ export type Database = {
           updated_at: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address_line1?: string | null
           address_line2?: string | null
@@ -151849,6 +154064,7 @@ export type Database = {
           zip_code: string
           zoning: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           annual_rent?: number | null
@@ -151894,6 +154110,7 @@ export type Database = {
           week_end: string | null
           week_start: string | null
         }
+        ComputedFields: never
         Insert: {
           briefing_text: string
           created_at?: string | null
@@ -151921,6 +154138,7 @@ export type Database = {
           session_id: string
           suggestion: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
@@ -151972,6 +154190,7 @@ export type Database = {
           suggested_supplier: string | null
           supplier_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -152007,6 +154226,7 @@ export type Database = {
           status: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -152064,6 +154284,7 @@ export type Database = {
           total_cost: number
           unit_cost: number
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -152118,6 +154339,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_health_score: number | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_state?: string | null
@@ -152180,6 +154402,7 @@ export type Database = {
           total: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -152242,6 +154465,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           boxes?: number | null
           brand?: string | null
@@ -152264,7 +154488,7 @@ export type Database = {
           subtotal?: number
           total?: number
           tubes_per_box?: number | null
-          tubes_total?: number | null
+          tubes_total?: never
           updated_at?: string
           wholesaler_id: string
         }
@@ -152290,7 +154514,7 @@ export type Database = {
           subtotal?: number
           total?: number
           tubes_per_box?: number | null
-          tubes_total?: number | null
+          tubes_total?: never
           updated_at?: string
           wholesaler_id?: string
         }
@@ -152376,6 +154600,7 @@ export type Database = {
           total_amount: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           buyer_company_id?: string | null
           created_at?: string | null
@@ -152454,6 +154679,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           case_size?: number
@@ -152518,6 +154744,7 @@ export type Database = {
           stripe_connect_id_cleared: string | null
           wholesaler_profile_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -152579,6 +154806,7 @@ export type Database = {
           region: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_rate?: number | null
           company_id?: string | null
@@ -152636,6 +154864,7 @@ export type Database = {
           signal_type: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -152730,6 +154959,7 @@ export type Database = {
           unassigned_by: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           ambassador_id: string
@@ -152900,6 +155130,7 @@ export type Database = {
           summary: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           communicated_at?: string
           communicated_by?: string | null
@@ -152995,6 +155226,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_renew?: boolean | null
           contract_name: string
@@ -153094,6 +155326,7 @@ export type Database = {
           status: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_by?: string | null
           description?: string | null
@@ -153199,6 +155432,7 @@ export type Database = {
           trend: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           communication_score?: number | null
           contract_adherence_score?: number | null
@@ -153278,6 +155512,7 @@ export type Database = {
           status: string
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           email: string
@@ -153343,6 +155578,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           competitor?: string | null
           evidence?: string | null
@@ -153365,6 +155601,7 @@ export type Database = {
           store_id: string
           supplier: string | null
         }
+        ComputedFields: never
         Insert: {
           evidence?: string | null
           filled_at?: string | null
@@ -153391,6 +155628,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -153472,6 +155710,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days_to_payment?: number | null
@@ -153557,6 +155796,7 @@ export type Database = {
           payment_method: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -153650,6 +155890,7 @@ export type Database = {
           status: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -153760,6 +156001,7 @@ export type Database = {
           velocity_score: number | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -153873,6 +156115,7 @@ export type Database = {
           wholesaler_id: string | null
           wholesaler_type: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_percent?: number | null
           company_name: string
@@ -153999,6 +156242,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_by?: string | null
@@ -154089,6 +156333,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           due_date?: string | null
@@ -154175,6 +156420,7 @@ export type Database = {
           total_line: number | null
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string | null
@@ -154182,7 +156428,7 @@ export type Database = {
           order_id: string
           product_name: string
           quantity?: number
-          total_line?: number | null
+          total_line?: never
           unit_price?: number
         }
         Update: {
@@ -154192,7 +156438,7 @@ export type Database = {
           order_id?: string
           product_name?: string
           quantity?: number
-          total_line?: number | null
+          total_line?: never
           unit_price?: number
         }
         Relationships: [
@@ -154217,6 +156463,7 @@ export type Database = {
           updated_at: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_adjusted?: number
           created_at?: string | null
@@ -154293,6 +156540,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           already_flagged?: boolean | null
           evidence?: string | null
@@ -154325,6 +156573,7 @@ export type Database = {
           updated_at: string
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           borough?: string | null
           coverage_density?: string | null
@@ -154407,6 +156656,7 @@ export type Database = {
           visited_by: string | null
           wholesaler_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_minutes?: number | null
@@ -154579,6 +156829,7 @@ export type Database = {
           whatsapp: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           address_line_1?: string | null
@@ -154790,6 +157041,7 @@ export type Database = {
           payout_id: string
           ref_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -154839,6 +157091,7 @@ export type Database = {
           worker_id: string
           worker_type: string
         }
+        ComputedFields: never
         Insert: {
           adjustments?: number | null
           approved_by_user_id?: string | null
@@ -154938,6 +157191,7 @@ export type Database = {
           updated_at: string | null
           worker_id: string
         }
+        ComputedFields: never
         Insert: {
           autonomy_level?: string | null
           autonomy_promoted_at?: string | null
@@ -155018,6 +157272,7 @@ export type Database = {
           wholesale_intros: number
           xp_total: number
         }
+        ComputedFields: never
         Insert: {
           badges?: Json | null
           created_at?: string
@@ -155087,6 +157342,7 @@ export type Database = {
           user_id: string | null
           vessel_preference: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_staff_user_id?: string | null
           budget_range?: string | null
@@ -155162,6 +157418,7 @@ export type Database = {
           selected_quote_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_request_id?: string | null
           booking_status?: string | null
@@ -155241,6 +157498,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_starting_price?: number | null
           city?: string | null
@@ -155299,6 +157557,7 @@ export type Database = {
           vessel_name: string
           vessel_type: string | null
         }
+        ComputedFields: never
         Insert: {
           add_ons_supported?: string[] | null
           amenities?: string[] | null
@@ -155373,6 +157632,7 @@ export type Database = {
           updated_at: string
           weekend_markup_percentage: number | null
         }
+        ComputedFields: never
         Insert: {
           base_markup_percentage?: number | null
           city: string
@@ -155415,6 +157675,7 @@ export type Database = {
           total_requests: number | null
           upsell_revenue: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_booking_value?: number | null
           avg_partner_response_minutes?: number | null
@@ -155456,6 +157717,7 @@ export type Database = {
           source_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available_date?: string | null
           available_time_end?: string | null
@@ -155509,6 +157771,7 @@ export type Database = {
           rejected_requests: number | null
           total_requests: number | null
         }
+        ComputedFields: never
         Insert: {
           alternate_time_rate?: number | null
           avg_response_minutes?: number | null
@@ -155560,6 +157823,7 @@ export type Database = {
           sent_by_user_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_request_id?: string | null
           created_at?: string
@@ -155636,6 +157900,7 @@ export type Database = {
           price_notes: string | null
           recommendation_score: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -155698,6 +157963,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_api_requests?: boolean | null
           accepts_manual_requests?: boolean | null
@@ -155756,6 +158022,7 @@ export type Database = {
           quote_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_request_id?: string | null
           created_at?: string
@@ -155811,6 +158078,7 @@ export type Database = {
           total_price: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -155868,6 +158136,7 @@ export type Database = {
           upsell_amount: number | null
           viewed_by_customer_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_by_customer_at?: string | null
           add_on_amount?: number | null
@@ -155951,6 +158220,7 @@ export type Database = {
           metadata: Json | null
           notes: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_label?: string | null
           activity_type: string
@@ -155991,6 +158261,7 @@ export type Database = {
           id: string
           quantity: number | null
         }
+        ComputedFields: never
         Insert: {
           addon_code?: string | null
           addon_name: string
@@ -156029,6 +158300,7 @@ export type Database = {
           note_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_user_id?: string | null
           booking_request_id?: string | null
@@ -156070,6 +158342,7 @@ export type Database = {
           task_title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_user_id?: string | null
           booking_request_id?: string | null
@@ -156113,6 +158386,7 @@ export type Database = {
           inventory_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -156152,6 +158426,7 @@ export type Database = {
           tolerance_pct: number
           tube_size: string | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_at?: string | null
@@ -156191,6 +158466,7 @@ export type Database = {
           run_id: string
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           basis?: string | null
           filled_at?: string | null
@@ -156230,6 +158506,7 @@ export type Database = {
           store_count: number | null
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           density_score?: number | null
@@ -156275,6 +158552,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           filled_at?: string | null
           new_city?: string | null
@@ -156308,6 +158586,7 @@ export type Database = {
           run_id: string | null
           store_id: string
         }
+        ComputedFields: never
         Insert: {
           filled_at?: string | null
           new_address?: string | null
@@ -156341,6 +158620,7 @@ export type Database = {
           zip_end: number
           zip_start: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -156371,6 +158651,7 @@ export type Database = {
           actor_kind: string | null
           actor_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       admin_commission_overview: {
@@ -156389,6 +158670,7 @@ export type Database = {
           reversed_count: number | null
           tier: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       admin_dispute_queue: {
@@ -156416,6 +158698,7 @@ export type Database = {
           title: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_disputes_ambassador_id_fkey"
@@ -156523,6 +158806,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -156728,6 +159012,7 @@ export type Database = {
           role_type: string | null
           total_paid_out: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       admin_payout_summary: {
@@ -156739,6 +159024,7 @@ export type Database = {
           pending_payout_count: number | null
           total_paid: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ambassador_commission_by_channel: {
@@ -156748,6 +159034,7 @@ export type Database = {
           entry_count: number | null
           source_channel: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -156805,6 +159092,7 @@ export type Database = {
           pending_total: number | null
           reversed_total: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -156859,6 +159147,7 @@ export type Database = {
           role_type: string | null
           total_override_earnings: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -156935,6 +159224,7 @@ export type Database = {
           subtotal_amount: number | null
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           adjustments_amount?: number | null
           ambassador_id?: string | null
@@ -157033,6 +159323,7 @@ export type Database = {
           store_phone: string | null
           store_state: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassador_assignments_ambassador_id_fkey"
@@ -157196,6 +159487,7 @@ export type Database = {
           unpaid_approved_count: number | null
           unpaid_approved_total: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -157258,6 +159550,7 @@ export type Database = {
           today_dials: number | null
           total_dials: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "va_sessions_va_id_fkey"
@@ -157289,6 +159582,7 @@ export type Database = {
           source_lead_id: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       cron_job_health_overview: {
@@ -157308,6 +159602,7 @@ export type Database = {
           last_start: string | null
           schedule: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       cron_status: {
@@ -157319,6 +159614,7 @@ export type Database = {
           last_run: Json | null
           schedule: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           command?: string | null
@@ -157358,6 +159654,7 @@ export type Database = {
           state: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       dd_admin_catalog_drafts: {
@@ -157410,6 +159707,7 @@ export type Database = {
           updated_at: string | null
           weight_oz: number | null
         }
+        ComputedFields: never
         Insert: {
           candidates?: Json | null
           category?: string | null
@@ -157605,6 +159903,7 @@ export type Database = {
           status: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string | null
           inventory_qty?: number | null
@@ -157655,6 +159954,7 @@ export type Database = {
           total_inventory: number | null
           total_orders: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       dd_wholesaler_drafts_safe: {
@@ -157689,6 +159989,7 @@ export type Database = {
           updated_at: string | null
           weight_oz: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           confirmed_at?: string | null
@@ -157817,6 +160118,7 @@ export type Database = {
           store_name: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "dd_wholesaler_store_link_store_master_id_fkey"
@@ -157934,6 +160236,7 @@ export type Database = {
           profile_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       dd_wholesaler_products_safe: {
@@ -157984,6 +160287,7 @@ export type Database = {
           wholesaler_id: string | null
           width_in: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -158111,6 +160415,7 @@ export type Database = {
           resolved_disputes: number | null
           total_disputes: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_disputes_ambassador_id_fkey"
@@ -158176,6 +160481,7 @@ export type Database = {
           updated_at: string | null
           visible_to_partner: boolean | null
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           actor_id?: string | null
@@ -158230,6 +160536,7 @@ export type Database = {
           stripe_payment_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           addon_type?: string | null
           amount_cents?: number | null
@@ -158270,6 +160577,7 @@ export type Database = {
           updated_at: string | null
           voice_description: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string | null
@@ -158327,6 +160635,7 @@ export type Database = {
           tracking_link_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           churned_at?: string | null
@@ -158426,6 +160735,7 @@ export type Database = {
             | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_persona_id?: string | null
           budget_cents?: number | null
@@ -158509,6 +160819,7 @@ export type Database = {
           status: "pending" | "paid" | "held" | "clawed_back" | "voided" | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           ambassador_share_cents?: number | null
@@ -158582,6 +160893,7 @@ export type Database = {
           touch_count: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           archive_reason?: string | null
           archived_at?: string | null
@@ -158675,6 +160987,7 @@ export type Database = {
           tier: "foundation" | "equity" | "sovereign" | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           canceled_at?: string | null
           created_at?: string | null
@@ -158720,6 +161033,7 @@ export type Database = {
           subject: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           channel?: "push" | "email" | "sms" | "in_app" | null
@@ -158778,6 +161092,7 @@ export type Database = {
           touch_number: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           ai_model?: string | null
@@ -158839,6 +161154,7 @@ export type Database = {
           created_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           user_id?: string | null
@@ -158860,6 +161176,7 @@ export type Database = {
           platform_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           created_at?: string | null
@@ -158913,6 +161230,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           created_at?: string | null
@@ -158998,6 +161316,7 @@ export type Database = {
           total_amount_cents: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           currency?: string | null
@@ -159066,6 +161385,7 @@ export type Database = {
             | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_color?: string | null
           commission_pool_rate?: number | null
@@ -159135,6 +161455,7 @@ export type Database = {
           tracking_link_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           amount_cents?: number | null
@@ -159203,6 +161524,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           campaign_id?: string | null
@@ -159258,6 +161580,7 @@ export type Database = {
           reminders_due_today: number | null
           total_active_clients: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_summary?: string | null
           alerts?: Json | null
@@ -159308,6 +161631,7 @@ export type Database = {
           grant_opportunity_id: string | null
           last_checked_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "grant_business_profiles_funding_client_id_fkey"
@@ -159334,6 +161658,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       invoice_source_summary: {
@@ -159342,6 +161667,7 @@ export type Database = {
           invoice_source: string | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       invoices_unified: {
@@ -159359,6 +161685,7 @@ export type Database = {
           store_name: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       payout_eligible_commissions: {
@@ -159377,6 +161704,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -159552,6 +161880,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_store_id_fkey"
@@ -159720,6 +162049,7 @@ export type Database = {
           subtotal_amount: number | null
           total_amount: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "payout_batches_ambassador_id_fkey"
@@ -159801,6 +162131,7 @@ export type Database = {
           wholesale_price: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_description?: string | null
           ai_description_short?: string | null
@@ -159898,6 +162229,7 @@ export type Database = {
           store_price_a: number | null
           wholesale_price: number | null
         }
+        ComputedFields: never
         Insert: {
           case_price_store?: number | null
           dtc_price_b?: number | null
@@ -159971,6 +162303,7 @@ export type Database = {
           wholesaler_id: string | null
           width_in: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_description?: string | null
           ai_description_short?: string | null
@@ -160113,6 +162446,7 @@ export type Database = {
           total_dispositions: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "live_call_sessions_business_id_fkey"
@@ -160137,6 +162471,7 @@ export type Database = {
           store_name: string | null
           total_units: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_samples_given_store_id_fkey"
@@ -160254,6 +162589,7 @@ export type Database = {
           product_id: string | null
           total_units: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       store_activity_feed_v: {
@@ -160267,6 +162603,7 @@ export type Database = {
           store_id: string | null
           subtype: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       store_commission_totals: {
@@ -160280,6 +162617,7 @@ export type Database = {
           pending_total: number | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -160438,6 +162776,7 @@ export type Database = {
           source: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       store_directory: {
@@ -160450,6 +162789,7 @@ export type Database = {
           store_name: string | null
           store_type: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       tt_pricing_margin_v: {
@@ -160464,6 +162804,7 @@ export type Database = {
           partner_name: string | null
           scope: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       tube_counter: {
@@ -160478,6 +162819,7 @@ export type Database = {
           total_tubes: number | null
           total_units: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -160534,6 +162876,7 @@ export type Database = {
           spend_total: number | null
           status: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_category_demand: {
@@ -160545,6 +162888,7 @@ export type Database = {
           supply_gap_level: string | null
           total_leads: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_city_demand: {
@@ -160556,6 +162900,7 @@ export type Database = {
           supply_gap_level: string | null
           total_leads: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_coverage_by_metro: {
@@ -160571,6 +162916,7 @@ export type Database = {
           state: string | null
           total_n: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_coverage_by_metro_category: {
@@ -160581,6 +162927,7 @@ export type Database = {
           n: number | null
           source: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_partner_leads: {
@@ -160646,6 +162993,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -160855,6 +163203,7 @@ export type Database = {
           onboarded_count: number | null
           total_leads: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_territory_stats_summary: {
@@ -160870,6 +163219,7 @@ export type Database = {
           total_jobs: number | null
           total_leads: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ut_verified_event_halls: {
@@ -160933,6 +163283,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -161187,6 +163538,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -161393,6 +163745,7 @@ export type Database = {
           sales: number | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ai_denial_summary: {
@@ -161406,6 +163759,7 @@ export type Database = {
           neighborhood_id: string | null
           time_window: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ai_decision_log_action_key_fkey"
@@ -161454,6 +163808,7 @@ export type Database = {
           requires_human_review: boolean | null
           source: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "territory_ai_permissions_action_key_fkey"
@@ -161501,6 +163856,7 @@ export type Database = {
           total_paid: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassadors_user_id_fkey"
@@ -161563,6 +163919,7 @@ export type Database = {
           stores_managed: number | null
           total_sales: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ambassador_financial_summary: {
@@ -161579,6 +163936,7 @@ export type Database = {
           pending_amount: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassadors_user_id_fkey"
@@ -161606,6 +163964,7 @@ export type Database = {
           state: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassadors_user_id_fkey"
@@ -161626,6 +163985,7 @@ export type Database = {
           pending_amount: number | null
           total_earned: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -161695,6 +164055,7 @@ export type Database = {
           units_sold: number | null
           wholesale_cost: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassador_assignments_ambassador_id_fkey"
@@ -161821,6 +164182,7 @@ export type Database = {
           total_units_sold: number | null
           total_wholesale_cost: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassador_assignments_ambassador_id_fkey"
@@ -161898,6 +164260,7 @@ export type Database = {
           total: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassador_purchases_ambassador_id_fkey"
@@ -161954,6 +164317,7 @@ export type Database = {
           lifetime_spend: number | null
           purchase_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ambassador_purchases_ambassador_id_fkey"
@@ -162007,6 +164371,7 @@ export type Database = {
           recruited_by_ambassador_id: string | null
           tracking_code: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string | null
           is_active?: boolean | null
@@ -162091,6 +164456,7 @@ export type Database = {
           task_type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_audit_integrity_check: {
@@ -162099,6 +164465,7 @@ export type Database = {
           rows_checked: number | null
           table_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_bag_reorder_alerts: {
@@ -162111,6 +164478,7 @@ export type Database = {
           reorder_quantity: number | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_bags_sold_per_brand_per_day: {
@@ -162119,6 +164487,7 @@ export type Database = {
           net_bags: number | null
           sale_date: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "bag_sale_ledger_brand_id_fkey"
@@ -162134,6 +164503,7 @@ export type Database = {
           invoice_id: string | null
           net_bags: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "bag_sale_ledger_invoice_id_fkey"
@@ -162188,6 +164558,7 @@ export type Database = {
           sale_date: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "bag_sale_ledger_brand_id_fkey"
@@ -162348,6 +164719,7 @@ export type Database = {
           wholesale_price_per_box_snapshot: number | null
           worker_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "batch_cost_history_batch_id_fkey"
@@ -162427,6 +164799,7 @@ export type Database = {
           total_cost: number | null
           total_labor_cost: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "batch_cost_history_office_id_fkey"
@@ -162447,6 +164820,7 @@ export type Database = {
           total_labor_seconds: number | null
           total_units_completed: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_worker_tasks_batch_id_fkey"
@@ -162508,6 +164882,7 @@ export type Database = {
           tubes_total: number | null
           waste_lbs: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_batches_office_id_fkey"
@@ -162598,6 +164973,7 @@ export type Database = {
           website_domain: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ut_partner_leads_duplicate_of_fkey"
@@ -162691,6 +165067,7 @@ export type Database = {
           tags: Json | null
           territory_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_campaign_margin: {
@@ -162709,6 +165086,7 @@ export type Database = {
           total_cost: number | null
           total_minutes: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "dialer_campaigns_business_id_fkey"
@@ -162736,6 +165114,7 @@ export type Database = {
           total_calls: number | null
           total_cost: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "dialer_campaigns_business_id_fkey"
@@ -162771,6 +165150,7 @@ export type Database = {
           status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_ambassador_id_fkey"
@@ -163099,6 +165479,7 @@ export type Database = {
           status: string | null
           target: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_comms_touch_stream: {
@@ -163116,6 +165497,7 @@ export type Database = {
           store_id: string | null
           store_id_source: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_confidence_drift_metrics: {
@@ -163126,6 +165508,7 @@ export type Database = {
           rejection_rate: number | null
           total_decisions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_contact_cadence_intelligence: {
@@ -163160,6 +165543,7 @@ export type Database = {
           total_texts_received: number | null
           total_texts_sent: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -163219,6 +165603,7 @@ export type Database = {
           responsiveness_status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -163282,6 +165667,7 @@ export type Database = {
           total_texts_received: number | null
           total_texts_sent: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -163337,6 +165723,7 @@ export type Database = {
           store_name: string | null
           store_state: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -163385,6 +165772,7 @@ export type Database = {
           last_claim_at: string | null
           refunded_cents: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_dd_state_counts: {
@@ -163395,6 +165783,7 @@ export type Database = {
           wholesaler_leads: number | null
           with_phone: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_dialer_latest_run: {
@@ -163427,6 +165816,7 @@ export type Database = {
           target_gap: number | null
           target_mode_action: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "dialer_intelligence_runs_business_id_fkey"
@@ -163501,6 +165891,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -163731,6 +166122,7 @@ export type Database = {
           thread_id: string | null
           transcription: string | null
         }
+        ComputedFields: never
         Insert: {
           ambassador_id?: string | null
           answered_at?: string | null
@@ -163903,6 +166295,7 @@ export type Database = {
           total_overrides: number | null
           total_paid: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_flower_demand_list: {
@@ -163928,6 +166321,7 @@ export type Database = {
           store_status: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_master_borough_id_fkey"
@@ -163956,6 +166350,7 @@ export type Database = {
           street: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_global_sell_through_analytics: {
@@ -163983,6 +166378,7 @@ export type Database = {
           total_tubes_lifetime: number | null
           total_units_lifetime: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -164031,6 +166427,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_goddess_in_you_business_leads: {
@@ -164113,6 +166510,7 @@ export type Database = {
           website_domain: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ut_partner_leads_duplicate_of_fkey"
@@ -164204,6 +166602,7 @@ export type Database = {
           store_id: string | null
           total_amount: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -164251,6 +166650,7 @@ export type Database = {
           state: string | null
           with_phone: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_inventory_coverage_intelligence: {
@@ -164279,6 +166679,7 @@ export type Database = {
           units_sold_last_30_days: number | null
           units_sold_last_7_days: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_inventory_movements: {
@@ -164290,6 +166691,7 @@ export type Database = {
           track_by: string | null
           units_delta: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_invoice_effective_tubes: {
@@ -164302,6 +166704,7 @@ export type Database = {
           total: number | null
           tube_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_invoice_line_items_safe: {
@@ -164324,6 +166727,7 @@ export type Database = {
           unit_type: string | null
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -164442,6 +166846,7 @@ export type Database = {
           revenue: number | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoice_line_items_brand_id_fkey"
@@ -164577,6 +166982,7 @@ export type Database = {
           unit_type: string | null
           units_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           brand_id?: string | null
@@ -164721,6 +167127,7 @@ export type Database = {
           total: number | null
           unit_price: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_invoice_profit_by_channel: {
@@ -164733,6 +167140,7 @@ export type Database = {
           total_revenue: number | null
           total_units_sold: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_invoice_totals: {
@@ -164751,6 +167159,7 @@ export type Database = {
           tubes_total: number | null
           units_total: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -164802,6 +167211,7 @@ export type Database = {
           tier: number | null
           with_phone: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_legacy_invoice_price_clusters: {
@@ -164816,6 +167226,7 @@ export type Database = {
           min_total: number | null
           total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_legacy_invoice_price_mapping_status: {
@@ -164836,6 +167247,7 @@ export type Database = {
           total: number | null
           unit_type: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_margin_per_brand: {
@@ -164847,6 +167259,7 @@ export type Database = {
           total_profit: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoice_line_items_brand_id_fkey"
@@ -164866,6 +167279,7 @@ export type Database = {
           total_profit: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoice_line_items_product_id_fkey"
@@ -164891,6 +167305,7 @@ export type Database = {
           total_profit: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -164945,6 +167360,7 @@ export type Database = {
           total: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_material_allocation_overview: {
@@ -164964,6 +167380,7 @@ export type Database = {
           unallocated_lbs: number | null
           unallocated_pct: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "raw_material_inventory_office_id_fkey"
@@ -164981,6 +167398,7 @@ export type Database = {
           total_used: number | null
           usage_date: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_material_usage_total: {
@@ -164989,6 +167407,7 @@ export type Database = {
           material_type: string | null
           office_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_merge_orphan_candidates: {
@@ -165001,6 +167420,7 @@ export type Database = {
           store_name: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_state?: string | null
@@ -165028,6 +167448,7 @@ export type Database = {
           total_ar: number | null
           total_billed: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_brand_profitability: {
@@ -165040,6 +167461,7 @@ export type Database = {
           total_cogs: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoice_line_items_brand_id_fkey"
@@ -165066,6 +167488,7 @@ export type Database = {
           total_collected: number | null
           total_invoices: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_costs: {
@@ -165082,6 +167505,7 @@ export type Database = {
           source_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_health_check: {
@@ -165100,6 +167524,7 @@ export type Database = {
           total_invoices: number | null
           worker_payout_entries: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_profit_summary: {
@@ -165118,6 +167543,7 @@ export type Database = {
           shipping_costs: number | null
           total_costs: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_revenue: {
@@ -165142,6 +167568,7 @@ export type Database = {
           source_id: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_money_store_profitability: {
@@ -165158,6 +167585,7 @@ export type Database = {
           store_name: string | null
           total_invoices: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_negative_margin_alerts: {
@@ -165174,6 +167602,7 @@ export type Database = {
           revenue: number | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoice_line_items_invoice_id_fkey"
@@ -165279,6 +167708,7 @@ export type Database = {
           total_stores: number | null
           worked_stores: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_neighborhood_coverage_universe: {
@@ -165300,6 +167730,7 @@ export type Database = {
           store_id: string | null
           territory_address_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_neighborhood_tube_intel: {
@@ -165319,6 +167750,7 @@ export type Database = {
           total_known_stores: number | null
           total_lifetime_tubes: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_new_arrivals: {
@@ -165343,6 +167775,7 @@ export type Database = {
           record_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_new_arrivals_summary: {
@@ -165356,6 +167789,7 @@ export type Database = {
           lingering_30_days: number | null
           total_new_90_days: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_office_material_balance: {
@@ -165371,6 +167805,7 @@ export type Database = {
           total_received: number | null
           unit: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_payout_batch_export: {
@@ -165386,6 +167821,7 @@ export type Database = {
           provider_transfer_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "payout_batch_items_ambassador_id_fkey"
@@ -165446,6 +167882,7 @@ export type Database = {
           subtotal_amount: number | null
           total_amount: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "payout_batches_ambassador_id_fkey"
@@ -165505,6 +167942,7 @@ export type Database = {
           source_channel: string | null
           source_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "commission_ledger_override_plan_id_fkey"
@@ -165570,6 +168008,7 @@ export type Database = {
           liability_amount: number | null
           pending_items: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_phone_directory: {
@@ -165587,6 +168026,7 @@ export type Database = {
           source: string | null
           voice_webhook_url: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_playboxxx_business_leads: {
@@ -165625,6 +168065,7 @@ export type Database = {
           website: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_prior_customer_segments: {
@@ -165641,6 +168082,7 @@ export type Database = {
           store_id: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_product_profit_summary: {
@@ -165660,6 +168102,7 @@ export type Database = {
           units_per_box: number | null
           wholesale_price: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "products_brand_id_fkey"
@@ -165691,6 +168134,7 @@ export type Database = {
           total_material_cost: number | null
           wholesale_price_per_box: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_batches_office_id_fkey"
@@ -165727,6 +168171,7 @@ export type Database = {
           wholesale_price: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "products_all_brand_id_fkey"
@@ -165766,6 +168211,7 @@ export type Database = {
           profile_last_updated: string | null
           store_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           answered_of_4?: never
@@ -165818,6 +168264,7 @@ export type Database = {
           version: number | null
           wholesale_price_per_box_snapshot: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "batch_cost_history_batch_id_fkey"
@@ -165873,6 +168320,7 @@ export type Database = {
           store_name: string | null
           street: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_raw_inventory_available_by_product: {
@@ -165885,6 +168333,7 @@ export type Database = {
           unallocated_lbs: number | null
           unallocated_pct: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_reactivation_targets: {
@@ -165910,6 +168359,7 @@ export type Database = {
           store_name: string | null
           top_brand: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "stores_assigned_ambassador_id_fkey"
@@ -165933,6 +168383,7 @@ export type Database = {
           processing_count: number | null
           success_24h: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_recruiting_applicant_queue: {
@@ -165961,6 +168412,7 @@ export type Database = {
           state: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_rep_close_rate: {
@@ -165975,6 +168427,7 @@ export type Database = {
           total_revenue: number | null
           total_sessions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_rep_profit_metrics: {
@@ -165989,6 +168442,7 @@ export type Database = {
           total_sessions: number | null
           total_talk_seconds: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "live_call_sessions_business_id_fkey"
@@ -166018,6 +168472,7 @@ export type Database = {
           store_name: string | null
           suggested_order: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_revenue_momentum: {
@@ -166029,6 +168484,7 @@ export type Database = {
           prev_7d_profit: number | null
           prev_7d_revenue: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_route_candidates: {
@@ -166048,6 +168504,7 @@ export type Database = {
           value: number | null
           why: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_route_command_center: {
@@ -166077,6 +168534,7 @@ export type Database = {
           why: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_routes_overview: {
@@ -166100,6 +168558,7 @@ export type Database = {
           type: string | null
           worker_name: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           assignment_state?: never
@@ -166173,6 +168632,7 @@ export type Database = {
           store_id: string | null
           summary: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_sales_agent_rollup: {
@@ -166193,6 +168653,7 @@ export type Database = {
           texts_received: number | null
           texts_sent: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_sales_funnel: {
@@ -166209,6 +168670,7 @@ export type Database = {
           total_orders: number | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "live_call_sessions_campaign_id_fkey"
@@ -166250,6 +168712,7 @@ export type Database = {
           team_name: string | null
           team_role: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "sales_teams_business_id_fkey"
@@ -166273,6 +168736,7 @@ export type Database = {
           d_combiner_finished_at: string | null
           d_pass: boolean | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_sell_through_usage_audit: {
@@ -166291,6 +168755,7 @@ export type Database = {
           trend_related_feedback: number | null
           unique_ambassador_sessions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_services_io_business_leads: {
@@ -166373,6 +168838,7 @@ export type Database = {
           website_domain: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "ut_partner_leads_duplicate_of_fkey"
@@ -166457,6 +168923,7 @@ export type Database = {
           units_sold_last_30_days: number | null
           units_sold_last_7_days: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_action_panel: {
@@ -166488,6 +168955,7 @@ export type Database = {
           wholesale_ask: string | null
           zip: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_activity: {
@@ -166506,6 +168974,7 @@ export type Database = {
           subtype: string | null
           title: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_at_risk: {
@@ -166516,6 +168985,7 @@ export type Database = {
           relationship_status: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -166562,6 +169032,7 @@ export type Database = {
           product_name: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "bag_sale_ledger_brand_id_fkey"
@@ -166584,6 +169055,7 @@ export type Database = {
           total_tubes: number | null
           total_units: number | null
         }
+        ComputedFields: never
         Insert: {
           brand_name?: never
           order_date?: string | null
@@ -166658,6 +169130,7 @@ export type Database = {
           total_tubes: number | null
           total_units: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -166718,6 +169191,7 @@ export type Database = {
           total_tubes_lifetime: number | null
           total_units_lifetime: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -166784,6 +169258,7 @@ export type Database = {
           tubes: number | null
           tubes_as_of: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_commission_performance: {
@@ -166798,6 +169273,7 @@ export type Database = {
           store_name: string | null
           store_revenue: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_comms_detail: {
@@ -166821,6 +169297,7 @@ export type Database = {
           summary: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_contact_verification: {
@@ -166834,6 +169311,7 @@ export type Database = {
           verified_by_label: string | null
           verified_method: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -166904,6 +169382,7 @@ export type Database = {
           store_name: string | null
           total_revenue: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_invoice_activity: {
@@ -166913,6 +169392,7 @@ export type Database = {
           last_invoice_at: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_last_order_snapshot: {
@@ -166934,6 +169414,7 @@ export type Database = {
           store_name: string | null
           total_order_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -166988,6 +169469,7 @@ export type Database = {
           surviving_premises: number | null
           total_numbers: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_notes_clean: {
@@ -167004,6 +169486,7 @@ export type Database = {
           store_id: string | null
           written_on: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: never
           date_confidence?: string | null
@@ -167145,6 +169628,7 @@ export type Database = {
           store_id: string | null
           units_90d: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_store_id_fkey"
@@ -167211,6 +169695,7 @@ export type Database = {
           total_revenue: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_orders_driver_id_fkey"
@@ -167277,6 +169762,7 @@ export type Database = {
           total_answers: number | null
           total_attempts: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_answer_profile_business_id_fkey"
@@ -167405,6 +169891,7 @@ export type Database = {
           store_name: string | null
           tube_only_orders: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_products_carried: {
@@ -167413,6 +169900,7 @@ export type Database = {
           never_carried: string[] | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_relationship_rollup: {
@@ -167432,6 +169920,7 @@ export type Database = {
           state: string | null
           total: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_master_borough_id_fkey"
@@ -167478,6 +169967,7 @@ export type Database = {
           tubes: number | null
           tubes_as_of: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_tube_intel_summary: {
@@ -167488,6 +169978,7 @@ export type Database = {
           oldest_update: string | null
           store_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_tube_inventory_status_store_id_fkey"
@@ -167611,6 +170102,7 @@ export type Database = {
           store_id: string | null
           tube_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_tube_summary: {
@@ -167636,6 +170128,7 @@ export type Database = {
           tubes_prior_month: number | null
           tubes_this_month: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "stores_assigned_ambassador_id_fkey"
@@ -167654,6 +170147,7 @@ export type Database = {
           store_id: string | null
           tubes_on_hand: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_store_who_to_contact: {
@@ -167679,6 +170173,7 @@ export type Database = {
           total_texts_sent: number | null
           try_this_first: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "store_contacts_store_id_fkey"
@@ -167729,6 +170224,7 @@ export type Database = {
           supervisor_user_id: string | null
           total_days: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_supplier_contract_risk_index: {
@@ -167740,6 +170236,7 @@ export type Database = {
           risk_tier: string | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167774,6 +170271,7 @@ export type Database = {
           unit_cost: number | null
           units_in: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167803,6 +170301,7 @@ export type Database = {
           recent_cost_slope: number | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167832,6 +170331,7 @@ export type Database = {
           supplier_name: string | null
           volatility_pct: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167864,6 +170364,7 @@ export type Database = {
           supplier_name: string | null
           volatility_pct: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167894,6 +170395,7 @@ export type Database = {
           severity: string | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167925,6 +170427,7 @@ export type Database = {
           supplier_name: string | null
           updated_recommended_action: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -167952,6 +170455,7 @@ export type Database = {
           summary_reason: string | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_supplier_price_alerts: {
@@ -167969,6 +170473,7 @@ export type Database = {
           supplier_name: string | null
           volatility_pct: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_supplier_price_drift: {
@@ -167984,6 +170489,7 @@ export type Database = {
           receipts_count: number | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -168021,6 +170527,7 @@ export type Database = {
           supplier_name: string | null
           volatility_pct: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -168050,6 +170557,7 @@ export type Database = {
           supplier_name: string | null
           total_receipts_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_supplier_renegotiation_window: {
@@ -168063,6 +170571,7 @@ export type Database = {
           recommended_contact_window: string | null
           supplier_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inventory_cost_ledger_product_id_fkey"
@@ -168094,6 +170603,7 @@ export type Database = {
           total_receipts_count: number | null
           trend_score: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_supplier_yield_intelligence: {
@@ -168119,6 +170629,7 @@ export type Database = {
           yield_rank: number | null
           yield_stability_score: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_batches_supplier_id_fkey"
@@ -168141,6 +170652,7 @@ export type Database = {
           verified_stores: number | null
           wholesalers: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_territory_domination_score: {
@@ -168155,6 +170667,7 @@ export type Database = {
           total_addresses: number | null
           verified_stores: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_territory_execution_proof: {
@@ -168177,6 +170690,7 @@ export type Database = {
           task_status: string | null
           task_type: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_territory_neighborhood_kpis: {
@@ -168196,6 +170710,7 @@ export type Database = {
           verified_store_count: number | null
           wholesaler_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_text_campaign: {
@@ -168212,6 +170727,7 @@ export type Database = {
           store_name: string | null
           wave: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_tobacco_conversion_intelligence: {
@@ -168254,6 +170770,7 @@ export type Database = {
           waste_lbs: number | null
           waste_pct: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_batches_office_id_fkey"
@@ -168328,6 +170845,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -168540,6 +171058,7 @@ export type Database = {
           total_characters: number | null
           total_requests: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "tts_events_business_id_fkey"
@@ -168557,6 +171076,7 @@ export type Database = {
           total_bags_sold: number | null
           total_tubes_sold: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_tube_integrity_check: {
@@ -168572,6 +171092,7 @@ export type Database = {
           line_items_tubes: number | null
           mismatch: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_tube_reorder_alerts: {
@@ -168584,6 +171105,7 @@ export type Database = {
           store_id: string | null
           tubes_on_hand: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_tubes_sold_per_invoice: {
@@ -168594,6 +171116,7 @@ export type Database = {
           tubes_reversed: number | null
           tubes_sold: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "tube_sale_ledger_invoice_id_fkey"
@@ -168649,6 +171172,7 @@ export type Database = {
           tubes_reversed: number | null
           tubes_sold: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "tube_sale_ledger_store_id_fkey"
@@ -168769,6 +171293,7 @@ export type Database = {
           raw_address: string | null
           state: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ut_product_summary: {
@@ -168806,6 +171331,7 @@ export type Database = {
           updated_at: string | null
           visual_appeal_score: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ut_supplier_scorecard: {
@@ -168828,6 +171354,7 @@ export type Database = {
           supplier_type: string | null
           trending_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ut_supply: {
@@ -168894,6 +171421,7 @@ export type Database = {
           updated_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_call_eligible?: boolean | null
           ai_call_last_attempt_at?: string | null
@@ -169109,6 +171637,7 @@ export type Database = {
           status: string | null
           use_note: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_va_company_access: {
@@ -169126,6 +171655,7 @@ export type Database = {
           user_id: string | null
           vas_assigned: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_va_directory: {
@@ -169144,6 +171674,7 @@ export type Database = {
           role: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_vendor_performance_summary: {
@@ -169160,6 +171691,7 @@ export type Database = {
           vendor_id: string | null
           vendor_name: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_wholesale_register: {
@@ -169178,6 +171710,7 @@ export type Database = {
           wholesale_last_action: string | null
           wholesale_status: string | null
         }
+        ComputedFields: never
         Insert: {
           action_rank?: never
           address?: string | null
@@ -169224,6 +171757,7 @@ export type Database = {
           wholesaler_id: string | null
           width_in: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "marketplace_fulfillments_order_id_fkey"
@@ -169276,6 +171810,7 @@ export type Database = {
           verdict: string | null
           waste_lbs: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "production_batches_office_id_fkey"
@@ -169315,6 +171850,7 @@ export type Database = {
           tracking_number: string | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "marketplace_fulfillments_order_id_fkey"
@@ -169357,6 +171893,7 @@ export type Database = {
           qty: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "marketplace_order_items_order_id_fkey"
@@ -169400,6 +171937,7 @@ export type Database = {
           total_revenue_generated: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       wholesaler_supply_summary: {
@@ -169418,6 +171956,7 @@ export type Database = {
           unpaid_balance: number | null
           wholesaler_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -169628,12 +172167,18 @@ export type Database = {
         Args: { p_period_end: string; p_period_start: string }
         Returns: number
       }
-      ai_worker_performance_tick: { Args: never; Returns: Json }
+      ai_worker_performance_tick: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       ambassador_activity_day: {
         Args: { p_ambassador_id: string; p_day: string }
         Returns: Json
       }
-      ambassador_area_prospect_keys: { Args: never; Returns: string[] }
+      ambassador_area_prospect_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       ambassador_area_prospects_page: {
         Args: { p_neighborhood?: string; p_page?: number; p_search?: string }
         Returns: Json
@@ -169670,7 +172215,7 @@ export type Database = {
         }[]
       }
       ambassador_visible_prospects: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           candidate_id: string
           canonical_area: string
@@ -169690,7 +172235,7 @@ export type Database = {
         }[]
       }
       ambassador_visible_store_geography: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           borough: string
           city: string
@@ -169705,7 +172250,7 @@ export type Database = {
         }[]
       }
       ambassador_visible_stores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           access_source: string
           assigned_at: string
@@ -169742,7 +172287,7 @@ export type Database = {
         }
         Returns: Json
       }
-      ambassador_work_me: { Args: never; Returns: Json }
+      ambassador_work_me: { Args: Record<PropertyKey, never>; Returns: Json }
       ambassador_work_summary: {
         Args: {
           p_ambassador_id: string
@@ -169753,7 +172298,7 @@ export type Database = {
         Returns: Json
       }
       analyze_store_duplicate_groups: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bag_sale_ledger_count: number
           call_recordings_count: number
@@ -169823,7 +172368,7 @@ export type Database = {
         }[]
       }
       analyze_store_duplicate_groups_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_record_count: number
           duplicate_group_id: number
@@ -169899,7 +172444,7 @@ export type Database = {
         Returns: Json
       }
       assert_public_view_grants: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           detail: string
           role_name: string
@@ -169915,8 +172460,8 @@ export type Database = {
         }
         Returns: string
       }
-      audience_diagnostics: { Args: never; Returns: Json }
-      audit_actor_role: { Args: never; Returns: string }
+      audience_diagnostics: { Args: Record<PropertyKey, never>; Returns: Json }
+      audit_actor_role: { Args: Record<PropertyKey, never>; Returns: string }
       audit_compute_hash: {
         Args: { payload: Json; prev: string }
         Returns: string
@@ -169940,7 +172485,10 @@ export type Database = {
         Returns: Json
       }
       auto_lock_old_profiles: { Args: { p_days_old?: number }; Returns: number }
-      backfill_final_results: { Args: never; Returns: number }
+      backfill_final_results: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       backfill_invoice_line_item_costs: {
         Args: { p_from_date?: string; p_to_date?: string }
         Returns: {
@@ -169949,14 +172497,17 @@ export type Database = {
         }[]
       }
       backfill_marketplace_fulfillments: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           fulfillments_created: number
           orders_processed: number
         }[]
       }
-      backup_list_tables: { Args: never; Returns: string[] }
-      backup_schema_sql: { Args: never; Returns: string }
+      backup_list_tables: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      backup_schema_sql: { Args: Record<PropertyKey, never>; Returns: string }
       backup_table_page: {
         Args: { p_after: string; p_limit: number; p_table: string }
         Returns: Json
@@ -169987,7 +172538,10 @@ export type Database = {
         Args: { p_ambassador_id?: string; p_before_date?: string }
         Returns: number
       }
-      bulk_approve_enrichment: { Args: never; Returns: number }
+      bulk_approve_enrichment: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       bump_number_answered_v2: { Args: { p_id: string }; Returns: undefined }
       bump_number_usage: { Args: { p_number_id: string }; Returns: undefined }
       bump_number_usage_v2: { Args: { p_id: string }; Returns: undefined }
@@ -169999,7 +172553,10 @@ export type Database = {
         Args: { p_rows: Json }
         Returns: Json
       }
-      calculate_and_persist_drift_alerts: { Args: never; Returns: number }
+      calculate_and_persist_drift_alerts: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       calculate_creator_score: {
         Args: { p_creator_id: string }
         Returns: number
@@ -170090,7 +172647,7 @@ export type Database = {
       }
       can_send_messages: { Args: { user_id: string }; Returns: boolean }
       cancel_payout_batch: { Args: { p_batch_id: string }; Returns: undefined }
-      cb_dispatch_kpis: { Args: never; Returns: Json }
+      cb_dispatch_kpis: { Args: Record<PropertyKey, never>; Returns: Json }
       cb_recommend_quote: { Args: { p_request_id: string }; Returns: Json }
       check_autonomy_eligibility: {
         Args: { p_worker_id: string }
@@ -170214,7 +172771,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      claim_funding_portal_account: { Args: never; Returns: string }
+      claim_funding_portal_account: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       claim_funding_sms_batch: {
         Args: { p_limit?: number; p_max_attempts?: number }
         Returns: {
@@ -170374,7 +172934,10 @@ export type Database = {
               isSetofReturn: true
             }
           }
-      claim_receptionist_client_account: { Args: never; Returns: string }
+      claim_receptionist_client_account: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       cleanup_old_recalc_items: {
         Args: { p_days_old?: number }
         Returns: number
@@ -170383,7 +172946,10 @@ export type Database = {
         Args: { p_invite_id: string }
         Returns: Json
       }
-      close_stale_field_sessions: { Args: never; Returns: number }
+      close_stale_field_sessions: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       commit_import_batch: {
         Args: { _batch_id: string; _committed_by?: string }
         Returns: {
@@ -170415,7 +172981,10 @@ export type Database = {
         Args: { after: Json; before: Json }
         Returns: string[]
       }
-      compute_contact_cadence_status: { Args: never; Returns: undefined }
+      compute_contact_cadence_status: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       compute_device_reliability: {
         Args: { p_device_id: string }
         Returns: number
@@ -170451,7 +173020,10 @@ export type Database = {
         Args: { p_from: string; p_to: string }
         Returns: Json
       }
-      contact_status_overview: { Args: never; Returns: Json }
+      contact_status_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       contact_verification_auto_link: {
         Args: { p_contact_id: string; p_enabled: boolean }
         Returns: undefined
@@ -170593,7 +173165,7 @@ export type Database = {
           sent_to_email: string | null
           sent_to_phone: string | null
           status: string
-          target_link: Json
+          target_link: NonNullable<Json>
           token: string
           updated_at: string
         }
@@ -170657,7 +173229,10 @@ export type Database = {
         }
         Returns: string
       }
-      current_ambassador_id: { Args: never; Returns: string }
+      current_ambassador_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       dd_active_flash_sale_for_product: {
         Args: { p_product_id: string }
         Returns: {
@@ -170670,19 +173245,19 @@ export type Database = {
       dd_admin_update_draft: {
         Args: { p_draft_id: string; p_patch: Json }
         Returns: {
-          candidates: Json
+          candidates: NonNullable<Json>
           category: string | null
           confirmed_at: string | null
           confirmed_by: string | null
-          copy: Json
+          copy: NonNullable<Json>
           cost: number | null
           created_at: string
           created_by: string | null
           dimensions: Json | null
-          enhanced: Json
+          enhanced: NonNullable<Json>
           id: string
           image_variants: Json | null
-          input_photos: Json
+          input_photos: NonNullable<Json>
           inventory_qty: number | null
           label_extraction: Json | null
           label_photo_url: string | null
@@ -170697,19 +173272,19 @@ export type Database = {
           pack_count_set_by: string | null
           pack_count_source: string | null
           price_research: Json | null
-          pricing: Json
+          pricing: NonNullable<Json>
           product_name: string
           published_product_id: string | null
           recognition: Json | null
           rejection_reason: string | null
           reviewed_at: string | null
           reviewed_by: string | null
-          selected: Json
+          selected: NonNullable<Json>
           selected_candidate_urls: string[]
           sku: string | null
           source: string
           sourced_specs: Json | null
-          staged: Json
+          staged: NonNullable<Json>
           status: string
           submitted_at: string | null
           submitted_by: string | null
@@ -170759,7 +173334,10 @@ export type Database = {
         Args: { p_note?: string; p_reserve_id: string }
         Returns: Json
       }
-      dd_backfill_order_economics: { Args: never; Returns: Json }
+      dd_backfill_order_economics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       dd_calculate_order_profit: {
         Args: { p_order_id: string }
         Returns: number
@@ -170847,7 +173425,7 @@ export type Database = {
         Returns: undefined
       }
       dd_ensure_ambassador_affiliate: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           affiliate_id: string
           code: string
@@ -170859,7 +173437,10 @@ export type Database = {
         Args: { p_hours?: number }
         Returns: Json
       }
-      dd_generate_po_number: { Args: never; Returns: string }
+      dd_generate_po_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       dd_get_effective_margin_pct: {
         Args: { p_product_id: string; p_wholesaler_id: string }
         Returns: number
@@ -170895,18 +173476,24 @@ export type Database = {
           wholesaler_id: string
         }[]
       }
-      dd_link_guest_orders: { Args: never; Returns: number }
+      dd_link_guest_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       dd_link_wholesaler_to_store_master: {
         Args: { p_wholesaler_id: string }
         Returns: string
       }
-      dd_margin_floor: { Args: never; Returns: number }
-      dd_margin_nightly_sweep: { Args: never; Returns: Json }
+      dd_margin_floor: { Args: Record<PropertyKey, never>; Returns: number }
+      dd_margin_nightly_sweep: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       dd_margin_pct: {
         Args: { p_cost_cents: number; p_price_cents: number }
         Returns: number
       }
-      dd_margin_warn: { Args: never; Returns: number }
+      dd_margin_warn: { Args: Record<PropertyKey, never>; Returns: number }
       dd_n8n_catalog_ingest: { Args: { p_payload: Json }; Returns: Json }
       dd_pending_clawback_cents: {
         Args: { p_wholesaler_id: string }
@@ -171099,8 +173686,8 @@ export type Database = {
           cost_source: string
         }[]
       }
-      dd_target_b2b: { Args: never; Returns: number }
-      dd_target_d2c: { Args: never; Returns: number }
+      dd_target_b2b: { Args: Record<PropertyKey, never>; Returns: number }
+      dd_target_d2c: { Args: Record<PropertyKey, never>; Returns: number }
       dd_update_product_pricing: {
         Args: {
           p_allow_override?: boolean
@@ -171227,8 +173814,11 @@ export type Database = {
         }
         Returns: Json
       }
-      debug_auth: { Args: never; Returns: Json }
-      decay_risk_scores: { Args: never; Returns: undefined }
+      debug_auth: { Args: Record<PropertyKey, never>; Returns: Json }
+      decay_risk_scores: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       dedupe_store_notes: { Args: { p_store_id: string }; Returns: number }
       default_cadence_days: { Args: { status: string }; Returns: number }
       delete_invoice_cascade: { Args: { p_invoice_id: string }; Returns: Json }
@@ -171251,7 +173841,7 @@ export type Database = {
       }
       detect_intent_conflicts: { Args: { p_intent_id: string }; Returns: Json }
       detect_store_address_duplicates: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_dates: string[]
           duplicate_group_id: number
@@ -171264,7 +173854,7 @@ export type Database = {
         }[]
       }
       detect_store_phone_name_duplicates: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           distinct_addresses: number
@@ -171287,7 +173877,7 @@ export type Database = {
       dev_can_see_project: { Args: { _project_id: string }; Returns: boolean }
       dialer_claim_watchdog: { Args: { p_business_id: string }; Returns: Json }
       dialer_stuck_call_sweep: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           swept_count: number
         }[]
@@ -171306,11 +173896,17 @@ export type Database = {
         }[]
       }
       disarm_dialer:
-        | { Args: never; Returns: Json }
+        | { Args: Record<PropertyKey, never>; Returns: Json }
         | { Args: { p_business_id?: string }; Returns: Json }
-      distribute_leads_to_vas: { Args: never; Returns: Json }
-      engagement_scores_tick: { Args: never; Returns: Json }
-      enrich_store_contacts: { Args: never; Returns: Json }
+      distribute_leads_to_vas: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      engagement_scores_tick: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      enrich_store_contacts: { Args: Record<PropertyKey, never>; Returns: Json }
       ensure_store_brand_relationships: {
         Args: { p_store_id: string }
         Returns: undefined
@@ -171350,9 +173946,15 @@ export type Database = {
         }
         Returns: Json
       }
-      expansion_scores_tick: { Args: never; Returns: Json }
-      expire_old_simulations: { Args: never; Returns: undefined }
-      expire_old_va_invites: { Args: never; Returns: number }
+      expansion_scores_tick: { Args: Record<PropertyKey, never>; Returns: Json }
+      expire_old_simulations: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      expire_old_va_invites: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       export_payout_batch_csv: {
         Args: { p_batch_id: string }
         Returns: {
@@ -171463,7 +174065,7 @@ export type Database = {
         }
         Returns: string
       }
-      floor9_engine_tick: { Args: never; Returns: Json }
+      floor9_engine_tick: { Args: Record<PropertyKey, never>; Returns: Json }
       force_portal_logout: {
         Args: { _reason?: string; _target_user_id: string }
         Returns: boolean
@@ -171490,7 +174092,7 @@ export type Database = {
         Returns: number
       }
       get_active_autonomy_policy: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           allowed_roles_to_approve: string[]
           allowed_territories: string[] | null
@@ -171534,7 +174136,7 @@ export type Database = {
         Returns: Json
       }
       get_audit_integrity: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           broken_links: number
           rows_checked: number
@@ -171588,7 +174190,7 @@ export type Database = {
         }[]
       }
       get_capital_plan_totals: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           amount_approved: number
           amount_funded: number
@@ -171608,10 +174210,19 @@ export type Database = {
         }
         Returns: number
       }
-      get_creator_dashboard_summary: { Args: never; Returns: Json }
-      get_creator_profile_completion: { Args: never; Returns: Json }
+      get_creator_dashboard_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_creator_profile_completion: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_creator_public_profile: { Args: { p_slug: string }; Returns: Json }
-      get_creator_recommendations: { Args: never; Returns: Json }
+      get_creator_recommendations: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_cron_job_state: {
         Args: { p_jobname: string }
         Returns: {
@@ -171636,8 +174247,14 @@ export type Database = {
           title: string
         }[]
       }
-      get_current_user_role: { Args: never; Returns: string }
-      get_intent_queue_health: { Args: never; Returns: Json }
+      get_current_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_intent_queue_health: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_invite_by_token: {
         Args: { p_token: string }
         Returns: {
@@ -171658,10 +174275,16 @@ export type Database = {
         }[]
       }
       get_managed_office_ids: { Args: { _user_id: string }; Returns: string[] }
-      get_ops_dashboard_metrics: { Args: never; Returns: Json }
+      get_ops_dashboard_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_payout_statement: { Args: { p_batch_id: string }; Returns: Json }
-      get_phase5_mode: { Args: never; Returns: Json }
-      get_portal_queue_health: { Args: never; Returns: Json }
+      get_phase5_mode: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_portal_queue_health: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_provider_profile_data: {
         Args: { p_provider_id: string }
         Returns: Json
@@ -171700,7 +174323,7 @@ export type Database = {
         }[]
       }
       get_public_store_locator: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           city: string
           lat: number
@@ -171837,12 +174460,18 @@ export type Database = {
       increment_discount_usage: { Args: { p_code: string }; Returns: undefined }
       increment_received: { Args: { num: string }; Returns: number }
       increment_sent: { Args: { num: string }; Returns: number }
-      ingest_bland_cost_tick: { Args: never; Returns: Json }
+      ingest_bland_cost_tick: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       ingest_business_lead: { Args: { p: Json }; Returns: Json }
       ingest_portal_actions: { Args: { _actions: Json }; Returns: Json }
       ingest_recruiting_applicant: { Args: { p_payload: Json }; Returns: Json }
       ingest_territory_addresses: { Args: { p_addresses: Json }; Returns: Json }
-      ingest_twilio_cost_tick: { Args: never; Returns: Json }
+      ingest_twilio_cost_tick: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       invite_redirect_for_role: { Args: { p_role: string }; Returns: string }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_user: { Args: { p_user_id: string }; Returns: boolean }
@@ -171878,7 +174507,7 @@ export type Database = {
       }
       is_elevated_admin: { Args: { _user_id: string }; Returns: boolean }
       is_elevated_user:
-        | { Args: never; Returns: boolean }
+        | { Args: Record<PropertyKey, never>; Returns: boolean }
         | { Args: { _user_id: string }; Returns: boolean }
       is_field_observation: {
         Args: { raw: string; src: string }
@@ -171892,7 +174521,10 @@ export type Database = {
         Args: { _client_id: string; _user_id: string }
         Returns: boolean
       }
-      is_funding_operator: { Args: never; Returns: boolean }
+      is_funding_operator: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_funding_staff: { Args: { _user_id: string }; Returns: boolean }
       is_grants_staff: { Args: { _user_id?: string }; Returns: boolean }
       is_internal_staff: { Args: { _user_id?: string }; Returns: boolean }
@@ -171926,13 +174558,13 @@ export type Database = {
       is_promo_sample_brand_key: { Args: { _key: string }; Returns: boolean }
       is_sales_team_manager: { Args: { _team_id: string }; Returns: boolean }
       is_sbo_operator: { Args: { _user_id?: string }; Returns: boolean }
-      is_simulation_mode: { Args: never; Returns: boolean }
+      is_simulation_mode: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_store_user_for: {
         Args: { _store_id: string; _user_id: string }
         Returns: boolean
       }
-      is_ut_staff: { Args: never; Returns: boolean }
+      is_ut_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_va: { Args: { _user_id: string }; Returns: boolean }
       log_ai_audit_event: {
         Args: {
@@ -172019,7 +174651,10 @@ export type Database = {
         Args: { p_thread_id: string }
         Returns: undefined
       }
-      mark_overdue_followups: { Args: never; Returns: undefined }
+      mark_overdue_followups: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       mark_payout_batch_paid: {
         Args: { p_batch_id: string; p_export_ref?: string }
         Returns: undefined
@@ -172178,7 +174813,7 @@ export type Database = {
       }
       merge_survivor_score: { Args: { _store_id: string }; Returns: number }
       my_field_store_ids: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           store_id: string
         }[]
@@ -172223,7 +174858,7 @@ export type Database = {
         Returns: Json
       }
       owner_area_coverage: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           area: string
           needs_gps: number
@@ -172255,7 +174890,7 @@ export type Database = {
       owns_ut_venue: { Args: { _venue_id: string }; Returns: boolean }
       portal_invite_info: { Args: { p_token_hash: string }; Returns: Json }
       preview_address_extractions: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           conflict: boolean
           conflict_reason: string
@@ -172274,7 +174909,7 @@ export type Database = {
       }
       preview_invoice_repair: { Args: { p_invoice_id: string }; Returns: Json }
       preview_pass2_extraction: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           conflict: boolean
           conflict_reason: string
@@ -172318,8 +174953,11 @@ export type Database = {
         Returns: undefined
       }
       process_paid_order: { Args: { p_order_id: string }; Returns: Json }
-      process_recalc_queue: { Args: never; Returns: Json }
-      process_settlement_releases: { Args: never; Returns: number }
+      process_recalc_queue: { Args: Record<PropertyKey, never>; Returns: Json }
+      process_settlement_releases: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       production_batch_office_access: {
         Args: { _batch_id: string; _user_id: string }
         Returns: boolean
@@ -172392,8 +175030,14 @@ export type Database = {
         }
         Returns: Json
       }
-      recompute_all_funding_dfs: { Args: never; Returns: number }
-      recompute_answer_rates: { Args: never; Returns: undefined }
+      recompute_all_funding_dfs: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      recompute_answer_rates: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       recompute_funding_fee: { Args: { p_client_id: string }; Returns: number }
       record_application_status: {
         Args: {
@@ -172412,10 +175056,19 @@ export type Database = {
         Args: { p_token_hash: string; p_user_id: string }
         Returns: Json
       }
-      refresh_merge_analysis_cache: { Args: never; Returns: Json }
+      refresh_merge_analysis_cache: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       refresh_stop_reasons: { Args: { p_route_id?: string }; Returns: number }
-      refresh_store_intelligence: { Args: never; Returns: undefined }
-      refresh_store_invoice_activity: { Args: never; Returns: undefined }
+      refresh_store_intelligence: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      refresh_store_invoice_activity: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       registry_reject_secrets: { Args: { _t: string }; Returns: boolean }
       reinstate_user_access: { Args: { _invite_id: string }; Returns: boolean }
       reject_enrichment_candidate: {
@@ -172486,8 +175139,14 @@ export type Database = {
         }
         Returns: Json
       }
-      reset_daily_number_counts: { Args: never; Returns: undefined }
-      reset_daily_number_counts_v2: { Args: never; Returns: undefined }
+      reset_daily_number_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      reset_daily_number_counts_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       resolve_audience_count: {
         Args: { p_segment_id: string }
         Returns: number
@@ -172694,7 +175353,10 @@ export type Database = {
           total_orders: number
         }[]
       }
-      resolve_previous_customers_count: { Args: never; Returns: number }
+      resolve_previous_customers_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       resolve_recording_consent: {
         Args: { p_phone: string }
         Returns: {
@@ -172785,7 +175447,7 @@ export type Database = {
       }
       route_log_gps: { Args: { p_points: Json }; Returns: number }
       route_master_list: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           ambassador_name: string
           name: string
@@ -172978,7 +175640,7 @@ export type Database = {
         Args: { _store_id: string }
         Returns: Json
       }
-      security_check: { Args: never; Returns: Json }
+      security_check: { Args: Record<PropertyKey, never>; Returns: Json }
       seed_outbound_queue_from_inventory: {
         Args: { p_business_id: string; p_mode?: string }
         Returns: Json
@@ -173162,7 +175824,7 @@ export type Database = {
         }[]
       }
       sf_resolve_pool: { Args: { _lead_source: string }; Returns: string }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       skip_payout_item: {
         Args: { p_item_id: string; p_reason: string }
@@ -173219,7 +175881,7 @@ export type Database = {
         Returns: undefined
       }
       stock_from_note: { Args: { raw: string }; Returns: number }
-      stop_all_outreach: { Args: never; Returns: Json }
+      stop_all_outreach: { Args: Record<PropertyKey, never>; Returns: Json }
       store_portal_add_owner_store: {
         Args: {
           p_address: string
@@ -173238,7 +175900,7 @@ export type Database = {
         Returns: Json
       }
       store_portal_catalog: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           brand: string
           name: string
@@ -173256,11 +175918,20 @@ export type Database = {
           tubes_updated_at: string
         }[]
       }
-      store_portal_is_live: { Args: never; Returns: boolean }
-      store_portal_launch_state: { Args: never; Returns: Json }
-      store_portal_onboarding_counts: { Args: never; Returns: Json }
+      store_portal_is_live: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      store_portal_launch_state: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      store_portal_onboarding_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       store_portal_owner_pending_stores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           city: string
@@ -173277,7 +175948,7 @@ export type Database = {
         }[]
       }
       store_portal_owner_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           batch_id: string
@@ -173298,7 +175969,7 @@ export type Database = {
         Returns: Json
       }
       store_portal_owner_stores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           approval: string
@@ -173330,7 +176001,7 @@ export type Database = {
           deliver_by: string | null
           delivered_at: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           pending_route_stop_id: string | null
           request_type: string
@@ -173360,7 +176031,7 @@ export type Database = {
         Returns: boolean
       }
       store_portal_stores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string
           city: string
@@ -173470,7 +176141,7 @@ export type Database = {
           invited_at: string | null
           is_active: boolean
           last_active_at: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           name: string
           notes: string | null
           offers_red_carpet: boolean
@@ -173534,7 +176205,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      update_relationship_status: { Args: never; Returns: undefined }
+      update_relationship_status: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       upsert_leaderboard_stat: {
         Args: { p_field: string; p_increment?: number; p_va_id: string }
         Returns: undefined
@@ -173552,16 +176226,22 @@ export type Database = {
       }
       user_has_store_access: { Args: { _store_id: string }; Returns: boolean }
       user_is_owner: { Args: { _user_id: string }; Returns: boolean }
-      ut_calculate_ai_scores: { Args: never; Returns: number }
+      ut_calculate_ai_scores: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       ut_can_partner_publish: { Args: { p_partner_id: string }; Returns: Json }
       ut_generate_recommendations: {
         Args: { p_event_request_id: string }
         Returns: Json
       }
-      ut_get_lead_stats: { Args: never; Returns: Json }
-      ut_get_outcome_distribution: { Args: never; Returns: Json }
+      ut_get_lead_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      ut_get_outcome_distribution: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       ut_get_territory_heatmap: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string
           city: string
@@ -173572,8 +176252,13 @@ export type Database = {
           total_leads: number
         }[]
       }
-      ut_get_va_performance: { Args: never; Returns: Json }
-      ut_score_products: { Args: never; Returns: number }
+      ut_get_va_performance: { Args: Record<PropertyKey, never>; Returns: Json }
+      ut_is_admin: { Args: { _uid: string }; Returns: boolean }
+      ut_my_ambassador_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      ut_score_products: { Args: Record<PropertyKey, never>; Returns: number }
       ut_upsert_partner_lead: {
         Args: { p: Json }
         Returns: {
@@ -173633,7 +176318,10 @@ export type Database = {
       void_payout_batch: { Args: { p_batch_id: string }; Returns: undefined }
       vt_calculate_quote: { Args: { p_request_id: string }; Returns: Json }
       vt_check_payout_eligibility: { Args: { p_job_id: string }; Returns: Json }
-      vt_refresh_coverage_zones: { Args: never; Returns: number }
+      vt_refresh_coverage_zones: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       vt_score_assignment: {
         Args: { p_request_id: string }
         Returns: {

@@ -3,12 +3,17 @@
 // NEVER writes directly to UFT's database
 // ═══════════════════════════════════════════════════════════════════════
 
-const UFT_API_BASE = `https://pxylmrmwqmxotqffejbe.supabase.co/functions/v1`;
+import { supabase } from '@/integrations/supabase/client';
 
-const uftHeaders = {
-  'Content-Type': 'application/json',
-  'Authorization': 'Bearer DYNASTY_OS_2026_UFT_xK9mP3qR7vL2nW8',
-};
+// Calls go through the uft-admin-proxy server function, which checks the
+// signed-in user is owner/admin and holds the marketplace key server-side.
+async function uftCall(endpoint: string, opts: { query?: Record<string, string | undefined>; body?: unknown } = {}): Promise<any> {
+  const { data, error } = await supabase.functions.invoke('uft-admin-proxy', {
+    body: { endpoint, query: opts.query ?? {}, body: opts.body },
+  });
+  if (error) throw new Error(error.message || `Marketplace request failed (${endpoint})`);
+  return data;
+}
 
 export interface UFTPlatformMetrics {
   total_vendors: number;
@@ -106,63 +111,41 @@ export interface UFTVendorListResponse {
 }
 
 export async function getUFTPlatformMetrics(): Promise<UFTPlatformMetrics> {
-  const res = await fetch(`${UFT_API_BASE}/ut-get-platform-metrics`, {
-    headers: uftHeaders,
-  });
-  if (!res.ok) throw new Error('Failed to fetch UFT metrics');
-  return res.json();
+  return uftCall('ut-get-platform-metrics');
 }
+
 
 export async function getUFTVendorSummary(vendorId: string): Promise<UFTVendorSummary> {
-  const res = await fetch(`${UFT_API_BASE}/ut-get-vendor-summary?vendor_id=${vendorId}`, {
-    headers: uftHeaders,
-  });
-  if (!res.ok) throw new Error('Failed to fetch vendor summary');
-  return res.json();
+  return uftCall('ut-get-vendor-summary', { query: { vendor_id: vendorId } });
 }
 
+
 export async function getUFTAmbassadorLeaderboard(): Promise<UFTAmbassador[]> {
-  const res = await fetch(`${UFT_API_BASE}/ut-get-ambassador-leaderboard`, {
-    headers: uftHeaders,
-  });
-  if (!res.ok) throw new Error('Failed to fetch ambassador leaderboard');
-  const data = await res.json();
-  return data.leaderboard || [];
+  const data = await uftCall('ut-get-ambassador-leaderboard');
+  return data?.leaderboard || [];
 }
+
 
 // ─────────────────────────────────────────────────────────────────────
 // Payout management
 // ─────────────────────────────────────────────────────────────────────
 export async function getUFTPayoutRequests(status?: string): Promise<UFTPayoutResponse> {
-  const url = status
-    ? `${UFT_API_BASE}/ut-get-payout-requests?status=${status}`
-    : `${UFT_API_BASE}/ut-get-payout-requests`;
-  const res = await fetch(url, { headers: uftHeaders });
-  if (!res.ok) throw new Error('Failed to fetch payouts');
-  return res.json();
+  return uftCall('ut-get-payout-requests', { query: { status } });
 }
 
+
 export async function updateUFTPayoutStatus(payoutId: string, status: string, notes?: string) {
-  const res = await fetch(`${UFT_API_BASE}/ut-update-payout-status`, {
-    method: 'POST',
-    headers: uftHeaders,
-    body: JSON.stringify({ payout_id: payoutId, status, notes }),
-  });
-  if (!res.ok) throw new Error('Failed to update payout');
-  return res.json();
+  return uftCall('ut-update-payout-status', { body: { payout_id: payoutId, status, notes } });
 }
+
 
 // ─────────────────────────────────────────────────────────────────────
 // Vendor verification
 // ─────────────────────────────────────────────────────────────────────
 export async function getUFTVerificationQueue(type?: string): Promise<{ items: UFTVerificationItem[] }> {
-  const url = type
-    ? `${UFT_API_BASE}/ut-get-verification-queue?type=${type}`
-    : `${UFT_API_BASE}/ut-get-verification-queue`;
-  const res = await fetch(url, { headers: uftHeaders });
-  if (!res.ok) throw new Error('Failed to fetch queue');
-  return res.json();
+  return uftCall('ut-get-verification-queue', { query: { type } });
 }
+
 
 export async function updateUFTVendorVerification(
   vendorId: string,
@@ -170,19 +153,9 @@ export async function updateUFTVendorVerification(
   status: string,
   reason?: string,
 ) {
-  const res = await fetch(`${UFT_API_BASE}/ut-update-vendor-verification`, {
-    method: 'POST',
-    headers: uftHeaders,
-    body: JSON.stringify({
-      vendor_id: vendorId,
-      vendor_type: vendorType,
-      status,
-      reason,
-    }),
-  });
-  if (!res.ok) throw new Error('Failed to update verification');
-  return res.json();
+  return uftCall('ut-update-vendor-verification', { body: { vendor_id: vendorId, vendor_type: vendorType, status, reason } });
 }
+
 
 // ─────────────────────────────────────────────────────────────────────
 // Vendor list and management
@@ -192,22 +165,14 @@ export async function getUFTVendorsList(
   limit = 50,
   offset = 0,
 ): Promise<UFTVendorListResponse> {
-  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
-  if (type) params.set('type', type);
-  const res = await fetch(`${UFT_API_BASE}/ut-get-vendors-list?${params}`, { headers: uftHeaders });
-  if (!res.ok) throw new Error('Failed to fetch vendors');
-  return res.json();
+  return uftCall('ut-get-vendors-list', { query: { limit: String(limit), offset: String(offset), type } });
 }
 
+
 export async function updateUFTVendorStatus(vendorId: string, vendorType: string, status: string) {
-  const res = await fetch(`${UFT_API_BASE}/ut-update-vendor-status`, {
-    method: 'POST',
-    headers: uftHeaders,
-    body: JSON.stringify({ vendor_id: vendorId, vendor_type: vendorType, status }),
-  });
-  if (!res.ok) throw new Error('Failed to update vendor');
-  return res.json();
+  return uftCall('ut-update-vendor-status', { body: { vendor_id: vendorId, vendor_type: vendorType, status } });
 }
+
 
 // ─────────────────────────────────────────────────────────────────────
 // Transportation referrals (TopTier integration)
@@ -230,11 +195,6 @@ export interface UFTTransportReferralsResponse {
 export async function getUFTTransportReferrals(
   status?: string,
 ): Promise<UFTTransportReferralsResponse> {
-  const params = status ? `?status=${status}` : '';
-  const res = await fetch(
-    `${UFT_API_BASE}/ut-get-transport-referrals${params}`,
-    { headers: uftHeaders },
-  );
-  if (!res.ok) throw new Error('Failed to fetch transport referrals');
-  return res.json();
+  return uftCall('ut-get-transport-referrals', { query: { status } });
 }
+

@@ -4142,6 +4142,8 @@ export default function AppRoutes() {
       {/* UFT PLATFORM COMMAND CENTER                                                */}
       {/* ═══════════════════════════════════════════════════════════════════════════ */}
       <Route element={<ProtectedLayout />}>
+       {/* UT operator console: owner/admin only (security fix 2026-12-01) */}
+       <Route element={<RequireRole allowedRoles={['admin']} showLocked><Outlet /></RequireRole>}>
         <Route path="/uft" element={<Navigate to="/uft/dashboard" replace />} />
         <Route path="/uft/dashboard" element={<UFTDashboard />} />
         <Route path="/uft/revenue" element={<UFTRevenue />} />
@@ -4153,13 +4155,14 @@ export default function AppRoutes() {
         <Route path="/uft/suppliers" element={<UFTSuppliers />} />
         <Route path="/uft/recruiting" element={<UFTRecruiting />} />
         <Route path="/uft/ambassador-recruiting" element={<UFTAmbassadorRecruiting />} />
+       </Route>
       </Route>
 
       {/* ═══════════════════════════════════════════════════════════════════════════ */}
       {/* UNFORGETTABLE TIMES HUB                                                    */}
       {/* ═══════════════════════════════════════════════════════════════════════════ */}
       <Route element={<ProtectedLayout />}>
-        <Route path="/os/unforgettable" element={<UTHubLayout />}>
+        <Route path="/os/unforgettable" element={<RequireRole allowedRoles={['admin']} showLocked><UTHubLayout /></RequireRole>}>
           <Route index element={<UTPenthouse />} />
           <Route path="intelligence" element={<UTIntelligenceCommandCenter />} />
           <Route path="territory" element={<UTTerritoryControl />} />
@@ -4175,6 +4178,7 @@ export default function AppRoutes() {
           <Route path="suppliers" element={<UTSupplierConsole />} />
           <Route path="automation" element={<UTAutomation />} />
           <Route path="pricing-intelligence" element={<UTPricingIntelligence />} />
+          <Route path="staff-management" element={<UTStaffManagement />} />
           <Route path="staff" element={<UnforgettableStaff />} />
           <Route path="staff/new" element={<UnforgettableStaffNew />} />
           <Route path="staff/categories" element={<UnforgettableStaffCategories />} />
