@@ -114,3 +114,8 @@
 
 - [ ] Owner: rotate the UT marketplace key (it was public in old app code), then add it as UFT_MARKETPLACE_API_KEY in Project Settings → Secrets
 - [ ] Owner decision: shared business_leads table lets any signed-in user manage all businesses' leads
+
+## Phase 3 infrastructure (2026-12-01)
+- [x] Read-only audit + local contract module/tests (docs/audits/PHASE3_MASTER_INFRASTRUCTURE.md)
+- [ ] P1–P7 patch assignments — waiting on owner approvals + staging project
+- [ ] Clipper Connect / Earn Hub / TopTier contract check — waiting on workspace access

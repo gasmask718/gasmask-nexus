@@ -26,3 +26,5 @@
 - UT operator console (/os/unforgettable/*, /uft/*) is wrapped in RequireRole admin; UT money/PII tables (bookings, customers, vendor payments, ambassador payouts/referrals, inquiries, ambassador records) use public.ut_is_admin(), with ambassadors limited to their own rows via ut_my_ambassador_ids(), because they were open to every signed-in user.
 - The browser never calls the UT marketplace API directly: src/services/uftApi.ts goes through the uft-admin-proxy function (owner/admin JWT check, endpoint allowlist, UFT_MARKETPLACE_API_KEY secret), so no marketplace key ships to the client.
 - UT screens with no saved data behind them show a "Sample data" banner (SAMPLE_DATA_PATHS in UTHubLayout) rather than presenting generated numbers as real.
+- Cross-system event, retry, idempotency, finance-redaction and Media Factory rules live in src/lib/integrations/contracts.ts (pure, tested); server code must mirror it so all integrations agree. Media Factory stays disabled/mock until a separate staging project exists.
+- Dynasty Connect (dc_*) is the canonical calling system; legacy dialer_*/power-dialer paths are fold-in candidates, never a new dialer.
