@@ -72,6 +72,88 @@ Read-only. No calls, texts, payments, generation, secret values or production wr
 - **A8 Local isolated code:** pure-function tests only, such as a campaign-state classifier and a contract schema validator, with no database, functions or keys. This is the only build that is demonstrably isolated. Everything else waits on staging (A5, option 2).
 - **A9 Before any campaign runs:** your decision on the 29 stale "active" campaigns (mark them paused?), plus the DNC list restore.
 
+
+## Finalization — UT operational integration design
+
+### Evidence and blockers (confirmed this turn)
+- TopTier (fbd8844c-…) joins Clipper Connect and Earn Hub as **inaccessible** from this workspace. Its side is only known through the local tt-* functions and receive-toptier-event.
+- Existing tables to reuse:
+  - corporate events: corporate_event_* (requests, proposals, venues, rentals, staff roles, bundles), plus tt_corporate_accounts
+  - recruiting: recruiting_* (applicants, campaigns, roles, intake events)
+  - affiliates: affiliate_clicks, affiliate_conversions
+  - UT partners: ut_partner_* (venue, rental, food, creative)
+  - UT suppliers: ut_supplier_* (quotes, negotiations, price/volume history, risk)
+- **Missing for certain:** school sales and a PR campaign approval flow. Neither has a table.
+- Isolated local environment: **not verified** for anything that touches the database, functions or keys, because drafts share functions and keys with the live app. Only pure TypeScript modules and tests are isolated (A8). Everything below is a patch assignment, not deployed.
+
+### Canonical ownership
+| Domain | Owner | Key path |
+|---|---|---|
+| Human + AI calling | Dynasty Connect | dc_* and dc-* functions, pipelines/unforgettable-times |
+| CRM leads | business_leads (shared lane) → dc_leads | ingest_business_lead, dc-lead-promote-and-queue |
+| Marketplace data | UT platform | uft-admin-proxy (outbound), receive-ut-* (inbound) |
+| Clippers | Clipper Connect (external) | local clipper_* = mirror until A0 |
+| Earnings/payouts | Earn Hub (external, unverified) | local payout functions stay admin-only |
+| Corporate events | corporate_event_* | extend with a school segment (no new pipeline) |
+| Suppliers | ut_supplier_* | read-only reporting views |
+| Recruiting/creators | recruiting_* | playboxxx-recruiting-ingest |
+| Media | Media Factory (mock only) | contract below |
+
+### Contract rules (every cross-system call)
+- Auth: a signed HMAC header with a per-partner secret for system-to-system calls; a user JWT plus a role check for people. Fail closed with 401/403.
+- Idempotency: an `Idempotency-Key` header, stored on a PLAIN unique index (see memory). A replay returns the original result.
+- Events: `{event_id, event_type, source, tenant(business), occurred_at, payload, schema_version}`. Unknown fields go to mirror_extra and are echoed back.
+- Retry: exponential backoff (1m, 5m, 30m, 2h, 12h), then a dead-letter row and an ops alert.
+- Reconciliation: a nightly count-and-sum compare per event type between both sides. Mismatches go to the review queue, never auto-fix.
+
+### Event mapping (UT)
+- ut.venue/staff/rental/ambassador.upserted → the existing receive-ut-*
+- ut.booking.created/paid → booking mirror. The money fields are manager-only.
+- dc.call.completed → dc_call_logs → UT lead outcome
+- clipper.submission.approved / clipper.earning.posted → Clipper mirror (once access is granted)
+- media.job.status_changed → Media Factory callback
+
+### Roles
+- Tenant: membership through business_members per business.
+- Task-scoped staff: they read only the rows tied to their open tasks (ai_work_tasks / ops tasks), through a security-definer helper.
+- Manager-only financial records: a new `finance_manager` role in user_roles, plus has_finance_access() covering bookings money, payouts, supplier prices and earnings. Only the owner can grant it.
+
+### School/corporate pipeline
+Add `segment` ('school', 'corporate') to corporate_event_requests. Stages: lead → contacted → proposal → contract → booked → delivered. Calling goes through the Dynasty Connect UT pipeline. No new dialer.
+
+### PR approval
+Add a pr_campaigns table: draft → owner_review → approved → scheduled. Nothing goes out without the owner's approval, and every send goes through the outreach switchboard.
+
+### Supplier reporting
+Read-only views over ut_supplier_* (response rate, quote win rate, price trend, risk), with the price columns manager-only.
+
+### Metrics
+Every tile reads live views. Screens without a source keep the existing "Sample data" banner.
+
+### Media Factory contract (disabled, mock only)
+- POST /media-jobs {idempotency_key, tenant, brand, job_type:'venue_preview', source_asset_paths[], constraints{camera_only:true, ai_label:true}} → 202 {job_id, status:'queued'}
+- GET /media-jobs/:id → {status: queued|generating|needs_approval|approved|rejected|delivered|failed, asset_paths[]}
+- Callback POST to the UT URL, signed with HMAC: {event_id, job_id, status, asset_paths}
+- Flag media_factory_enabled=false, provider='mock', budget cap 0. The UT venue team must confirm the fields; their draft is not visible from here.
+
+### Acceptance tests
+1. Unsigned or wrong-signature calls → 401/403.
+2. Same Idempotency-Key twice → a single row and the same response.
+3. A worker without a task gets zero rows; a finance-only column read by a non-manager is denied.
+4. Unknown event fields land in mirror_extra and are echoed.
+5. Retry reaches the dead letter after 5 failures.
+6. Reconciliation flags a deliberately mismatched count.
+7. Media mock job: queued → needs_approval → approved → callback signed. Real providers are never called.
+8. PR send without approval is blocked.
+9. Every metric tile matches a direct count query.
+All database tests run inside rolled-back transactions on staging (A5, option 2).
+
+### Blockers
+- Clipper Connect, Earn Hub and TopTier: share them into this workspace or send their contract docs.
+- A staging project with its own Cloud, for anything beyond pure local tests.
+- UT venue team confirmation of the Media contract.
+- Owner approval: finance_manager, the school segment and pr_campaigns schema, the stale campaigns and the DNC restore.
+
 ## Needs you
 - Confirm whether Clipper Nation is meant to be this backend or a separate project (A0).
 - Share Clipper Connect and Earn Hub into this workspace, or send their contracts.
