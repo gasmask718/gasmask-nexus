@@ -110,4 +110,4 @@
 ## Account Registry (owner-only) — in progress
 - [x] Tables, owner-only RLS, secret guard, history, import RPC, seed
 - [x] Page /penthouse/account-registry + nav, unit tests
-- [ ] Role access test (rolled back), build check, commit
+- [x] Role access test (rolled back), build check, commit
