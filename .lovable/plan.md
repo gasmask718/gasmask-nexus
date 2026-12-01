@@ -46,8 +46,36 @@ Read-only. No calls, texts, payments, generation, secret values or production wr
   No deploy happens from this chat.
 - **A6 Gap list:** Shopify, contracts, PR and Make media flows. Each one is a proposed module that reuses CRM and business_leads, waiting on your go-ahead.
 
+
+## Extension — Dynasty Connect, Clipper Connect, Earn Hub
+
+### Access blockers (confirmed this turn)
+- **Dynasty Clipper Connect** (e68b1c2c-…) and **Dynasty Earn Hub** (337d47c3-…) are not reachable from here: "no project accessible from this workspace". Either they belong to Anthony's workspace, not this one, or their sharing is off. Their routes and contracts can't be checked until the owner moves or shares them into this workspace, or exports their API contract docs. Until then, the only Clipper evidence is the dynastyclipper.io links and the local `clipper_*` tables, which may be a leftover copy (see A0).
+
+### Dynasty Connect (the canonical calling system, inside this project)
+- Screens under `/dynasty-connect`: live, campaigns (builder/outbound), agents, intelligence, pipelines (surplus-funds, real-estate, unforgettable-times, playboxxx, brightsun-energy, gasmask-new-stores), infrastructure/numbers, phone-setup, phone-manager, dispatch, results, analytics-dashboard, lead-pipeline.
+- Backend: dc-outbound-call, dc-bulk-call, dc-inbound-call, dc-amd-callback, dc-call-status, dc-bland-dispatch/webhook, dc-lead-promote-and-queue, dc-manual-disposition, dc-post-call-analysis, dc-log-compliance-event, dc-twilio-creds-check.
+- Live data:
+  - 28 dc_agents, 21 assignments, 10 businesses, 13 pipelines
+  - 996 dc_leads, 140 call logs, 29 phone numbers, 16 compliance events
+  - 61 campaigns: 29 marked "active" (last 2026-07-15), 31 failed, 1 archived. Those "active" campaigns are stale; nothing has run since July.
+- The second dialer family (dialer_*: campaigns, attempts, settings, followups) has **0 rows**, while dialer_call_events (20,340) and dialer_webhook_events (3,763) keep history. Probable cause: the earlier database wipe. The tables are kept, but they aren't a working dialer today.
+- **Compliance gap:** dnc_list has 0 rows and opt_out_events has 2. The suppression gate fails closed in code, but the list itself looks wiped. call_recordings has 0 rows. Restoring them needs your written OK (no restores without the owner).
+- Duplicate candidates: dc_* versus dialer_*/power-dialer-*/va-power-dialer, plus tt-/ut-trigger-bland-campaign versus dc-bland-dispatch. Recommendation: Dynasty Connect (dc_*) is the single canonical home. Map the other paths into it; delete nothing.
+
+### UT campaigns and the Clipper contract
+- UT calling goes through the `pipelines/unforgettable-times` pipeline in Dynasty Connect. ut-trigger-bland-campaign is a parallel path to fold in.
+- The Clipper contract can't be verified until access is granted. A7 below drafts the contract shape from local evidence only, marked "unverified".
+
+### Added assignments
+- **A7 Contract sheet (paper only):** Dynasty Connect lead in and out, UT pipeline, and the Clipper event bridge, each labelled as evidence or mock.
+- **A8 Local isolated code:** pure-function tests only, such as a campaign-state classifier and a contract schema validator, with no database, functions or keys. This is the only build that is demonstrably isolated. Everything else waits on staging (A5, option 2).
+- **A9 Before any campaign runs:** your decision on the 29 stale "active" campaigns (mark them paused?), plus the DNC list restore.
+
 ## Needs you
 - Confirm whether Clipper Nation is meant to be this backend or a separate project (A0).
+- Share Clipper Connect and Earn Hub into this workspace, or send their contracts.
+- Decide on the stale campaigns and the DNC restore (A9).
 - Approve the finance_manager role (A3) and the staging option (A5).
 
 ## Technical details
