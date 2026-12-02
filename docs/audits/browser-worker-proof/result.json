@@ -1,0 +1,102 @@
+{
+  "result": {
+    "task_id": "proof-1796179529305",
+    "kind": "visual",
+    "status": "completed",
+    "checks": [
+      {
+        "name": "home_200",
+        "passed": true
+      },
+      {
+        "name": "broken_link_found",
+        "passed": true
+      },
+      {
+        "name": "redirect_chain_safe",
+        "passed": true
+      },
+      {
+        "name": "submit_refused",
+        "passed": true
+      },
+      {
+        "name": "checkout_refused",
+        "passed": true
+      },
+      {
+        "name": "metadata_ssrf_blocked",
+        "passed": true
+      },
+      {
+        "name": "tracker_blocked",
+        "passed": true
+      },
+      {
+        "name": "post_blocked",
+        "passed": true
+      },
+      {
+        "name": "no_write_reached_server",
+        "passed": true
+      }
+    ],
+    "links": [
+      {
+        "url": "http://127.0.0.1:4100/about",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4100/missing",
+        "status": 404
+      },
+      {
+        "url": "http://127.0.0.1:4100/checkout",
+        "status": "skipped:CHECKOUT_PATH"
+      },
+      {
+        "url": "http://127.0.0.1:4100/login",
+        "status": "skipped:AUTH_PATH"
+      }
+    ],
+    "blocked": [
+      {
+        "url": "http://169.254.169.254/latest/meta-data",
+        "reason": "PRIVATE_ADDRESS"
+      },
+      {
+        "url": "https://tracker.evil.test/pixel.gif",
+        "reason": "ORIGIN_NOT_APPROVED"
+      },
+      {
+        "url": "http://127.0.0.1:4100/api/write",
+        "reason": "METHOD_NOT_READ_ONLY"
+      }
+    ],
+    "page_errors": [],
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "docs/audits/browser-worker-proof/home.png",
+        "sha256": "4d7ef71c10e66663df04bb775ced3ed935d421aa0cf8e3574e530f8d058488ca"
+      }
+    ]
+  },
+  "signature_verified": true,
+  "replay_rejected": "REPLAY",
+  "make_payload": {
+    "event": "browser.visual.status",
+    "idempotency_key": "proof-1796179529305:completed:1",
+    "task_id": "proof-1796179529305",
+    "status": "completed",
+    "evidence_sha256": [
+      "4d7ef71c10e66663df04bb775ced3ed935d421aa0cf8e3574e530f8d058488ca"
+    ],
+    "blocked_reason_codes": [
+      "METHOD_NOT_READ_ONLY",
+      "ORIGIN_NOT_APPROVED",
+      "PRIVATE_ADDRESS"
+    ],
+    "result_sha256": "50423f86b41d1d2223b8781551f8e90a0f778901b95d0bcc90d8c604b81c9a7f"
+  }
+}

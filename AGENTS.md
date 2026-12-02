@@ -30,3 +30,4 @@
 - Dynasty Connect (dc_*) is the canonical calling system; legacy dialer_*/power-dialer paths are fold-in candidates, never a new dialer.
 - Finance manager = existing 'accountant' role via has_finance_access(); payout execution stays owner/admin. Undeployed patches live in docs/patches/<phase>/, never supabase/migrations, so nothing auto-applies them.
 - Browser Operations extends ai_work_tasks/ai_workers/ai_task_artifacts; local contracts have no network and its demo is unmounted from production routes until independently isolated staging is verified, to avoid a second workforce or shared-backend execution.
+- Browser workers split into a read-only lane (src/lib/integrations/readOnlyWorkerPolicy.ts: GET/HEAD, approved origins, SSRF/auth/checkout blocked, HMAC-signed nonce-checked results, hash-only Make payload) and a transaction lane that still needs verified isolated staging + owner approval, so inspection can never write.
