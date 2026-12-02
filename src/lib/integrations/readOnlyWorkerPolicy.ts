@@ -75,7 +75,7 @@ async function hmac(key: string, msg: string) {
   const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
 }
-export async function sha256Hex(s: string | Uint8Array) { return hex(await crypto.subtle.digest('SHA-256', typeof s === 'string' ? enc.encode(s) : s)); }
+export async function sha256Hex(s: string | Uint8Array) { return hex(await crypto.subtle.digest('SHA-256', (typeof s === 'string' ? enc.encode(s) : new Uint8Array(s)) as Uint8Array<ArrayBuffer>)); }
 const canon = (r: Omit<SignedResult, 'signature'>) => `v1\n${r.worker_id}\n${r.nonce}\n${r.issued_at}\n${r.body}`;
 
 export async function signResult(body: unknown, workerId: string, key: string, now: number, nonce: string): Promise<SignedResult> {
