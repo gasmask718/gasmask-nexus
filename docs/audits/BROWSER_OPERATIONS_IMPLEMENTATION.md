@@ -57,3 +57,7 @@ Remaining implementation requires:
 6. Existing Make and workforce security gaps must be addressed in isolated staging before reuse. No unrelated live policy changes made.
 
 Credentials, account values and personal data are excluded from this report. Temporary fixture evidence can be regenerated; it is not persistent private Cloud evidence storage.
+## Workforce activation (2026-12-02)
+- Added `src/lib/integrations/browserWorkforce.ts`: 8 assignments (visual, journey, Shopify, supplier, errors, evidence, regression, monitoring) on the existing engine; each yields status, execution record, evidence, error report and approval state; Make.com payload (hashes/status only, idempotent); `activationBlockers()`.
+- Staging still NOT isolated (drafts share functions/secrets and may fall back to the live DB), so no real workers registered, no schedules, no live writes.
+- Owner-needed: independent staging backend; worker signing key; Make.com scenario webhook URL for browser results; Shopify store connection.

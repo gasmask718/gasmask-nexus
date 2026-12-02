@@ -129,3 +129,4 @@
 - [ ] Pause 29 stale campaigns — waiting on owner go (SQL ready)
 - [ ] DNC restore — no verified source; needs owner OK to check the pre-wipe platform backup
 - [ ] Clipper Connect / Earn Hub / TopTier contract check — waiting on workspace access
+- Browser workforce: activation blocked on isolated staging, worker signing key, Make.com results webhook, Shopify connection.

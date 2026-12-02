@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { nextRetry } from './contracts';
 
-export const BROWSER_KINDS = ['journey', 'visual', 'research', 'supplier', 'uptime', 'regression'] as const;
+export const BROWSER_KINDS = ['journey', 'visual', 'research', 'supplier', 'uptime', 'regression', 'shopify', 'errors', 'evidence'] as const;
 export const VIEWPORTS = { desktop: { width: 1280, height: 1800 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } } as const;
 const identifier = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
 const privatePath = z.string().min(1).max(512).refine(p => !p.startsWith('/') && !p.includes('..') && !p.includes('://') && /^[a-zA-Z0-9_./-]+$/.test(p), 'private relative path required');
