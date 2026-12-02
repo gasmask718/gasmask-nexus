@@ -48,6 +48,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json(405, { error: "POST only" });
   if (!(await authorized(req.headers.get("Authorization") ?? ""))) return json(401, { error: "Owner or admin only" });
+  if ((Deno.env.get("BROWSER_WORKER_DISABLED") ?? "").toLowerCase() === "true") return json(503, { error: "Worker disabled by owner switch" });
   const key = Deno.env.get("BROWSER_WORKER_SIGNING_KEY");
   const hook = Deno.env.get("MAKE_BROWSER_RESULTS_WEBHOOK_URL");
   if (!key || !hook) return json(503, { error: "Worker not configured" });

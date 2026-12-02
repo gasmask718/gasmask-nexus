@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Loader2, Plus, Download, Upload, KeyRound, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import ReadOnlyWorkerCheck from '@/components/owner/ReadOnlyWorkerCheck';
 import type { Tables } from '@/integrations/supabase/types';
 import {
   AMOUNT_BASES, BILLING_STATUSES, CONNECTION_SOURCES, CONNECTION_STATES,
@@ -133,6 +134,7 @@ export default function BusinessAccountRegistry() {
           <input ref={fileRef} type="file" accept=".csv,text/csv" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) importCsv.mutate(f); e.target.value = ''; }} />
         </div>
       </div>
+      <ReadOnlyWorkerCheck />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Stat title="Accounts" value={String(active.length)} />
