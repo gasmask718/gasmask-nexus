@@ -1,5 +1,12 @@
 # Roadmap — Nov 10
 
+## Browser Operations — Dec 2 (local only)
+- [x] Audit existing workforce, browser worker, registry, evidence and integration ownership
+- [x] Implement network-free task/lease/result contracts, mock worker and unmounted local dashboard
+- [x] Run isolated Playwright journeys and security/regression tests
+- [x] Prepare offline backend assignments and report isolation blockers; no deployment
+- [ ] Connect live workers/schedules/evidence and six real business journeys — blocked on independent staging, approved targets/accounts and server bridge acceptance tests
+
 ## P0 Brandaro Hub reconciliation — Nov 30
 - [x] Audit qualified/master schemas, failures, constraints, RLS, suppression, references and active workers before writes
 - [x] Secure backend backup; prove inserted/updated master rows cannot trigger outreach

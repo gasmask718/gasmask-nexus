@@ -29,3 +29,4 @@
 - Cross-system event, retry, idempotency, finance-redaction and Media Factory rules live in src/lib/integrations/contracts.ts (pure, tested); server code must mirror it so all integrations agree. Media Factory stays disabled/mock until a separate staging project exists.
 - Dynasty Connect (dc_*) is the canonical calling system; legacy dialer_*/power-dialer paths are fold-in candidates, never a new dialer.
 - Finance manager = existing 'accountant' role via has_finance_access(); payout execution stays owner/admin. Undeployed patches live in docs/patches/<phase>/, never supabase/migrations, so nothing auto-applies them.
+- Browser Operations extends ai_work_tasks/ai_workers/ai_task_artifacts; local contracts have no network and its demo is unmounted from production routes until independently isolated staging is verified, to avoid a second workforce or shared-backend execution.
