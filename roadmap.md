@@ -1,5 +1,12 @@
 # Roadmap — Nov 10
 
+## Workforce release readiness — Dec 3 (read-only)
+- [x] Inventory Nexus recovery options and approved private Drive destination without writes
+- [x] Reconcile v5/v6/v7 against main `0281eece6` and readable UT draft revision `ec8953e6`
+- [x] Produce one reproducible deployment manifest with package/checksum and receiver/Make contract
+- [x] Report exact owner export action and whether the secure signing form is supported without mutation
+- RESULT: main accepts cumulative v6 + v7 and passes typecheck/build; v5+v6 duplicates files. Draft `ec8953e6` is incompatible without reconciliation in its own chat. Latest Drive run is incomplete; all three Drive connections return 404 for the approved private folder. Owner export and isolated deployment remain gates; no production changes.
+
 ## Browser Operations — Dec 2 (local only)
 - [x] Audit existing workforce, browser worker, registry, evidence and integration ownership
 - [x] Implement network-free task/lease/result contracts, mock worker and unmounted local dashboard
