@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
 let handler, mode, providerCalls, writes;
 const env={SUPABASE_URL:'https://synthetic.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture',RESEND_API_KEY:'fixture',PUBLIC_SITE_ORIGIN:'https://example.invalid',DD_UNSUBSCRIBE_SECRET:'fixture'};
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>{handler=f}};
@@ -25,7 +26,7 @@ globalThis.createClient=()=>({from(name){
 }});
 const worker = await readFile(new URL('../supabase/functions/dd-process-email-jobs/index.ts', import.meta.url), 'utf8');
 const isolatedSource = worker.replace(/^import .*$/gm, '');
-await import('data:application/typescript;base64,' + Buffer.from(isolatedSource).toString('base64'));
+await import('data:text/javascript;base64,' + Buffer.from(stripTypeScriptTypes(isolatedSource)).toString('base64'));
 for(const plan of [
  ['suppression-error',503,0,0],
  ['unsubscribe-error',503,0,0],
