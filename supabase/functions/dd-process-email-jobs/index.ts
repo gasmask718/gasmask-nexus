@@ -244,17 +244,21 @@ Deno.serve(async (req) => {
     );
   }
 
-  let sent = 0, skipped = 0, failed = 0;
+  let sent = 0, skipped = 0, failed = 0, suppressionUnavailable = 0;
 
   for (const job of queue) {
     const emailLower = job.recipient_email.toLowerCase();
 
     // Suppression check at send time.
-    const { data: sup } = await sb
+    const { data: sup, error: suppressionError } = await sb
       .from("dd_email_suppressions")
       .select("email_lower")
       .eq("email_lower", emailLower)
       .maybeSingle();
+    if (suppressionError) {
+      suppressionUnavailable++;
+      continue;
+    }
     if (sup) {
       await sb.from("email_jobs").update({
         skipped_at: new Date().toISOString(),
@@ -263,13 +267,17 @@ Deno.serve(async (req) => {
       skipped++;
       continue;
     }
-    const { data: unsub } = await sb
+    const { data: unsub, error: unsubscribeError } = await sb
       .from("email_captures")
       .select("id")
       .ilike("email", emailLower)
       .not("unsubscribed_at", "is", null)
       .limit(1);
-    if (unsub && unsub.length > 0) {
+    if (unsubscribeError || !Array.isArray(unsub)) {
+      suppressionUnavailable++;
+      continue;
+    }
+    if (unsub.length > 0) {
       await sb.from("email_jobs").update({
         skipped_at: new Date().toISOString(),
         skipped_reason: "unsubscribed",
@@ -355,7 +363,7 @@ Deno.serve(async (req) => {
   }
 
   return new Response(
-    JSON.stringify({ ok: true, picked: queue.length, sent, skipped, failed }),
-    { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    JSON.stringify({ ok: suppressionUnavailable === 0, picked: queue.length, sent, skipped, failed, suppression_unavailable: suppressionUnavailable }),
+    { status: suppressionUnavailable ? 503 : 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
   );
 });
