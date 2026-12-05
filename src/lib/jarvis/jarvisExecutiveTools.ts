@@ -17,11 +17,14 @@ export function createJarvisExecutiveTools(rpc: ExecutiveRpc) {
     }
   }
 
+  const requestId = crypto.randomUUID();
+
   return {
     get_department_status: () => call("jarvis_get_department_status"),
     create_employee_task: () => call("jarvis_create_employee_task", {
       p_task_type: "supplier_verification",
       p_subject: "panda_outstanding_quotation",
+      p_request_id: requestId,
     }),
     get_task_result: (parameters: unknown) => {
       const taskId = parameters && typeof parameters === "object" && "task_id" in parameters
