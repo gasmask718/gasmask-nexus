@@ -23,22 +23,65 @@
           "evidence": {
             "id": "a995812dac13acdff1dceec00a1416b1f0969cdb",
             "proof": "Release candidate checkpoint"
+          },
+          "execution": {
+            "provider": "GitHub",
+            "operation": "Get immutable commit",
+            "inputs": {
+              "assignmentId": "ut-marketplace-release",
+              "requirementId": "release-revision",
+              "checkpoint": "a995812dac13acdff1dceec00a1416b1f0969cdb"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "revision matches"
+            ]
           }
         },
         {
           "id": "isolated-release",
           "requirement": "Verify restored backend, authenticated journeys and rollback",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "GitHub Actions",
+            "operation": "Get isolated workflow and restore receipt",
+            "inputs": {
+              "assignmentId": "ut-marketplace-release",
+              "requirementId": "isolated-release",
+              "checkpoint": "a995812dac13acdff1dceec00a1416b1f0969cdb"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "required checks passed"
+            ]
+          }
         },
         {
           "id": "release-approval",
           "requirement": "Obtain approval for exact production revision",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Owner approval record",
+            "operation": "Read exact-revision approval",
+            "inputs": {
+              "assignmentId": "ut-marketplace-release",
+              "requirementId": "release-approval",
+              "checkpoint": "a995812dac13acdff1dceec00a1416b1f0969cdb"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "approval matches revision"
+            ]
+          }
         }
       ],
       "blocker": "Owner decision required after isolated release acceptance",
       "next": "Recover latest release acceptance receipts",
-      "tools": [],
+      "tools": [
+        "GitHub",
+        "GitHub Actions",
+        "Owner approval record"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -57,12 +100,27 @@
           "evidence": {
             "id": "libfile_45dfc357a90c8191a10ce1c74d529f05",
             "proof": "Two sandbox payments, two refunds, readiness false and switches off"
+          },
+          "execution": {
+            "provider": "Stripe sandbox",
+            "operation": "Read payment and refund events plus booking receipt",
+            "inputs": {
+              "assignmentId": "ut-marketplace-finance",
+              "requirementId": "sandbox-marketplace",
+              "checkpoint": "a767c016-33bb-40bd-84c1-a1a51600b157"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "sandbox and amounts reconciled"
+            ]
           }
         }
       ],
       "blocker": null,
       "next": null,
-      "tools": [],
+      "tools": [
+        "Stripe sandbox"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -78,17 +136,46 @@
         {
           "id": "international-payment",
           "requirement": "Verify international sandbox payment linked to purchase order",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Stripe sandbox",
+            "operation": "Read payment and linked staging purchase order",
+            "inputs": {
+              "assignmentId": "ut-international-finance",
+              "requirementId": "international-payment",
+              "checkpoint": "Independent from completed marketplace sandbox"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "payment and purchase order linked"
+            ]
+          }
         },
         {
           "id": "settlement",
           "requirement": "Verify international settlement reconciliation",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Supabase",
+            "operation": "Read staging settlement ledger",
+            "inputs": {
+              "assignmentId": "ut-international-finance",
+              "requirementId": "settlement",
+              "checkpoint": "Independent from completed marketplace sandbox"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "settlement reconciled"
+            ]
+          }
         }
       ],
       "blocker": "Missing implementation dependency",
       "next": "Recover latest finance checkpoint before any sandbox operation",
-      "tools": [],
+      "tools": [
+        "Stripe sandbox",
+        "Supabase"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -107,24 +194,64 @@
           "evidence": {
             "id": "c61de8eb01bc4f5f9d7e7918ca416c57",
             "proof": "Scenario 7286115 returned Holiday Party Starter product retrieved"
+          },
+          "execution": {
+            "provider": "Make",
+            "operation": "Read scenario execution 7286115",
+            "inputs": {
+              "assignmentId": "ut-gift-shop-fulfillment",
+              "requirementId": "shopify-read",
+              "checkpoint": "c61de8eb01bc4f5f9d7e7918ca416c57"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "product retrieved"
+            ]
           }
         },
         {
           "id": "autods-sync",
           "requirement": "Verify simulated order, AutoDS import and cancellation",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "AutoDS",
+            "operation": "Read simulated order and cancellation evidence",
+            "inputs": {
+              "assignmentId": "ut-gift-shop-fulfillment",
+              "requirementId": "autods-sync",
+              "checkpoint": "c61de8eb01bc4f5f9d7e7918ca416c57"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "order synced and cancelled"
+            ]
+          }
         },
         {
           "id": "shipping-margin",
           "requirement": "Verify SKU shipping, returns and landed margin",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Shopify and AutoDS",
+            "operation": "Compare SKU offer, shipping and landed cost",
+            "inputs": {
+              "assignmentId": "ut-gift-shop-fulfillment",
+              "requirementId": "shipping-margin",
+              "checkpoint": "c61de8eb01bc4f5f9d7e7918ca416c57"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "landed margin and returns verified"
+            ]
+          }
         }
       ],
       "blocker": "Purchasing safeguards and current AutoDS acceptance require verification",
       "next": "Recover most recent fulfillment receipt before rerunning",
       "tools": [
-        "Make scenario 7286115",
-        "Shopify"
+        "Make",
+        "AutoDS",
+        "Shopify and AutoDS"
       ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
@@ -144,22 +271,65 @@
           "evidence": {
             "id": "0321da32-e06c-4664-9f11-357799a28a6f",
             "proof": "Intake awaits supplier documentation and suppresses follow-up"
+          },
+          "execution": {
+            "provider": "Supabase",
+            "operation": "Read restricted intake receipt",
+            "inputs": {
+              "assignmentId": "ut-supplier-review",
+              "requirementId": "isolated-intake",
+              "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint outcome matches"
+            ]
           }
         },
         {
           "id": "employee-receipt",
           "requirement": "Verify hosted employee execution of the supplier assignment",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Workforce Staging",
+            "operation": "Join task, cron run, receipt and recovery alert",
+            "inputs": {
+              "assignmentId": "ut-supplier-review",
+              "requirementId": "employee-receipt",
+              "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f"
+            },
+            "permission": "isolated hosted acceptance only",
+            "expectedChecks": [
+              "scheduled employee receipt matches"
+            ]
+          }
         },
         {
           "id": "panda-quotation",
           "requirement": "Verify itemized supplier quotation",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Gmail",
+            "operation": "Read existing authorized Panda thread",
+            "inputs": {
+              "assignmentId": "ut-supplier-review",
+              "requirementId": "panda-quotation",
+              "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "itemized quotation received"
+            ]
+          }
         }
       ],
       "blocker": "Supplier response pending and hosted dispatcher unavailable",
       "next": "Check existing correspondence and hosted assignment readback without outreach",
-      "tools": [],
+      "tools": [
+        "Supabase",
+        "Workforce Staging",
+        "Gmail"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -178,27 +348,83 @@
           "evidence": {
             "id": "agent_4201m92e0kq7e9vb3edf129vt7j8",
             "proof": "Authenticated agent with three attached tools"
+          },
+          "execution": {
+            "provider": "ElevenLabs",
+            "operation": "Read agent authentication and attached tools",
+            "inputs": {
+              "assignmentId": "ut-jarvis-workforce",
+              "requirementId": "voice-config",
+              "checkpoint": "1c99f592e1e6c2fc45c44af18c65c6e9cee7397d"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "private agent and tools configured"
+            ]
           }
         },
         {
           "id": "owner-rpc",
           "requirement": "Verify owner-authorized tool execution",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Workforce Staging",
+            "operation": "Read real owner-authorized RPC execution",
+            "inputs": {
+              "assignmentId": "ut-jarvis-workforce",
+              "requirementId": "owner-rpc",
+              "checkpoint": "1c99f592e1e6c2fc45c44af18c65c6e9cee7397d"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "owner session verified"
+            ]
+          }
         },
         {
           "id": "hosted-recovery",
           "requirement": "Verify hosted dispatch and interrupted task recovery",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Workforce Staging",
+            "operation": "Read lease and recovery evidence for owner journey",
+            "inputs": {
+              "assignmentId": "ut-jarvis-workforce",
+              "requirementId": "hosted-recovery",
+              "checkpoint": "1c99f592e1e6c2fc45c44af18c65c6e9cee7397d"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "owner task recovered"
+            ]
+          }
         },
         {
           "id": "dashboard",
           "requirement": "Verify Daily Operations readback and completion notification",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Daily Operations",
+            "operation": "Read isolated dashboard and owner notification receipts",
+            "inputs": {
+              "assignmentId": "ut-jarvis-workforce",
+              "requirementId": "dashboard",
+              "checkpoint": "1c99f592e1e6c2fc45c44af18c65c6e9cee7397d"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "dashboard and notification acknowledged"
+            ]
+          }
         }
       ],
       "blocker": "Missing owner-authenticated staging RPCs and hosted trigger",
       "next": "Verify supported owner identity and staging deployment path",
-      "tools": [],
+      "tools": [
+        "ElevenLabs",
+        "Workforce Staging",
+        "Daily Operations"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -214,17 +440,46 @@
         {
           "id": "register",
           "requirement": "Read back latest deduplicated contact register and held campaign receipts",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Library",
+            "operation": "Read latest registration and held campaign receipts",
+            "inputs": {
+              "assignmentId": "ut-recruitment",
+              "requirementId": "register",
+              "checkpoint": "500 prospects and held campaign reported"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "register and campaign reconciled"
+            ]
+          }
         },
         {
           "id": "release",
           "requirement": "Verify approval and channel readiness before outreach",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Owner approval record",
+            "operation": "Read campaign authorization and channel readiness",
+            "inputs": {
+              "assignmentId": "ut-recruitment",
+              "requirementId": "release",
+              "checkpoint": "500 prospects and held campaign reported"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "approved channel release"
+            ]
+          }
         }
       ],
       "blocker": "Owner release required for outreach",
       "next": "Recover existing campaign receipt without repeating research",
-      "tools": [],
+      "tools": [
+        "Library",
+        "Owner approval record"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible"
@@ -232,128 +487,224 @@
     {
       "id": "toptier-release",
       "business": "TopTier",
-      "department": null,
-      "employee": null,
+      "department": "Global OS",
+      "employee": "Guardian",
       "checkpoint": "umsg_01m8wc6j8tecn9zcdgg39eey68",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify pending isolated release blocker",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Lovable",
+            "operation": "Read isolated release acceptance",
+            "inputs": {
+              "assignmentId": "toptier-release",
+              "requirementId": "recover-existing",
+              "checkpoint": "umsg_01m8wc6j8tecn9zcdgg39eey68"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify pending isolated release blocker",
-      "tools": [],
+      "tools": [
+        "Lovable"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     },
     {
       "id": "dynasty-clipper",
       "business": "Dynasty Clipper Connect",
-      "department": null,
-      "employee": null,
+      "department": "Global OS",
+      "employee": "Guardian",
       "checkpoint": "umsg_01m8wc6mmvf2sabspfxzkfpymn",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify hosted ownership and payout acceptance",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Lovable",
+            "operation": "Read hosted access and payout acceptance",
+            "inputs": {
+              "assignmentId": "dynasty-clipper",
+              "requirementId": "recover-existing",
+              "checkpoint": "umsg_01m8wc6mmvf2sabspfxzkfpymn"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify hosted ownership and payout acceptance",
-      "tools": [],
+      "tools": [
+        "Lovable"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     },
     {
       "id": "dynasty-earn",
       "business": "Dynasty Earn Hub",
-      "department": null,
-      "employee": null,
+      "department": "Finance",
+      "employee": "Ledger",
       "checkpoint": "44933ae82d7e0cd76af766af2846e13b7d143c40",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify hosted backend and release readiness",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Lovable",
+            "operation": "Read hosted ledger and release evidence",
+            "inputs": {
+              "assignmentId": "dynasty-earn",
+              "requirementId": "recover-existing",
+              "checkpoint": "44933ae82d7e0cd76af766af2846e13b7d143c40"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify hosted backend and release readiness",
-      "tools": [],
+      "tools": [
+        "Lovable"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     },
     {
       "id": "brandaro-leads",
       "business": "Brandaro",
-      "department": null,
-      "employee": null,
+      "department": "Sales/CRM",
+      "employee": "Atlas",
       "checkpoint": "Existing enrichment workstream",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify saved CRM-matched review handoff",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Google Drive",
+            "operation": "Read existing CRM-matched contact handoff",
+            "inputs": {
+              "assignmentId": "brandaro-leads",
+              "requirementId": "recover-existing",
+              "checkpoint": "Existing enrichment workstream"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify saved CRM-matched review handoff",
-      "tools": [],
+      "tools": [
+        "Google Drive"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     },
     {
       "id": "coloring-world-kdp",
       "business": "Coloring World",
-      "department": null,
-      "employee": null,
+      "department": "Operations",
+      "employee": "Forge",
       "checkpoint": "Existing KDP workstream",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify publication-ready source and account gate",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Library",
+            "operation": "Read print-ready handoff and KDP acceptance",
+            "inputs": {
+              "assignmentId": "coloring-world-kdp",
+              "requirementId": "recover-existing",
+              "checkpoint": "Existing KDP workstream"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify publication-ready source and account gate",
-      "tools": [],
+      "tools": [
+        "Library"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     },
     {
       "id": "prime-source-commerce",
       "business": "Prime Source Depot",
-      "department": null,
-      "employee": null,
+      "department": "Operations",
+      "employee": "Keeper",
       "checkpoint": "Existing commerce workstream",
       "dependencies": [],
       "requirements": [
         {
           "id": "recover-existing",
           "requirement": "Verify source, landed margin and draft readiness",
-          "evidence": null
+          "evidence": null,
+          "execution": {
+            "provider": "Shopify and AutoDS",
+            "operation": "Read landed-margin and draft evidence",
+            "inputs": {
+              "assignmentId": "prime-source-commerce",
+              "requirementId": "recover-existing",
+              "checkpoint": "Existing commerce workstream"
+            },
+            "permission": "read only",
+            "expectedChecks": [
+              "checkpoint independently verified"
+            ]
+          }
         }
       ],
       "blocker": "Current owner and acceptance state require source readback",
       "next": "Verify source, landed margin and draft readiness",
-      "tools": [],
+      "tools": [
+        "Shopify and AutoDS"
+      ],
       "authorization": "Existing scoped authorizations only",
       "retryHistory": [],
-      "nextExecution": "existing hourly run if eligible"
+      "nextExecution": "existing hourly run if eligible",
+      "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
     }
   ]
 }
