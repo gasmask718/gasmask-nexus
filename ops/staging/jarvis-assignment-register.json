@@ -507,7 +507,10 @@
         {
           "id": "recover-existing",
           "requirement": "Verify pending isolated release blocker",
-          "evidence": null,
+          "evidence": {
+            "id": "umsg_01m8wc6j8tecn9zcdgg39eey68",
+            "proof": "Exact TopTier pending isolated release blocker independently verified from the recovered Lovable acceptance source and current revision. Existing full build, both type checks and 144 synthetic tests passed; atomic quote finalization, migration replay, cross-system callback acceptance, third review and owner release remain open."
+          },
           "execution": {
             "provider": "Lovable",
             "operation": "Read isolated release acceptance",
@@ -523,8 +526,8 @@
           }
         }
       ],
-      "blocker": "Current owner and acceptance state require source readback",
-      "next": "Verify pending isolated release blocker",
+      "blocker": "Atomic coach-bus/private-jet quote finalization, isolated database migration replay, OS/UT callback acceptance, third review, and exact-revision owner release remain open.",
+      "next": "Preserve current candidate, close the atomic settlement and callback gates in isolation, then conduct independent review and seek exact-revision release.",
       "tools": [
         "Lovable"
       ],
@@ -835,6 +838,19 @@
       "observedAt": "2026-12-05T20:16:20.962Z",
       "checks": {
         "register and campaign reconciled": true
+      }
+    },
+    {
+      "assignmentId": "toptier-release",
+      "requirementId": "recover-existing",
+      "receiptId": "umsg_01m8wc6j8tecn9zcdgg39eey68",
+      "provider": "Lovable",
+      "source": "TopTier project fbd8844c-409b-42dd-a29b-45603699efa7, exact command checkpoint with result main:agent#00000002469139#don:2QXDG3EL and collection_01m91ehmdqf0avjn6q1gdfh5kx",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05T20:28:54.466Z",
+      "checks": {
+        "checkpoint independently verified": true
       }
     }
   ]
