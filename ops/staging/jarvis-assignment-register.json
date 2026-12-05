@@ -116,8 +116,8 @@
           }
         }
       ],
-      "blocker": null,
-      "next": null,
+      "blocker": "Positive marketplace closeout remains open: only paid booking is cancelled and dedicated UT Staging Stripe sandbox is unavailable to the connector.",
+      "next": "Verify a completed paid sandbox booking with vendor and ambassador attribution, payout holds and reporting; preserve original sandbox pass.",
       "tools": [
         "Stripe sandbox"
       ],
@@ -136,7 +136,10 @@
         {
           "id": "international-payment",
           "requirement": "Verify international sandbox payment linked to purchase order",
-          "evidence": null,
+          "evidence": {
+            "id": "c8306d78-84c8-4100-a6df-f2842f939b2a",
+            "proof": "Preserved dedicated sandbox USD 100 payment linked to PO-261205-5CD00F; isolated database acknowledgment verified."
+          },
           "execution": {
             "provider": "Stripe sandbox",
             "operation": "Read payment and linked staging purchase order",
@@ -154,7 +157,10 @@
         {
           "id": "settlement",
           "requirement": "Verify international settlement reconciliation",
-          "evidence": null,
+          "evidence": {
+            "id": "c8306d78-84c8-4100-a6df-f2842f939b2a",
+            "proof": "Preserved USD 40 simulated settlement reconciled; one isolated database acknowledgment. No real payout or external reporting delivery evidenced."
+          },
           "execution": {
             "provider": "Supabase",
             "operation": "Read staging settlement ledger",
@@ -170,8 +176,8 @@
           }
         }
       ],
-      "blocker": "Missing implementation dependency",
-      "next": "Recover latest finance checkpoint before any sandbox operation",
+      "blocker": "Authenticated Daily Operations delivery and Finance Reconciliation execution remain unverified.",
+      "next": "Bind the verified financial input contract and validate application acknowledgment and deduplication.",
       "tools": [
         "Stripe sandbox",
         "Supabase"
@@ -246,8 +252,8 @@
           }
         }
       ],
-      "blocker": "Purchasing safeguards and current AutoDS acceptance require verification",
-      "next": "Recover most recent fulfillment receipt before rerunning",
+      "blocker": "AutoDS Orders is empty. Destination-priced shipping and returns remain unverified; margin is not yet landed.",
+      "next": "Verify SKU-level buy, shipping, duties and returns before running a no-purchase fulfillment acceptance; keep held drafts unchanged.",
       "tools": [
         "Make",
         "AutoDS",
@@ -299,7 +305,7 @@
             "inputs": {
               "assignmentId": "ut-supplier-review",
               "requirementId": "employee-receipt",
-              "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f"
+              "checkpoint": "f6117c90-e204-4d87-8d87-934a30901d06"
             },
             "permission": "isolated hosted acceptance only",
             "expectedChecks": [
@@ -326,8 +332,8 @@
           }
         }
       ],
-      "blocker": "Supplier response pending and hosted dispatcher unavailable",
-      "next": "Check existing correspondence and hosted assignment readback without outreach",
+      "blocker": "Panda and WOWORK replied without itemized pricing. Current Supplier Quality assignment is held; historical receipt 16 belongs to f6117c90-e204-4d87-8d87-934a30901d06, not the current task.",
+      "next": "Keep generic follow-ups suppressed for both respondents. Qualify only documented landed costs and verify the current assignment after matching signer bindings.",
       "tools": [
         "Supabase",
         "Workforce Staging",
@@ -421,8 +427,8 @@
           }
         }
       ],
-      "blocker": "Missing owner-authenticated staging RPCs and hosted trigger",
-      "next": "Verify supported owner identity and staging deployment path",
+      "blocker": "Supplier signer Vault entry absent, no hosted workforce cron job, staging has no Auth users, and the Daily Operations draft reports updates required. Historical receipts preserved.",
+      "next": "Bind matching signers securely and verify a paused authenticated tick and owner readback before any controlled dispatch.",
       "tools": [
         "ElevenLabs",
         "Workforce Staging",
@@ -443,7 +449,10 @@
         {
           "id": "register",
           "requirement": "Read back latest deduplicated contact register and held campaign receipts",
-          "evidence": null,
+          "evidence": {
+            "id": "libfile_73abca3bb35881918e66fa48ff4f44ee",
+            "proof": "500 unique businesses, 1500 held messages and 3000 matching content hashes; zero duplicate mailbox-plus-sequence keys."
+          },
           "execution": {
             "provider": "Library",
             "operation": "Read latest registration and held campaign receipts",
@@ -477,8 +486,8 @@
           }
         }
       ],
-      "blocker": "Owner release required for outreach",
-      "next": "Recover existing campaign receipt without repeating research",
+      "blocker": "Held pending owner release, live unsubscribe and fail-closed suppression, sender rendering and atomic reservation, and authoritative onboarding feed.",
+      "next": "Preserve all held messages and confirm release gates. Existing internal sender diagnostic passed SPF, DKIM and DMARC.",
       "tools": [
         "Library",
         "Owner approval record"
@@ -787,6 +796,45 @@
       "observedAt": "2026-12-05 06:35:10.42701+00",
       "checks": {
         "private agent and tools configured": true
+      }
+    },
+    {
+      "assignmentId": "ut-international-finance",
+      "requirementId": "international-payment",
+      "receiptId": "c8306d78-84c8-4100-a6df-f2842f939b2a",
+      "provider": "Stripe sandbox",
+      "source": "libfile_3e3197a6c5d88191aad6a253c45d80ad plus isolated financial_acceptance.daily_operations_receipts",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05T20:16:20.962Z",
+      "checks": {
+        "payment and purchase order linked": true
+      }
+    },
+    {
+      "assignmentId": "ut-international-finance",
+      "requirementId": "settlement",
+      "receiptId": "c8306d78-84c8-4100-a6df-f2842f939b2a",
+      "provider": "Supabase",
+      "source": "libfile_3e3197a6c5d88191aad6a253c45d80ad plus isolated financial_acceptance.daily_operations_receipts",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05T20:16:20.962Z",
+      "checks": {
+        "settlement reconciled": true
+      }
+    },
+    {
+      "assignmentId": "ut-recruitment",
+      "requirementId": "register",
+      "receiptId": "libfile_73abca3bb35881918e66fa48ff4f44ee",
+      "provider": "Library",
+      "source": "libfile_73abca3bb35881918e66fa48ff4f44ee plus branded campaign preservation audit",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05T20:16:20.962Z",
+      "checks": {
+        "register and campaign reconciled": true
       }
     }
   ]
