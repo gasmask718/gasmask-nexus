@@ -25,8 +25,8 @@
             "proof": "Release candidate checkpoint"
           },
           "execution": {
-            "provider": "GitHub",
-            "operation": "Get immutable commit",
+            "provider": "Library",
+            "operation": "Read release integration evidence for the exact local snapshot and reproduced tree",
             "inputs": {
               "assignmentId": "ut-marketplace-release",
               "requirementId": "release-revision",
@@ -78,7 +78,7 @@
       "blocker": "Owner decision required after isolated release acceptance",
       "next": "Recover latest release acceptance receipts",
       "tools": [
-        "GitHub",
+        "Library",
         "GitHub Actions",
         "Owner approval record"
       ],
@@ -262,7 +262,7 @@
       "business": "Unforgettable Times",
       "department": "Supplier Quality",
       "employee": "UT Marketplace & Supplier Quality",
-      "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f",
+      "checkpoint": "f6117c90-e204-4d87-8d87-934a30901d06",
       "dependencies": [],
       "requirements": [
         {
@@ -289,7 +289,10 @@
         {
           "id": "employee-receipt",
           "requirement": "Verify hosted employee execution of the supplier assignment",
-          "evidence": null,
+          "evidence": {
+            "id": "16",
+            "proof": "Hosted staging readback confirmed one matching result hash and receipt for a scheduler-created assignment. Recovery alert 6 and cron runs 8, 9 and 10 verified. No outbound communications."
+          },
           "execution": {
             "provider": "Workforce Staging",
             "operation": "Join task, cron run, receipt and recovery alert",
@@ -705,6 +708,86 @@
       "retryHistory": [],
       "nextExecution": "existing hourly run if eligible",
       "employeeAssignmentMode": "review routing only; dispatch requires existing authorization"
+    }
+  ],
+  "lastVerifiedReadbacks": [
+    {
+      "assignmentId": "ut-marketplace-release",
+      "requirementId": "release-revision",
+      "receiptId": "a995812dac13acdff1dceec00a1416b1f0969cdb",
+      "provider": "Library",
+      "source": "libfile_a67cf282f3988191a029b3a3685d551a",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "revision matches": true
+      }
+    },
+    {
+      "assignmentId": "ut-marketplace-finance",
+      "requirementId": "sandbox-marketplace",
+      "receiptId": "libfile_45dfc357a90c8191a10ce1c74d529f05",
+      "provider": "Stripe sandbox",
+      "source": "libfile_45dfc357a90c8191a10ce1c74d529f05 plus cancelled staging booking a767c016-33bb-40bd-84c1-a1a51600b157",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "sandbox and amounts reconciled": true
+      }
+    },
+    {
+      "assignmentId": "ut-gift-shop-fulfillment",
+      "requirementId": "shopify-read",
+      "receiptId": "c61de8eb01bc4f5f9d7e7918ca416c57",
+      "provider": "Make",
+      "source": "Make scenario 7286115 execution c61de8eb01bc4f5f9d7e7918ca416c57",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "product retrieved": true
+      }
+    },
+    {
+      "assignmentId": "ut-supplier-review",
+      "requirementId": "isolated-intake",
+      "receiptId": "0321da32-e06c-4664-9f11-357799a28a6f",
+      "provider": "Supabase",
+      "source": "Supabase restricted receipt reader",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "checkpoint outcome matches": true
+      }
+    },
+    {
+      "assignmentId": "ut-supplier-review",
+      "requirementId": "employee-receipt",
+      "receiptId": "16",
+      "provider": "Workforce Staging",
+      "source": "Workforce Staging task/receipt/hash/alert/cron join",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "scheduled employee receipt matches": true
+      }
+    },
+    {
+      "assignmentId": "ut-jarvis-workforce",
+      "requirementId": "voice-config",
+      "receiptId": "agent_4201m92e0kq7e9vb3edf129vt7j8",
+      "provider": "ElevenLabs",
+      "source": "ElevenLabs agent configuration readback",
+      "independentlyRead": true,
+      "status": "passed",
+      "observedAt": "2026-12-05 06:35:10.42701+00",
+      "checks": {
+        "private agent and tools configured": true
+      }
     }
   ]
 }
