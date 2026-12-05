@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "scope": "Recovered staging register. Additional portfolio records may exist.",
+  "executionLimits": {
+    "maxNewActionsPerHourlyRun": 3,
+    "maxRetriesPerRequirement": 2,
+    "externalWrites": false
+  },
+  "assignments": [
+    {
+      "id": "ut-marketplace-release",
+      "business": "Unforgettable Times",
+      "department": "Marketplace",
+      "employee": "UT Marketplace & Supplier Quality",
+      "checkpoint": "a995812dac13acdff1dceec00a1416b1f0969cdb",
+      "dependencies": [
+        "ut-marketplace-finance"
+      ],
+      "requirements": [
+        {
+          "id": "release-revision",
+          "requirement": "Identify release candidate",
+          "evidence": {
+            "id": "a995812dac13acdff1dceec00a1416b1f0969cdb",
+            "proof": "Release candidate checkpoint"
+          }
+        },
+        {
+          "id": "isolated-release",
+          "requirement": "Verify restored backend, authenticated journeys and rollback",
+          "evidence": null
+        },
+        {
+          "id": "release-approval",
+          "requirement": "Obtain approval for exact production revision",
+          "evidence": null
+        }
+      ],
+      "blocker": "Owner decision required after isolated release acceptance",
+      "next": "Recover latest release acceptance receipts",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-marketplace-finance",
+      "business": "Unforgettable Times",
+      "department": "Finance",
+      "employee": "UT Finance Reconciliation",
+      "checkpoint": "a767c016-33bb-40bd-84c1-a1a51600b157",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "sandbox-marketplace",
+          "requirement": "Verify marketplace sandbox deposit, balance and refunds",
+          "evidence": {
+            "id": "libfile_45dfc357a90c8191a10ce1c74d529f05",
+            "proof": "Two sandbox payments, two refunds, readiness false and switches off"
+          }
+        }
+      ],
+      "blocker": null,
+      "next": null,
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-international-finance",
+      "business": "Unforgettable Times",
+      "department": "Finance",
+      "employee": "UT Finance Reconciliation",
+      "checkpoint": "Independent from completed marketplace sandbox",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "international-payment",
+          "requirement": "Verify international sandbox payment linked to purchase order",
+          "evidence": null
+        },
+        {
+          "id": "settlement",
+          "requirement": "Verify international settlement reconciliation",
+          "evidence": null
+        }
+      ],
+      "blocker": "Missing implementation dependency",
+      "next": "Recover latest finance checkpoint before any sandbox operation",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-gift-shop-fulfillment",
+      "business": "Unforgettable Times",
+      "department": "Gift Shop",
+      "employee": "UT Order & Customer Support",
+      "checkpoint": "c61de8eb01bc4f5f9d7e7918ca416c57",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "shopify-read",
+          "requirement": "Retrieve configured product through existing Make scenario",
+          "evidence": {
+            "id": "c61de8eb01bc4f5f9d7e7918ca416c57",
+            "proof": "Scenario 7286115 returned Holiday Party Starter product retrieved"
+          }
+        },
+        {
+          "id": "autods-sync",
+          "requirement": "Verify simulated order, AutoDS import and cancellation",
+          "evidence": null
+        },
+        {
+          "id": "shipping-margin",
+          "requirement": "Verify SKU shipping, returns and landed margin",
+          "evidence": null
+        }
+      ],
+      "blocker": "Purchasing safeguards and current AutoDS acceptance require verification",
+      "next": "Recover most recent fulfillment receipt before rerunning",
+      "tools": [
+        "Make scenario 7286115",
+        "Shopify"
+      ],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-supplier-review",
+      "business": "Unforgettable Times",
+      "department": "Supplier Quality",
+      "employee": "UT Marketplace & Supplier Quality",
+      "checkpoint": "0321da32-e06c-4664-9f11-357799a28a6f",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "isolated-intake",
+          "requirement": "Persist isolated supplier checkpoint",
+          "evidence": {
+            "id": "0321da32-e06c-4664-9f11-357799a28a6f",
+            "proof": "Intake awaits supplier documentation and suppresses follow-up"
+          }
+        },
+        {
+          "id": "employee-receipt",
+          "requirement": "Verify hosted employee execution of the supplier assignment",
+          "evidence": null
+        },
+        {
+          "id": "panda-quotation",
+          "requirement": "Verify itemized supplier quotation",
+          "evidence": null
+        }
+      ],
+      "blocker": "Supplier response pending and hosted dispatcher unavailable",
+      "next": "Check existing correspondence and hosted assignment readback without outreach",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-jarvis-workforce",
+      "business": "Unforgettable Times",
+      "department": "Operations",
+      "employee": "UT Operations Coordination",
+      "checkpoint": "1c99f592e1e6c2fc45c44af18c65c6e9cee7397d",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "voice-config",
+          "requirement": "Register private staging voice agent",
+          "evidence": {
+            "id": "agent_4201m92e0kq7e9vb3edf129vt7j8",
+            "proof": "Authenticated agent with three attached tools"
+          }
+        },
+        {
+          "id": "owner-rpc",
+          "requirement": "Verify owner-authorized tool execution",
+          "evidence": null
+        },
+        {
+          "id": "hosted-recovery",
+          "requirement": "Verify hosted dispatch and interrupted task recovery",
+          "evidence": null
+        },
+        {
+          "id": "dashboard",
+          "requirement": "Verify Daily Operations readback and completion notification",
+          "evidence": null
+        }
+      ],
+      "blocker": "Missing owner-authenticated staging RPCs and hosted trigger",
+      "next": "Verify supported owner identity and staging deployment path",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "ut-recruitment",
+      "business": "Unforgettable Times",
+      "department": "Partner Acquisition",
+      "employee": "UT Partner Onboarding",
+      "checkpoint": "500 prospects and held campaign reported",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "register",
+          "requirement": "Read back latest deduplicated contact register and held campaign receipts",
+          "evidence": null
+        },
+        {
+          "id": "release",
+          "requirement": "Verify approval and channel readiness before outreach",
+          "evidence": null
+        }
+      ],
+      "blocker": "Owner release required for outreach",
+      "next": "Recover existing campaign receipt without repeating research",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "toptier-release",
+      "business": "TopTier",
+      "department": null,
+      "employee": null,
+      "checkpoint": "umsg_01m8wc6j8tecn9zcdgg39eey68",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify pending isolated release blocker",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify pending isolated release blocker",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "dynasty-clipper",
+      "business": "Dynasty Clipper Connect",
+      "department": null,
+      "employee": null,
+      "checkpoint": "umsg_01m8wc6mmvf2sabspfxzkfpymn",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify hosted ownership and payout acceptance",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify hosted ownership and payout acceptance",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "dynasty-earn",
+      "business": "Dynasty Earn Hub",
+      "department": null,
+      "employee": null,
+      "checkpoint": "44933ae82d7e0cd76af766af2846e13b7d143c40",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify hosted backend and release readiness",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify hosted backend and release readiness",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "brandaro-leads",
+      "business": "Brandaro",
+      "department": null,
+      "employee": null,
+      "checkpoint": "Existing enrichment workstream",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify saved CRM-matched review handoff",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify saved CRM-matched review handoff",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "coloring-world-kdp",
+      "business": "Coloring World",
+      "department": null,
+      "employee": null,
+      "checkpoint": "Existing KDP workstream",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify publication-ready source and account gate",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify publication-ready source and account gate",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    },
+    {
+      "id": "prime-source-commerce",
+      "business": "Prime Source Depot",
+      "department": null,
+      "employee": null,
+      "checkpoint": "Existing commerce workstream",
+      "dependencies": [],
+      "requirements": [
+        {
+          "id": "recover-existing",
+          "requirement": "Verify source, landed margin and draft readiness",
+          "evidence": null
+        }
+      ],
+      "blocker": "Current owner and acceptance state require source readback",
+      "next": "Verify source, landed margin and draft readiness",
+      "tools": [],
+      "authorization": "Existing scoped authorizations only",
+      "retryHistory": [],
+      "nextExecution": "existing hourly run if eligible"
+    }
+  ]
+}
